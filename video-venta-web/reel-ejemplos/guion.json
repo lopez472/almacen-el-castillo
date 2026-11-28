@@ -1,5 +1,6 @@
 {
-  "voz": "em_santa", "velocidad": 1.14,
+  "voz": "em_alex",
+  "velocidad": 1.0,
   "lineas": [
     "¿Tu negocio todavía {no#no} tiene página {web?#web0}",
     "Mira estos ejemplos. La tienda de {Almacén} {El} {Castillo:#castillo} catálogo, ofertas, y pedidos directo al {WhatsApp.#wa}",
@@ -9,15 +10,62 @@
     "Comenta {WEB|web#cta} y te envío toda la información."
   ],
   "cola": 2.4,
-  "musica": {"bpm": 104, "estilo": "pop"},
+  "musica": {
+    "bpm": 92,
+    "estilo": "chill"
+  },
   "sfx": [
-    {"tipo": "boom", "clave": "no", "g": 0.6},
-    {"tipo": "notif", "clave": "wa"},
-    {"tipo": "click", "clave": "corte", "g": 2}, {"tipo": "click", "clave": "barbero", "g": 2},
-    {"tipo": "click", "clave": "dia", "g": 2}, {"tipo": "click", "clave": "hora", "g": 2},
-    {"tipo": "ding", "clave": "solito"},
-    {"tipo": "pop", "clave": "panel"},
-    {"tipo": "caja", "clave": "precio"},
-    {"tipo": "teclas", "clave": "cta", "dt": 0.1, "n": 3, "cada": 0.15}
-  ]
+    {
+      "tipo": "boom",
+      "clave": "no",
+      "g": 0.6
+    },
+    {
+      "tipo": "notif",
+      "clave": "wa"
+    },
+    {
+      "tipo": "click",
+      "clave": "corte",
+      "g": 2
+    },
+    {
+      "tipo": "click",
+      "clave": "barbero",
+      "g": 2
+    },
+    {
+      "tipo": "click",
+      "clave": "dia",
+      "g": 2
+    },
+    {
+      "tipo": "click",
+      "clave": "hora",
+      "g": 2
+    },
+    {
+      "tipo": "ding",
+      "clave": "solito"
+    },
+    {
+      "tipo": "pop",
+      "clave": "panel"
+    },
+    {
+      "tipo": "caja",
+      "clave": "precio"
+    },
+    {
+      "tipo": "teclas",
+      "clave": "cta",
+      "dt": 0.1,
+      "n": 3,
+      "cada": 0.15
+    }
+  ],
+  "tono": 128,
+  "expresion": 1.08,
+  "mezcla": "suave",
+  "pausa": 0.4
 }
