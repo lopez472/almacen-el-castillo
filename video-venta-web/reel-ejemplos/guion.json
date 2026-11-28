@@ -1,0 +1,23 @@
+{
+  "voz": "em_santa", "velocidad": 1.14,
+  "lineas": [
+    "¿Tu negocio todavía {no#no} tiene página {web?#web0}",
+    "Mira estos ejemplos. La tienda de {Almacén} {El} {Castillo:#castillo} catálogo, ofertas, y pedidos directo al {WhatsApp.#wa}",
+    "Y una {barbería:#barberia} el cliente escoge su {corte,#corte} su {barbero,#barbero} el {día,#dia} la {hora,#hora} y agenda {solito.#solito}",
+    "Y con un {panel#panel} para manejar todo desde tu {celular.#cel}",
+    "Tu página lista en pocos días, por solo {$400.000,|cuatrocientos mil pesos,#precio} pago {único.#unico}",
+    "Comenta {WEB|web#cta} y te envío toda la información."
+  ],
+  "cola": 2.4,
+  "musica": {"bpm": 104, "estilo": "pop"},
+  "sfx": [
+    {"tipo": "boom", "clave": "no", "g": 0.6},
+    {"tipo": "notif", "clave": "wa"},
+    {"tipo": "click", "clave": "corte", "g": 2}, {"tipo": "click", "clave": "barbero", "g": 2},
+    {"tipo": "click", "clave": "dia", "g": 2}, {"tipo": "click", "clave": "hora", "g": 2},
+    {"tipo": "ding", "clave": "solito"},
+    {"tipo": "pop", "clave": "panel"},
+    {"tipo": "caja", "clave": "precio"},
+    {"tipo": "teclas", "clave": "cta", "dt": 0.1, "n": 3, "cada": 0.15}
+  ]
+}

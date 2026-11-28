@@ -1,0 +1,102 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../tesauro-creditos/motor/base.css">
+<style>
+:root{--capTop:1470px}
+#bg{background:radial-gradient(1200px 900px at 20% 10%,#2a1b5e 0%,transparent 60%),radial-gradient(1000px 900px at 90% 90%,#0e4d64 0%,transparent 60%),#0b0b14!important}
+.ray{display:none}
+.dot{background:radial-gradient(circle,rgba(190,170,255,.8),rgba(120,100,255,.15) 60%,transparent 70%)!important}
+.hl{background:linear-gradient(90deg,#ffd84d,#ff8a3d);-webkit-background-clip:text;background-clip:text;color:transparent}
+#hook{left:70px;right:70px;top:520px;text-align:center}
+#hook .pill{display:inline-block;padding:16px 38px;border-radius:999px;background:#ffffff14;border:2px solid #ffffff30;font-weight:700;font-size:38px;letter-spacing:2px}
+#hook .big{font-family:"Inter Display";font-weight:900;font-size:120px;line-height:1.02;letter-spacing:-3px;margin-top:50px}
+#hook .red{color:#ff5470}
+#phone{left:240px;top:300px;width:600px;height:1000px;border-radius:70px;background:#111;padding:16px;box-shadow:0 60px 140px #0009,0 0 0 4px #333 inset}
+#phone .scr{position:relative;width:100%;height:100%;border-radius:56px;overflow:hidden;background:#0a0a0a}
+#phone img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0}
+#phone #iTienda{height:auto}
+#phone .notch{position:absolute;top:14px;left:50%;width:130px;height:34px;margin-left:-65px;border-radius:20px;background:#000;z-index:5}
+.tag{left:0;right:0;top:150px;text-align:center}
+.tag span{display:inline-block;padding:14px 30px;border-radius:999px;background:#fff;color:#14112b;font-weight:900;font-size:40px;box-shadow:0 14px 40px rgba(0,0,0,.4)}
+#waPop{left:640px;top:980px;padding:18px 26px;border-radius:26px;background:linear-gradient(135deg,#2be37a,#13b257);font-weight:900;font-size:36px;box-shadow:0 18px 40px rgba(19,178,87,.5);z-index:20}
+#tap{position:absolute;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;border:6px solid #fff;opacity:0;z-index:20}
+#precio{left:60px;right:60px;top:430px;text-align:center}
+#precio .s{font-size:54px;font-weight:600;color:#c9c6e8}
+#precio .p{font-family:"Inter Display";font-size:180px;font-weight:900;letter-spacing:-10px;line-height:1;margin-top:30px}
+#precio .u{display:inline-block;margin-top:40px;padding:16px 38px;border-radius:999px;background:#ffffff14;border:2px solid #ffffff30;font-weight:800;font-size:38px;letter-spacing:2px}
+#checks{left:110px;right:110px;top:920px;display:flex;flex-direction:column;gap:20px}
+#checks div{display:flex;align-items:center;gap:24px;padding:20px 30px;border-radius:28px;background:#ffffff0d;border:2px solid #ffffff1a;font-size:44px;font-weight:700}
+#checks i{flex:none;width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,#3ee08f,#11a865);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:38px}
+#cta{left:0;right:0;top:470px;text-align:center}
+#cta .q{font-family:"Inter Display";font-weight:900;font-size:90px;letter-spacing:-2px}
+#cmt{display:flex;align-items:center;gap:26px;width:880px;margin:70px auto 0;background:#fff;color:#111;border-radius:40px;padding:34px 40px;text-align:left;box-shadow:0 40px 100px #0008}
+#cmt .av{flex:none;width:96px;height:96px;border-radius:50%;background:linear-gradient(135deg,#feda75,#d62976,#4f5bd5)}
+#cmt .u{font-size:30px;font-weight:700;color:#666}
+#cmt .t{font-size:74px;font-weight:900;letter-spacing:3px;min-height:86px}
+#caret{display:inline-block;width:6px;height:66px;background:#111;vertical-align:middle;margin-left:6px}
+#heart{margin-left:auto;font-size:62px;color:#ff3b5c}
+#cta .big{font-family:"Inter Display";font-weight:900;font-size:120px;letter-spacing:-3px;margin-top:80px;line-height:1}
+#cta .small{font-size:44px;color:#c9c6e8;margin-top:30px}
+</style></head><body><div id="stage"><div id="cam">
+  <div class="abs" id="hook"><div class="pill">👀 DUEÑO DE NEGOCIO</div><div class="big">¿Tu negocio<br>todavía <span class="red">NO</span><br>tiene página<br>web?</div></div>
+  <div class="abs tag" id="t1"><span>🏪 Almacén El Castillo · Tienda</span></div>
+  <div class="abs tag" id="t2"><span>✂️ Barbería · Citas en línea</span></div>
+  <div class="abs tag" id="t3"><span>📊 Panel de administración</span></div>
+  <div class="abs" id="phone"><div class="scr"><div class="notch"></div>
+    <img id="iTienda" src="img/tienda-larga.jpg"><img id="iDetalle" src="img/tienda-detalle.jpg">
+    <img id="iCorte" src="img/b-corte.jpg"><img id="iBarbero" src="img/b-barbero.jpg"><img id="iDia" src="img/b-dia.jpg"><img id="iHora" src="img/b-hora.jpg"><img id="iListo" src="img/b-listo.jpg">
+    <img id="iCitas" src="img/p-citas.jpg"><img id="iCortes" src="img/p-cortes.jpg">
+    <div id="tap"></div>
+  </div></div>
+  <div class="abs" id="waPop">💬 Pedido por WhatsApp</div>
+  <div class="abs" id="precio"><div class="s">Tu página web por solo</div><div class="p"><span class="hl">$400.000</span></div><div class="u">PAGO ÚNICO · SIN MENSUALIDADES</div></div>
+  <div class="abs" id="checks"><div><i>✓</i>Diseño para tu negocio</div><div><i>✓</i>Perfecta en el celular</div><div><i>✓</i>Lista en pocos días</div></div>
+  <div class="abs" id="cta"><div class="q">¿Quieres la tuya?</div>
+    <div id="cmt"><div class="av"></div><div><div class="u">tu_negocio</div><div class="t"><span id="typed"></span><span id="caret"></span></div></div><div id="heart">♡</div></div>
+    <div class="big">Comenta <span class="hl">“WEB”</span></div><div class="small">y te envío toda la info por DM 📩</div></div>
+</div></div>
+<script src="tiempos.js"></script>
+<script>window.NO_BRAND=true;window.HI=/^(no|web|Castillo|WhatsApp|barbería|corte|barbero|día|hora|solito|panel|celular|\$|único|WEB)/i;</script>
+<script src="../../tesauro-creditos/motor/base.js"></script>
+<script>
+const IMGS=['iTienda','iDetalle','iCorte','iBarbero','iDia','iHora','iListo','iCitas','iCortes'];
+function mostrar(t,id,a,b){ $(id).style.opacity=win(t,a,b,.2); }
+window.HIDE_CAPS=(t)=>t<LS(1)-.1||t>LS(5)-.1;
+window.scene=function(t){
+  const L1=LS(1),L2=LS(2),L3=LS(3),L4=LS(4),L5=LS(5);
+  $('cam').style.transform=`scale(${1.06-.06*ease(t/1)+punch(t,K('no'),.04)+punch(t,K('precio'),.05)})`;
+  flash(t,K('precio'),.35);
+  // gancho
+  { const el=$('hook'); el.style.opacity=clamp(t/.3)*clamp((L1-.2-t)/.3); el.querySelector('.big').style.transform=`scale(${.9+.1*back((t-.1)/.5)})`; }
+  // teléfono
+  { const p=ease((t-(L1-.3))/.6), out=easeIO((t-(L4-.4))/.5);
+    $('phone').style.opacity=t<L1-.3?0:1-out;
+    $('phone').style.transform=`translateY(${(1-p)*900+out*900+Math.sin(t*2)*8}px) rotate(${(1-p)*-6}deg)`; }
+  show($('t1'),t,L1-.1,L2-.2,.4,-40,.7); show($('t2'),t,L2-.1,L3-.2,.4,-40,.7); show($('t3'),t,L3-.1,L4-.3,.4,-40,.7);
+  // tienda: scroll del catálogo y luego detalle con WhatsApp
+  const tWa=K('wa');
+  mostrar(t,'iTienda',L1-.3,tWa-.35); mostrar(t,'iDetalle',tWa-.35,L2-.1);
+  { const h=$('iTienda').naturalHeight*($('iTienda').offsetWidth/$('iTienda').naturalWidth)||2975*(568/585);
+    const s=easeIO((t-(L1+.3))/((tWa-.5)-(L1+.3))); $('iTienda').style.transform=`translateY(${-s*(h-document.querySelector('#phone .scr').offsetHeight)}px)`; }
+  show($('waPop'),t,tWa-.1,L2-.15,.4,60,.5);
+  // barbería: cada pantalla cuando la voz la nombra
+  const kb=[['iCorte',L2-.1],['iBarbero',K('barbero')-.15],['iDia',K('dia')-.15],['iHora',K('hora')-.15],['iListo',K('solito')-.2]];
+  kb.forEach(([id,a],i)=>mostrar(t,id,a,i<kb.length-1?kb[i+1][1]:L3-.1));
+  // toque en cada elección
+  { const taps=[[K('corte'),250,470],[K('barbero'),250,450],[K('dia'),300,440],[K('hora'),400,460]];
+    let o=0,x=0,y=0; taps.forEach(([k,tx,ty])=>{const d=t-(k-.35); if(d>0&&d<.45){o=1-d/.45;x=tx;y=ty;}});
+    const tp=$('tap'); tp.style.opacity=o; tp.style.left=x+'px'; tp.style.top=y+'px'; tp.style.transform=`scale(${1.4-o*.6})`; }
+  // panel
+  mostrar(t,'iCitas',L3-.1,K('cel')-.1); mostrar(t,'iCortes',K('cel')-.1,L4);
+  // precio
+  { const el=$('precio'); el.style.opacity=clamp((t-(L4-.1))/.3)*clamp((L5-.2-t)/.3);
+    el.querySelector('.p').style.transform=`scale(${t<K('precio')-.1?.2:back((t-K('precio')+.1)/.5)})`; }
+  [...$('checks').children].forEach((c,i)=>{const a=K('precio')+.5+i*.35; c.style.opacity=clamp((t-a)/.3)*clamp((L5-.2-t)/.3); c.style.transform=`translateX(${(1-ease((t-a)/.35))*-200}px)`;});
+  // llamado
+  { const el=$('cta'); el.style.opacity=clamp((t-(L5-.15))/.3);
+    const n=Math.floor(clamp((t-K('cta')-.05)/.45)*3); $('typed').textContent='WEB'.slice(0,n);
+    $('caret').style.opacity=Math.floor(t*3)%2?0:1;
+    const lk=K('cta')+.7,liked=t>lk; $('heart').textContent=liked?'♥':'♡'; $('heart').style.transform=`scale(${liked?1+.5*Math.max(0,1-(t-lk)/.3):1})`;
+    el.querySelector('.big').style.transform=`scale(${t>K('cta')+.9?1+.025*Math.sin((t-K('cta'))*7):1})`; }
+};
+render(0);
+</script></body></html>
