@@ -82,7 +82,7 @@ def main(ruta):
                              speed=L.get('velocidad', vel), lang='es')
         v_ = L.get('voz', voz); suave = v_.startswith('ef_')
         tono = L.get('tono', g.get('tono', VOCES.get(v_, 158)))
-        audio = prosodia(audio, sr, tono, g.get('expresion', 1.12 if suave else 1.32))
+        audio = prosodia(audio, sr, tono, L.get('expresion', g.get('expresion', 1.12 if suave else 1.32)))
         if 'en' in L: t = L['en']
         pistas.append((t, audio))
         for kk, s, e in alinear(audio, sr, toks, t):

@@ -1,0 +1,30 @@
+{
+  "voz": "em_alex", "velocidad": 1.1, "pausa": 0.22, "inicio": 0.5,
+  "lineas": [
+    {"quien": "cliente1", "voz": "em_santa", "tono": 135, "velocidad": 1.2, "expresion": 1.4, "texto": "¡Llevo una {hora#hora1} esperando!"},
+    {"quien": "cliente2", "voz": "ef_dora", "tono": 220, "velocidad": 1.12, "expresion": 1.3, "texto": "¡Y yo le escribí por {WhatsApp#wa1} para las tres!"},
+    {"quien": "carlos", "voz": "em_santa", "tono": 112, "velocidad": 1.15, "expresion": 1.45, "texto": "¡Ay, ya no sé ni quién {sigue!#sigue}"},
+    {"quien": "luis", "voz": "em_alex", "tono": 150, "velocidad": 1.05, "expresion": 1.2, "texto": "Tranquilo, don {Carlos.#carlos} Eso se arregla con una página {web.#web}", "pausa": 0.35},
+    {"quien": "luis", "voz": "em_alex", "tono": 150, "velocidad": 1.08, "expresion": 1.2, "texto": "Mira: tus clientes escogen el {corte,#corte} el {barbero,#barbero} el {día,#dia} la {hora,#hora} y agendan {solitos.#solitos}"},
+    {"quien": "carlos", "voz": "em_santa", "tono": 112, "velocidad": 1.12, "expresion": 1.4, "texto": "¿Y yo cómo sé quién {viene?#viene}"},
+    {"quien": "luis", "voz": "em_alex", "tono": 150, "velocidad": 1.08, "expresion": 1.2, "texto": "Desde tu {panel#panel} ves las citas de cada barbero, en tu {celular.#cel}"},
+    {"quien": "carlos", "voz": "em_santa", "tono": 112, "velocidad": 1.12, "expresion": 1.4, "texto": "¿Y cuánto vale {eso?#vale}"},
+    {"quien": "luis", "voz": "em_alex", "tono": 150, "velocidad": 1.0, "expresion": 1.2, "texto": "{Cuatrocientos|cuatrocientos#precio} mil, pago {único.#unico}"},
+    {"quien": "carlos", "voz": "em_santa", "tono": 118, "velocidad": 1.1, "expresion": 1.5, "texto": "¡Hágale {pues!#hagale}", "pausa": 0.5},
+    {"quien": "luis", "voz": "em_alex", "tono": 150, "velocidad": 1.05, "expresion": 1.25, "texto": "¿Tú también quieres la {tuya?#tuya} Comenta {WEB|web#cta} y te mando la info."}
+  ],
+  "cola": 2.6,
+  "whoosh_lineas": false,
+  "musica": {"bpm": 100, "estilo": "trap"},
+  "sfx": [
+    {"tipo": "notif", "t": 0.2, "g": 0.6}, {"tipo": "notif", "t": 1.1, "g": 0.6}, {"tipo": "notif", "linea": 1, "dt": 0.6, "g": 0.6}, {"tipo": "notif", "linea": 2, "dt": 0.1, "g": 0.6},
+    {"tipo": "error", "clave": "sigue", "g": 0.7},
+    {"tipo": "ding", "linea": 3, "dt": -0.9}, {"tipo": "whoosh", "linea": 3, "dt": -0.7},
+    {"tipo": "ding", "clave": "web", "g": 0.8},
+    {"tipo": "click", "clave": "corte", "g": 2}, {"tipo": "click", "clave": "barbero", "g": 2}, {"tipo": "click", "clave": "dia", "g": 2}, {"tipo": "click", "clave": "hora", "g": 2},
+    {"tipo": "pop", "clave": "panel"},
+    {"tipo": "caja", "clave": "precio"}, {"tipo": "boom", "clave": "precio", "g": 0.6},
+    {"tipo": "boom", "clave": "hagale", "g": 0.7}, {"tipo": "ding", "clave": "hagale", "g": 0.8},
+    {"tipo": "teclas", "clave": "cta", "dt": 0.05, "n": 3, "cada": 0.13}
+  ]
+}
