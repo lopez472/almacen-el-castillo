@@ -134,21 +134,21 @@ const PJ={
   luis:{piel:'#e2ae84',tipoPelo:'rizado',pelo:'#1b1411',pelo2:'#2c211b',camisa:'#1d2442',cuello:'#161c35',polo:true,gafas:true,pantalon:'#1a1a1f'},
   carlos:{piel:'#c4875a',tipoPelo:'corto',pelo:'#2b2b2b',camisa:'#f2f2f2',delantal:true,bigote:true,pantalon:'#2a2a2a',cejas:'#222'},
   c1:{piel:'#a86d45',tipoPelo:'gorra',pelo:'#2e7d32',pelo2:'#1b5e20',camisa:'#f39c12',pantalon:'#2c3e50'},
-  c2:{piel:'#edc29d',tipoPelo:'largo',pelo:'#5a3215',pelo2:'#6e3f1c',camisa:'#e84393',pantalon:'#34495e'}
+  c2:{piel:'#8d5a3b',tipoPelo:'corto',pelo:'#2a1d14',camisa:'#2f80ed',bigote:true,pantalon:'#34495e',cejas:'#1a120c'}
 };
 for(const k in PJ) $(k).innerHTML=personaje(PJ[k]);
 const q=(id,s)=>$(id).querySelector(s), qa=(id,s)=>[...$(id).querySelectorAll(s)];
 // luces
 for(let i=0;i<14;i++){const f=document.createElement('div');f.className='foco';f.style.left=(i*82+10)+'px';f.style.top=(40+Math.sin(i*.9)*18+ (i%2)*20)+'px';$('luces').appendChild(f);}
 // burbujas de WhatsApp y emojis
-const BURB=['💬 ¿Hay cupo?','💬 Voy pa\' allá','💬 ¿A qué hora?','💬 ¿Me atiende?','💬 Llego en 5','💬 ¿Sí hay turno?','💬 ¡Responda!'];
+const BURB=['💬 ¿Hay cupo?','💬 Voy pa\' allá','💬 ¿A qué hora?','💬 ¿Me atiende?','💬 Llego en 5','💬 ¿Sí hay turno?','💬 ¡Responda!','💬 ¿Cuánto el fade?','💬 ¿Me guarda turno?','💬 ¡Ya llegué!','💬 ¿Atiende hoy?','💬 ¿¿Hola??'];
 const burbs=BURB.map((t,i)=>{const d=document.createElement('div');d.className='burb';d.textContent=t;$('fx').appendChild(d);return d;});
 const emo=['😤','💢','⏰'].map(e=>{const d=document.createElement('div');d.className='emoji';d.textContent=e;$('fx').appendChild(d);return d;});
 const COL=['#ffd84d','#38c6ff','#ff4d6e','#22d36b','#ffffff','#b07cff'];
 const CF=[...Array(70)].map((_,i)=>{const d=document.createElement('div');d.className='conf';d.style.background=COL[i%6];$('confs').appendChild(d);return{d,a:rnd()*Math.PI*2,v:500+rnd()*900,r:rnd()*720};});
 
 // quién habla en cada línea
-const QUIEN=['c1','c2','carlos','luis','luis','carlos','luis','carlos','luis','carlos','luis'];
+const QUIEN=['c1','c2','c1','c2','carlos','luis','luis','carlos','luis','carlos','luis','carlos','luis'];
 function hablando(t){ for(let i=0;i<TL.lines.length;i++){const L=TL.lines[i]; if(t>=L.t-.02&&t<=L.e+.05) return QUIEN[i];} return null; }
 const env=(t)=>{const i=Math.floor(t*30);return (window.ENV&&ENV[i])||0;};
 
@@ -180,8 +180,8 @@ window.HIDE_CAPS=(t)=>t>K('cta')+.15;
 window.scene=function(t){
   T=t;
   const L=i=>LS(i), E=i=>LE(i);
-  const tEnt=L(3)-1.0;               // entra Luis
-  const tCel=L(4)-.15, tPrecio=K('precio'), tHag=K('hagale'), tFin=L(10);
+  const tEnt=L(5)-1.0;               // entra Luis
+  const tCel=L(6)-.15, tPrecio=K('precio'), tHag=K('hagale'), tFin=L(12);
   // reloj loco
   $('hh').style.transform=`rotate(${180+t*90}deg)`; $('mm').style.transform=`rotate(${180+t*720}deg)`;
   // puerta
@@ -192,12 +192,12 @@ window.scene=function(t){
   // clientes en el sofá (solo se ven de la cintura para arriba)
   const calma=t>tHag;
   pose('c1',t,{x:760,y:1530,s:.82,mira:caos?-3:-6,ceja:caos?14:-4,cabeza:caos?Math.sin(t*4)*4:0,sonrie:calma,bD:caos?-20+Math.sin(t*8)*10:0,salto:caos&&hablando(t)==='c1'?-Math.abs(Math.sin(t*10))*8:0});
-  pose('c2',t,{x:960,y:1530,s:.8,dir:-1,mira:caos?4:6,ceja:caos?12:-4,sonrie:calma,bI:caos?25:0});
+  pose('c2',t,{x:960,y:1530,s:.82,dir:-1,mira:caos?4:6,ceja:caos?14:-4,sonrie:calma,bI:caos?25+Math.sin(t*7)*10:0,salto:caos&&hablando(t)==='c2'?-Math.abs(Math.sin(t*10))*8:0});
   // Don Carlos
-  const carlosX=conLuis?mix(560,600,ease((t-tEnt)/.8)):560;
+  const carlosX=conLuis?mix(500,600,ease((t-tEnt)/.8)):500;
   const feliz=t>tHag-.05;
-  pose('carlos',t,{x:carlosX,y:1610,dir:conLuis?-1:1,cel:caos,bD:caos?-110+Math.sin(t*20)*6:(t>tHag?-150:0),bI:caos?20:(t>tHag?-150:0),
-    ceja:feliz?-6:(caos?18:8),sudor:caos||t<L(5)-.2&&t<tCel,mira:caos?Math.sin(t*3)*5:-6,sonrie:feliz,brillo:(t>tCel&&t<tPrecio-.3)?.12+.06*Math.sin(t*14):0,
+  pose('carlos',t,{x:carlosX,y:1610,dir:conLuis?-1:1,cel:caos,bD:caos?-55+Math.sin(t*20)*6:(t>tHag?-150:0),bI:caos?20:(t>tHag?-150:0),
+    ceja:feliz?-6:(caos?18:8),sudor:caos||t<L(7)-.2&&t<tCel,mira:caos?Math.sin(t*3)*5:-6,sonrie:feliz,brillo:(t>tCel&&t<tPrecio-.3)?.12+.06*Math.sin(t*14):0,
     salto:t>tHag?-Math.abs(Math.sin((t-tHag)*7))*60*Math.exp(-(t-tHag)*.8):0,cabeza:caos?Math.sin(t*12)*3:0});
   // Luis
   const camina=clamp((t-tEnt)/1.1);
@@ -207,7 +207,7 @@ window.scene=function(t){
   pose('luis',t,{x:luisX,y:1610,salto:paso,cel:t>tEnt&&t<tFin+.3,bD:muestra?-80:(apunta?-150:(t>tHag?-40:-10)),bI:apunta?10:5,ceja:-4,sonrie:t>tEnt+1,mira:apunta?0:5,cabeza:apunta?0:0});
   $('luis').style.opacity=t>tEnt-.05?1:0;
   // burbujas de WhatsApp saliendo del celular de Carlos en el caos
-  burbs.forEach((b,i)=>{const st=.15+i*.42, d=t-st; const vis=d>0&&d<2.2&&caos;
+  burbs.forEach((b,i)=>{const st=.15+i*.48, d=t-st; const vis=d>0&&d<2.2&&caos;
     b.style.opacity=vis?Math.min(1,d*5,(2.2-d)*2):0; const ang=-2.3+i*.55;
     b.style.transform=`translate(${600+Math.cos(ang)*d*240-60}px,${880+Math.sin(ang)*d*200-d*120}px) scale(${.6+.4*back(d/.3)})`;});
   emo.forEach((e,i)=>{const pos=[[690,760],[1000,770],[520,500]][i]; e.style.opacity=caos?(.7+.3*Math.sin(t*5+i)):0;
@@ -219,9 +219,11 @@ window.scene=function(t){
   if(t<L(0)-.1) c=camMix([1.25,540,980],W,clamp(t/.6));
   else if(t<L(1)-.1) c=camMix(W,C1,ease((t-L(0)+.1)/.35));
   else if(t<L(2)-.1) c=camMix(C1,C2,ease((t-L(1)+.1)/.35));
-  else if(t<tEnt) c=camMix(C2,CA,ease((t-L(2)+.1)/.35));
-  else if(t<L(3)+.4) c=camMix(CA,ENT,ease((t-tEnt)/.5));
-  else if(t<tCel) c=camMix(ENT,DUO,ease((t-L(3)-.4)/.5));
+  else if(t<L(3)-.1) c=camMix(C2,C1,ease((t-L(2)+.1)/.3));
+  else if(t<L(4)-.1) c=camMix(C1,C2,ease((t-L(3)+.1)/.3));
+  else if(t<tEnt) c=camMix(C2,CA,ease((t-L(4)+.1)/.35));
+  else if(t<L(5)+.4) c=camMix(CA,ENT,ease((t-tEnt)/.5));
+  else if(t<tCel) c=camMix(ENT,DUO,ease((t-L(5)-.4)/.5));
   else if(t<tPrecio-.3) c=camMix(DUO,CARA,ease((t-tCel)/.45));
   else if(t<tFin-.1) c=camMix(CARA,[1.3,450,960],ease((t-(tPrecio-.3))/.45));
   else c=camMix([1.3,450,960],LUISF,ease((t-tFin+.1)/.5));
