@@ -102,8 +102,8 @@
 <div class="esc" id="e9">
   <div class="t" style="top:360px;font-size:110px">¿QUIERES<br>LA <span class="am">TUYA?</span></div>
   <div id="cmt"><div class="av"></div><div><div class="u">tu_barberia</div><div class="tx"><span id="typed"></span><span id="caret"></span></div></div><div id="heart">♡</div></div>
-  <div class="t" style="top:1240px;font-size:100px">COMENTA <span class="am">"WEB"</span></div>
-  <div class="t" style="top:1380px;font-size:50px;letter-spacing:0">y te mando la info por privado 📩</div>
+  <div class="t" style="top:1220px;font-size:76px">PARA MÁS INFORMACIÓN</div>
+  <div class="t" style="top:1320px;font-size:110px">ESCRIBE <span class="am">"WEB"</span></div>
   
 </div>
 <div id="glitch"></div>
@@ -130,7 +130,7 @@ window.scene=function(t){
   let z=0; cortes.forEach(c=>{z+=punch(t,c,.08);});
   const tem=t<K('hasta')?Math.sin(t*41)*3:0;
   $('cam').style.transform=`scale(${1+z}) translate(${tem}px,${Math.cos(t*37)*tem*.6}px)`;
-  flash(t,K('hasta'),.8); flash(t,K('listo'),.25); flash(t,K('precio'),.35);
+  flash(t,K('hasta'),.8); flash(t,K('listo'),.25); 
   $('glitch').style.opacity=Math.max(win(t,K('hasta')-.05,K('hasta')+.35,.05)*.9, win(t,K('sol')-.1,K('sol')+.15,.05)*.6);
   // 1. gancho
   { const a=pop($('h1'),t,0,.35,-80,.4); pop($('h2'),t,.85,.3,80,.3);
