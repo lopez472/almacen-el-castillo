@@ -1,0 +1,98 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:wght@500;600;700;800&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--oro:#d9a95b;--oro2:#f3d08a;--fucsia:#ff3d9a;--morado:#9b5cff;--fondo:#07050c}
+html,body{width:1080px;height:1350px;overflow:hidden;background:var(--fondo);font-family:"Montserrat",sans-serif;color:#fff}
+.f{position:absolute;inset:0;overflow:hidden;
+  background:radial-gradient(620px 420px at 15% 8%,rgba(155,92,255,.32),transparent 70%),
+             radial-gradient(560px 420px at 92% 18%,rgba(255,61,154,.25),transparent 70%),
+             radial-gradient(700px 500px at 50% 104%,rgba(217,169,91,.22),transparent 70%),
+             radial-gradient(500px 380px at 0% 70%,rgba(255,61,154,.12),transparent 70%),
+             radial-gradient(500px 380px at 100% 75%,rgba(155,92,255,.14),transparent 70%),var(--fondo)}
+/* haces de luz suaves */
+.haz{position:absolute;top:-80px;width:340px;height:900px;filter:blur(30px);opacity:.22;transform-origin:50% 0}
+.punto{position:absolute;border-radius:50%;filter:blur(1px)}
+.chispa{position:absolute;width:14px;height:14px;background:var(--oro2);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:.85}
+.c{position:relative;z-index:2;text-align:center}
+.logo{display:block;margin:44px auto 0;width:400px;filter:drop-shadow(0 0 18px rgba(217,169,91,.35))}
+h1{font-family:"Michroma",sans-serif;font-weight:400;font-size:92px;letter-spacing:22px;margin:18px 0 0 22px;
+  background:linear-gradient(180deg,#fff 40%,#e9dcff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 30px rgba(155,92,255,.35)}
+.sub{display:inline-block;margin-top:14px;padding:9px 26px;border-radius:999px;border:1px solid rgba(217,169,91,.55);background:rgba(217,169,91,.08);
+  font-weight:700;font-size:19px;letter-spacing:7px;color:var(--oro2)}
+.mes{display:flex;align-items:center;gap:26px;margin:52px 70px 26px}
+.mes:before,.mes:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--oro))}
+.mes:after{background:linear-gradient(90deg,var(--oro),transparent)}
+.mes span{font-family:"Michroma";font-size:32px;letter-spacing:9px;color:var(--oro2);text-shadow:0 0 18px rgba(217,169,91,.4)}
+.fila{display:flex;justify-content:center;gap:14px;margin-bottom:18px}
+.d{position:relative;width:126px;height:132px;border-radius:20px;padding-top:16px;
+  background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1.5px solid var(--b,rgba(217,169,91,.45));
+  box-shadow:0 10px 26px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08)}
+.d .dia{font-weight:700;font-size:15px;letter-spacing:4px;color:var(--b2,#d8cfe8)}
+.d .n{font-family:"Michroma";font-size:50px;line-height:1.15;margin-top:2px}
+.d .r{width:28px;height:3px;border-radius:2px;margin:6px auto 0;background:var(--b,var(--oro))}
+.d .esp{font-weight:800;font-size:13px;letter-spacing:2px;margin-top:6px;color:var(--oro2)}
+.vie{--b:rgba(255,61,154,.75);--b2:#ffb3d6}
+.sab{--b:rgba(155,92,255,.8);--b2:#d4bcff}
+.otro{--b:rgba(217,169,91,.6);--b2:#ecd9b3}
+.especial{background:linear-gradient(160deg,rgba(217,169,91,.28),rgba(217,169,91,.06));--b:var(--oro2);box-shadow:0 0 26px rgba(217,169,91,.35),0 10px 26px rgba(0,0,0,.45)}
+.especial .ico{position:absolute;top:-17px;right:-10px;width:40px;height:40px;border-radius:50%;background:#140d1f;border:1.5px solid var(--oro2);display:flex;align-items:center;justify-content:center;font-size:21px}
+.navidad{background:linear-gradient(160deg,rgba(220,40,60,.32),rgba(30,140,80,.14));--b:#ff6a7a;box-shadow:0 0 26px rgba(255,80,100,.35),0 10px 26px rgba(0,0,0,.45)}
+.navidad .esp{color:#ffd0d6}
+.leyenda{display:flex;justify-content:center;gap:26px;margin-top:30px;font-weight:700;font-size:15px;letter-spacing:2px;color:#cfc6dd}
+.leyenda i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:8px;vertical-align:-1px}
+.pie{position:absolute;left:0;right:0;bottom:52px;z-index:2;text-align:center}
+.reserva{display:inline-flex;align-items:center;gap:16px;padding:18px 40px;border-radius:999px;
+  background:linear-gradient(90deg,rgba(155,92,255,.25),rgba(255,61,154,.25));border:1.5px solid rgba(255,255,255,.25);box-shadow:0 0 40px rgba(255,61,154,.22)}
+.reserva b{font-weight:800;font-size:26px;letter-spacing:6px}
+.reserva span{font-weight:800;font-size:26px;letter-spacing:4px;color:var(--oro2)}
+.legal{margin-top:20px;font-size:13.5px;color:#9a92a8}
+</style></head><body><div class="f" id="f"></div>
+<div class="c">
+  <img class="logo" src="logo-transparente.png" alt="Sandunga">
+  <h1>AGENDA</h1>
+  <div class="sub">✨ TEMPORADA DE FIN DE AÑO ✨</div>
+
+  <div class="mes"><span>DICIEMBRE 2026</span></div>
+  <div class="fila">
+    <div class="d vie"><div class="dia">VIE</div><div class="n">4</div><div class="r"></div></div>
+    <div class="d sab"><div class="dia">SÁB</div><div class="n">5</div><div class="r"></div></div>
+    <div class="d otro especial"><div class="ico">🕯️</div><div class="dia">LUN</div><div class="n">7</div><div class="esp">VELITAS</div></div>
+    <div class="d otro especial"><div class="ico">🎉</div><div class="dia">MAR</div><div class="n">8</div><div class="esp">FESTIVO</div></div>
+    <div class="d vie"><div class="dia">VIE</div><div class="n">11</div><div class="r"></div></div>
+    <div class="d sab"><div class="dia">SÁB</div><div class="n">12</div><div class="r"></div></div>
+    <div class="d vie"><div class="dia">VIE</div><div class="n">18</div><div class="r"></div></div>
+  </div>
+  <div class="fila">
+    <div class="d sab"><div class="dia">SÁB</div><div class="n">19</div><div class="r"></div></div>
+    <div class="d vie navidad especial"><div class="ico">🎄</div><div class="dia">VIE</div><div class="n">25</div><div class="esp">NAVIDAD</div></div>
+    <div class="d sab"><div class="dia">SÁB</div><div class="n">26</div><div class="r"></div></div>
+    <div class="d otro"><div class="dia">LUN</div><div class="n">28</div><div class="r"></div></div>
+    <div class="d otro"><div class="dia">MAR</div><div class="n">29</div><div class="r"></div></div>
+    <div class="d otro"><div class="dia">MIÉ</div><div class="n">30</div><div class="r"></div></div>
+  </div>
+
+  <div class="mes"><span>ENERO 2027</span></div>
+  <div class="fila">
+    <div class="d vie especial"><div class="ico">🥂</div><div class="dia">VIE</div><div class="n">1</div><div class="esp">AÑO NUEVO</div></div>
+    <div class="d sab"><div class="dia">SÁB</div><div class="n">2</div><div class="r"></div></div>
+    <div class="d otro"><div class="dia">DOM</div><div class="n">3</div><div class="r"></div></div>
+    <div class="d vie"><div class="dia">VIE</div><div class="n">8</div><div class="r"></div></div>
+    <div class="d sab"><div class="dia">SÁB</div><div class="n">9</div><div class="r"></div></div>
+  </div>
+  <div class="leyenda"><span><i style="background:#ff3d9a"></i>VIERNES</span><span><i style="background:#9b5cff"></i>SÁBADOS</span><span><i style="background:#d9a95b"></i>FECHAS ESPECIALES</span></div>
+</div>
+<div class="pie">
+  <div class="reserva"><b>RESERVA TU MESA</b><span>· [TU NÚMERO]</span></div>
+  <div class="legal">El exceso de alcohol es perjudicial para la salud. Prohíbase el expendio de bebidas embriagantes a menores de edad. +18</div>
+</div>
+<script>
+// haces de luz, luces desenfocadas y algunas chispas doradas (posiciones fijas)
+const f=document.getElementById('f');
+[[60,-18,'#9b5cff'],[820,16,'#ff3d9a'],[430,4,'#d9a95b']].forEach(([x,r,c])=>{const h=document.createElement('div');h.className='haz';h.style.left=x+'px';h.style.transform=`rotate(${r}deg)`;h.style.background=`linear-gradient(${c},transparent)`;f.appendChild(h);});
+let s=7;const rnd=()=>(s=(s*9301+49297)%233280)/233280;
+const cols=['rgba(255,61,154,.32)','rgba(155,92,255,.32)','rgba(243,208,138,.38)'];
+for(let i=0;i<24;i++){const p=document.createElement('div');p.className='punto';const z=4+rnd()*14;p.style.width=p.style.height=z+'px';
+  p.style.left=rnd()*1080+'px';p.style.top=rnd()*1350+'px';p.style.background=cols[i%3];p.style.boxShadow=`0 0 ${z*2}px ${cols[i%3]}`;f.appendChild(p);}
+[[120,120],[940,90],[70,520],[1010,560],[160,1180],[930,1160],[300,40],[780,260]].forEach(([x,y],i)=>{const c=document.createElement('div');c.className='chispa';c.style.left=x+'px';c.style.top=y+'px';c.style.transform=`scale(${.8+(i%3)*.4})`;f.appendChild(c);});
+</script></body></html>
