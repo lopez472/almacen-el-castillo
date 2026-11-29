@@ -5,53 +5,65 @@
 :root{--oro:#d9a95b;--oro2:#f3d08a;--fucsia:#ff3d9a;--morado:#9b5cff;--fondo:#07050c}
 html,body{width:1080px;height:1350px;overflow:hidden;background:var(--fondo);font-family:"Montserrat",sans-serif;color:#fff}
 .f{position:absolute;inset:0;overflow:hidden;
-  background:radial-gradient(620px 420px at 15% 8%,rgba(155,92,255,.32),transparent 70%),
-             radial-gradient(560px 420px at 92% 18%,rgba(255,61,154,.25),transparent 70%),
-             radial-gradient(700px 500px at 50% 104%,rgba(217,169,91,.22),transparent 70%),
-             radial-gradient(500px 380px at 0% 70%,rgba(255,61,154,.12),transparent 70%),
-             radial-gradient(500px 380px at 100% 75%,rgba(155,92,255,.14),transparent 70%),var(--fondo)}
-/* haces de luz suaves */
-.haz{position:absolute;top:-80px;width:340px;height:900px;filter:blur(30px);opacity:.22;transform-origin:50% 0}
-.punto{position:absolute;border-radius:50%;filter:blur(1px)}
+  background:radial-gradient(560px 420px at 12% 12%,rgba(155,92,255,.34),transparent 70%),
+             radial-gradient(560px 420px at 90% 12%,rgba(255,61,154,.28),transparent 70%),
+             radial-gradient(760px 420px at 50% 100%,rgba(217,169,91,.28),transparent 70%),
+             radial-gradient(500px 380px at 0% 60%,rgba(255,61,154,.12),transparent 70%),
+             radial-gradient(500px 380px at 100% 60%,rgba(155,92,255,.14),transparent 70%),var(--fondo)}
+.punto{position:absolute;border-radius:50%}
 .chispa{position:absolute;width:14px;height:14px;background:var(--oro2);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:.85}
-.c{position:relative;z-index:2;text-align:center}
-.logo{display:block;margin:44px auto 0;width:400px;filter:drop-shadow(0 0 18px rgba(217,169,91,.35))}
-h1{font-family:"Michroma",sans-serif;font-weight:400;font-size:92px;letter-spacing:22px;margin:18px 0 0 22px;
+/* botellas */
+.bot{position:absolute;z-index:1;filter:drop-shadow(0 18px 26px rgba(0,0,0,.65)) drop-shadow(0 0 18px rgba(243,208,138,.18))}
+.bot img{display:block;height:100%}
+.luz{position:absolute;z-index:0;border-radius:50%;filter:blur(40px)}
+.refl{position:absolute;z-index:1;transform:scaleY(-1);opacity:.22;-webkit-mask-image:linear-gradient(transparent 55%,#000);mask-image:linear-gradient(transparent 55%,#000)}
+.refl img{display:block;height:100%}
+.barra{position:absolute;left:-20px;right:-20px;bottom:0;height:120px;z-index:1;background:linear-gradient(180deg,rgba(30,18,40,.0),rgba(20,12,28,.85))}
+.barra:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,rgba(243,208,138,.7),transparent)}
+/* contenido */
+.c{position:relative;z-index:3;text-align:center}
+.logo{display:block;margin:34px auto 0;width:330px;filter:drop-shadow(0 0 18px rgba(217,169,91,.35))}
+h1{font-family:"Michroma",sans-serif;font-weight:400;font-size:70px;letter-spacing:16px;margin:12px 0 0 16px;
   background:linear-gradient(180deg,#fff 40%,#e9dcff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 30px rgba(155,92,255,.35)}
-.sub{display:inline-block;margin-top:14px;padding:9px 26px;border-radius:999px;border:1px solid rgba(217,169,91,.55);background:rgba(217,169,91,.08);
-  font-weight:700;font-size:19px;letter-spacing:7px;color:var(--oro2)}
-.mes{display:flex;align-items:center;gap:26px;margin:52px 70px 26px}
+.sub{display:inline-block;margin-top:10px;padding:8px 22px;border-radius:999px;border:1px solid rgba(217,169,91,.55);background:rgba(10,6,16,.75);
+  font-weight:700;font-size:16px;letter-spacing:6px;color:var(--oro2)}
+.mes{display:flex;align-items:center;gap:22px;margin:26px 60px 14px}
 .mes:before,.mes:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--oro))}
 .mes:after{background:linear-gradient(90deg,var(--oro),transparent)}
-.mes span{font-family:"Michroma";font-size:32px;letter-spacing:9px;color:var(--oro2);text-shadow:0 0 18px rgba(217,169,91,.4)}
-.fila{display:flex;justify-content:center;gap:14px;margin-bottom:18px}
-.d{position:relative;width:126px;height:132px;border-radius:20px;padding-top:16px;
-  background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1.5px solid var(--b,rgba(217,169,91,.45));
-  box-shadow:0 10px 26px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08)}
-.d .dia{font-weight:700;font-size:15px;letter-spacing:4px;color:var(--b2,#d8cfe8)}
-.d .n{font-family:"Michroma";font-size:50px;line-height:1.15;margin-top:2px}
-.d .r{width:28px;height:3px;border-radius:2px;margin:6px auto 0;background:var(--b,var(--oro))}
-.d .esp{font-weight:800;font-size:13px;letter-spacing:2px;margin-top:6px;color:var(--oro2)}
-.vie{--b:rgba(255,61,154,.75);--b2:#ffb3d6}
-.sab{--b:rgba(155,92,255,.8);--b2:#d4bcff}
-.otro{--b:rgba(217,169,91,.6);--b2:#ecd9b3}
-.especial{background:linear-gradient(160deg,rgba(217,169,91,.28),rgba(217,169,91,.06));--b:var(--oro2);box-shadow:0 0 26px rgba(217,169,91,.35),0 10px 26px rgba(0,0,0,.45)}
-.especial .ico{position:absolute;top:-17px;right:-10px;width:40px;height:40px;border-radius:50%;background:#140d1f;border:1.5px solid var(--oro2);display:flex;align-items:center;justify-content:center;font-size:21px}
-.navidad{background:linear-gradient(160deg,rgba(220,40,60,.32),rgba(30,140,80,.14));--b:#ff6a7a;box-shadow:0 0 26px rgba(255,80,100,.35),0 10px 26px rgba(0,0,0,.45)}
+.mes span{font-family:"Michroma";font-size:28px;letter-spacing:8px;color:var(--oro2);text-shadow:0 0 18px rgba(217,169,91,.4)}
+.fila{display:flex;justify-content:center;gap:12px;margin-bottom:12px}
+.d{position:relative;width:124px;height:116px;border-radius:18px;padding-top:12px;
+  background:linear-gradient(160deg,rgba(28,18,40,.92),rgba(14,9,22,.92));border:1.5px solid var(--b,rgba(217,169,91,.45));
+  box-shadow:0 10px 26px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08)}
+.d .dia{font-weight:700;font-size:14px;letter-spacing:4px;color:var(--b2,#d8cfe8)}
+.d .n{font-family:"Michroma";font-size:44px;line-height:1.15;margin-top:2px}
+.d .r{width:26px;height:3px;border-radius:2px;margin:5px auto 0;background:var(--b,var(--oro))}
+.d .esp{font-weight:800;font-size:12px;letter-spacing:2px;margin-top:4px;color:var(--oro2)}
+.vie{--b:rgba(255,61,154,.8);--b2:#ffb3d6}
+.sab{--b:rgba(155,92,255,.85);--b2:#d4bcff}
+.otro{--b:rgba(217,169,91,.65);--b2:#ecd9b3}
+.especial{background:linear-gradient(160deg,rgba(90,64,24,.95),rgba(30,20,10,.95));--b:var(--oro2);box-shadow:0 0 24px rgba(217,169,91,.4),0 10px 26px rgba(0,0,0,.5)}
+.especial .ico{position:absolute;top:-16px;right:-9px;width:38px;height:38px;border-radius:50%;background:#140d1f;border:1.5px solid var(--oro2);display:flex;align-items:center;justify-content:center;font-size:19px}
+.navidad{background:linear-gradient(160deg,rgba(120,20,34,.95),rgba(20,70,40,.9));--b:#ff6a7a;box-shadow:0 0 24px rgba(255,80,100,.4),0 10px 26px rgba(0,0,0,.5)}
 .navidad .esp{color:#ffd0d6}
-.leyenda{display:flex;justify-content:center;gap:26px;margin-top:30px;font-weight:700;font-size:15px;letter-spacing:2px;color:#cfc6dd}
-.leyenda i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:8px;vertical-align:-1px}
-.botellas{position:absolute;left:0;right:0;bottom:0;height:300px;z-index:1;display:flex;justify-content:center;align-items:flex-end;gap:22px;pointer-events:none;
-  -webkit-mask-image:linear-gradient(transparent,#000 30%);mask-image:linear-gradient(transparent,#000 22%)}
-.botellas svg{filter:drop-shadow(0 0 22px rgba(217,169,91,.25)) drop-shadow(0 18px 24px rgba(0,0,0,.6))}
-.piso{position:absolute;left:0;right:0;bottom:0;height:120px;z-index:1;background:linear-gradient(transparent,rgba(7,5,12,.85))}
-.pie{position:absolute;left:0;right:0;bottom:26px;z-index:2;text-align:center}
-.reserva{display:inline-flex;align-items:center;gap:16px;padding:18px 40px;border-radius:999px;
-  background:linear-gradient(90deg,rgba(155,92,255,.25),rgba(255,61,154,.25));border:1.5px solid rgba(255,255,255,.25);box-shadow:0 0 40px rgba(255,61,154,.22)}
-.reserva b{font-weight:800;font-size:26px;letter-spacing:6px}
-.reserva span{font-weight:800;font-size:26px;letter-spacing:4px;color:var(--oro2)}
-.legal{display:inline-block;margin-top:0;padding:6px 14px;border-radius:10px;background:rgba(7,5,12,.7);text-shadow:0 2px 8px #000;font-size:13.5px;color:#9a92a8}
+.leyenda{display:inline-flex;gap:22px;margin-top:6px;padding:7px 18px;border-radius:999px;background:rgba(10,6,16,.7);font-weight:700;font-size:13px;letter-spacing:2px;color:#cfc6dd}
+.leyenda i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.legal{position:absolute;left:0;right:0;bottom:14px;z-index:4;text-align:center;font-size:12.5px;color:#b9b0c8;text-shadow:0 2px 6px #000}
 </style></head><body><div class="f" id="f"></div>
+
+<!-- botellas de arriba, a los lados del logo -->
+<div class="luz" style="left:-60px;top:40px;width:360px;height:360px;background:rgba(155,92,255,.35)"></div>
+<div class="luz" style="right:-60px;top:40px;width:360px;height:360px;background:rgba(255,61,154,.3)"></div>
+<div class="bot" style="left:-34px;top:62px;height:270px;transform:rotate(-8deg)"><img src="botellas/old-parr.png"></div>
+<div class="bot" style="left:92px;top:40px;height:310px;transform:rotate(5deg)"><img src="botellas/buchanans.png"></div>
+<div class="bot" style="right:-26px;top:56px;height:290px;transform:rotate(8deg)"><img src="botellas/ron-viejo-caldas.png"></div>
+<div class="bot" style="right:104px;top:48px;height:280px;transform:rotate(-5deg)"><img src="botellas/ron-medellin-8.png"></div>
+
+<!-- fila de botellas abajo -->
+<div class="luz" style="left:40px;bottom:20px;width:1000px;height:340px;background:rgba(243,208,138,.25)"></div>
+<div id="fila"></div>
+<div class="barra"></div>
+
 <div class="c">
   <img class="logo" src="logo-transparente.png" alt="Sandunga">
   <h1>AGENDA</h1>
@@ -86,57 +98,21 @@ h1{font-family:"Michroma",sans-serif;font-weight:400;font-size:92px;letter-spaci
   </div>
   <div class="leyenda"><span><i style="background:#ff3d9a"></i>VIERNES</span><span><i style="background:#9b5cff"></i>SÁBADOS</span><span><i style="background:#d9a95b"></i>FECHAS ESPECIALES</span></div>
 </div>
-<div class="botellas"><svg width="81" height="224" viewBox="0 0 120 330">
-<defs><linearGradient id="gRONVIE120" x1="0" x2="1"><stop offset="0" stop-color="#2a1606"/><stop offset=".35" stop-color="#5a3a14"/><stop offset=".7" stop-color="#2a1606"/><stop offset="1" stop-color="#2a1606"/></linearGradient></defs>
-<path d="M44.4 26.400000000000002 L44.4 99.0 Q4.8 118.8 4.8 145.2 L4.8 320.09999999999997 Q4.8 330 14.399999999999999 330 L105.6 330 Q115.19999999999999 330 115.19999999999999 320.09999999999997 L115.19999999999999 145.2 Q115.19999999999999 118.8 75.6 99.0 L75.6 26.400000000000002Z" fill="url(#gRONVIE120)" stroke="rgba(255,255,255,.25)" stroke-width="2"/>
-<rect x="41.4" y="0" width="37.2" height="29.7" rx="5" fill="#1a1a1a"/>
-<rect x="14.399999999999999" y="171.6" width="91.2" height="99.0" rx="6" fill="#efe2c4"/>
-<text x="60.0" y="207.9" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="9.8" fill="#7a1b1b" letter-spacing="0">RON VIEJO</text>
-<text x="60.0" y="237.6" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="15.600000000000001" fill="#7a1b1b">DE CALDAS</text>
-<rect x="19.2" y="115.49999999999999" width="8.4" height="181.50000000000003" rx="4" fill="rgba(255,255,255,.22)"/>
-</svg><svg width="74" height="258" viewBox="0 0 110 380">
-<defs><linearGradient id="gAGUARD110" x1="0" x2="1"><stop offset="0" stop-color="rgba(120,150,165,.45)"/><stop offset=".35" stop-color="rgba(200,225,235,.55)"/><stop offset=".7" stop-color="rgba(120,150,165,.45)"/><stop offset="1" stop-color="rgba(120,150,165,.45)"/></linearGradient></defs>
-<path d="M40.7 30.400000000000002 L40.7 98.8 C2.2 129.20000000000002 2.2 159.6 2.2 190.0 L2.2 364.8 Q2.2 380 11.0 380 L99.0 380 Q107.8 380 107.8 364.8 L107.8 190.0 C107.8 159.6 107.8 129.20000000000002 69.3 98.8 L69.3 30.400000000000002Z" fill="url(#gAGUARD110)" stroke="rgba(255,255,255,.25)" stroke-width="2"/>
-<rect x="37.7" y="0" width="34.6" height="34.199999999999996" rx="5" fill="#f2c200"/>
-<rect x="13.2" y="197.6" width="83.6" height="114.0" rx="6" fill="#ffffff"/>
-<text x="55.0" y="239.4" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="9.0" fill="#0b3d91" letter-spacing="0">AGUARDIENTE</text>
-<text x="55.0" y="273.59999999999997" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="14.3" fill="#0b3d91">ANTIOQUEÑO</text>
-<rect x="17.6" y="133.0" width="7.700000000000001" height="209.00000000000003" rx="4" fill="rgba(255,255,255,.22)"/>
-</svg><svg width="88" height="238" viewBox="0 0 130 350">
-<defs><linearGradient id="gRON130" x1="0" x2="1"><stop offset="0" stop-color="#341a05"/><stop offset=".35" stop-color="#6b3a10"/><stop offset=".7" stop-color="#341a05"/><stop offset="1" stop-color="#341a05"/></linearGradient></defs>
-<path d="M48.099999999999994 28.0 L48.099999999999994 91.0 C2.6 119.00000000000001 2.6 147.0 2.6 175.0 L2.6 336.0 Q2.6 350 13.0 350 L117.0 350 Q127.39999999999999 350 127.39999999999999 336.0 L127.39999999999999 175.0 C127.39999999999999 147.0 127.39999999999999 119.00000000000001 81.9 91.0 L81.9 28.0Z" fill="url(#gRON130)" stroke="rgba(255,255,255,.25)" stroke-width="2"/>
-<rect x="45.099999999999994" y="0" width="39.800000000000004" height="31.5" rx="5" fill="#c9a24f"/>
-<rect x="15.6" y="182.0" width="98.8" height="105.0" rx="6" fill="#111111"/>
-<text x="65.0" y="220.5" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="10.6" fill="#d9a95b" letter-spacing="0">RON</text>
-<text x="65.0" y="252.0" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="16.900000000000002" fill="#d9a95b">MEDELLÍN</text>
-<rect x="20.8" y="122.49999999999999" width="9.100000000000001" height="192.50000000000003" rx="4" fill="rgba(255,255,255,.22)"/>
-</svg><svg width="74" height="258" viewBox="0 0 110 380">
-<defs><linearGradient id="gAGUARD110" x1="0" x2="1"><stop offset="0" stop-color="rgba(120,150,165,.45)"/><stop offset=".35" stop-color="rgba(200,225,235,.55)"/><stop offset=".7" stop-color="rgba(120,150,165,.45)"/><stop offset="1" stop-color="rgba(120,150,165,.45)"/></linearGradient></defs>
-<path d="M40.7 30.400000000000002 L40.7 98.8 C2.2 129.20000000000002 2.2 159.6 2.2 190.0 L2.2 364.8 Q2.2 380 11.0 380 L99.0 380 Q107.8 380 107.8 364.8 L107.8 190.0 C107.8 159.6 107.8 129.20000000000002 69.3 98.8 L69.3 30.400000000000002Z" fill="url(#gAGUARD110)" stroke="rgba(255,255,255,.25)" stroke-width="2"/>
-<rect x="37.7" y="0" width="34.6" height="34.199999999999996" rx="5" fill="#f2c200"/>
-<rect x="13.2" y="197.6" width="83.6" height="114.0" rx="6" fill="#ffffff"/>
-<text x="55.0" y="239.4" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="9.0" fill="#0b3d91" letter-spacing="0">AGUARDIENTE</text>
-<text x="55.0" y="273.59999999999997" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="14.3" fill="#0b3d91">ANTIOQUEÑO</text>
-<rect x="17.6" y="133.0" width="7.700000000000001" height="209.00000000000003" rx="4" fill="rgba(255,255,255,.22)"/>
-</svg><svg width="81" height="224" viewBox="0 0 120 330">
-<defs><linearGradient id="gRONVIE120" x1="0" x2="1"><stop offset="0" stop-color="#2a1606"/><stop offset=".35" stop-color="#5a3a14"/><stop offset=".7" stop-color="#2a1606"/><stop offset="1" stop-color="#2a1606"/></linearGradient></defs>
-<path d="M44.4 26.400000000000002 L44.4 99.0 Q4.8 118.8 4.8 145.2 L4.8 320.09999999999997 Q4.8 330 14.399999999999999 330 L105.6 330 Q115.19999999999999 330 115.19999999999999 320.09999999999997 L115.19999999999999 145.2 Q115.19999999999999 118.8 75.6 99.0 L75.6 26.400000000000002Z" fill="url(#gRONVIE120)" stroke="rgba(255,255,255,.25)" stroke-width="2"/>
-<rect x="41.4" y="0" width="37.2" height="29.7" rx="5" fill="#1a1a1a"/>
-<rect x="14.399999999999999" y="171.6" width="91.2" height="99.0" rx="6" fill="#efe2c4"/>
-<text x="60.0" y="207.9" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="9.8" fill="#7a1b1b" letter-spacing="0">RON VIEJO</text>
-<text x="60.0" y="237.6" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="15.600000000000001" fill="#7a1b1b">DE CALDAS</text>
-<rect x="19.2" y="115.49999999999999" width="8.4" height="181.50000000000003" rx="4" fill="rgba(255,255,255,.22)"/>
-</svg></div><div class="piso"></div>
-<div class="pie">
-  <div class="legal">El exceso de alcohol es perjudicial para la salud. Prohíbase el expendio de bebidas embriagantes a menores de edad. +18</div>
-</div>
+<div class="legal">El exceso de alcohol es perjudicial para la salud. Prohíbase el expendio de bebidas embriagantes a menores de edad. +18</div>
 <script>
-// haces de luz, luces desenfocadas y algunas chispas doradas (posiciones fijas)
+// fila de botellas abajo con reflejo
+const FILA=[['licor-ron-medellin',410,90],['antioqueno-botella',350,322],['amarillo-manzanares',400,586],['antioqueno-caja',400,838]];
+const piso=1305;
+FILA.forEach(([n,h,x],i)=>{
+  const b=document.createElement('div'); b.className='bot'; b.style.cssText=`left:${x}px;top:${piso-h}px;height:${h}px;transform:rotate(${[-3,2,-2,3][i]}deg)`;
+  b.innerHTML=`<img src="botellas/${n}.png">`; document.body.appendChild(b);
+  const r=document.createElement('div'); r.className='refl'; r.style.cssText=`left:${x}px;top:${piso}px;height:${h*.35}px;overflow:hidden`;
+  r.innerHTML=`<img src="botellas/${n}.png" style="height:${h}px;margin-top:${-h*.65}px">`; document.body.appendChild(r);
+});
 const f=document.getElementById('f');
-[[60,-18,'#9b5cff'],[820,16,'#ff3d9a'],[430,4,'#d9a95b']].forEach(([x,r,c])=>{const h=document.createElement('div');h.className='haz';h.style.left=x+'px';h.style.transform=`rotate(${r}deg)`;h.style.background=`linear-gradient(${c},transparent)`;f.appendChild(h);});
 let s=7;const rnd=()=>(s=(s*9301+49297)%233280)/233280;
-const cols=['rgba(255,61,154,.32)','rgba(155,92,255,.32)','rgba(243,208,138,.38)'];
-for(let i=0;i<24;i++){const p=document.createElement('div');p.className='punto';const z=4+rnd()*14;p.style.width=p.style.height=z+'px';
+const cols=['rgba(255,61,154,.35)','rgba(155,92,255,.35)','rgba(243,208,138,.4)'];
+for(let i=0;i<22;i++){const p=document.createElement('div');p.className='punto';const z=4+rnd()*12;p.style.width=p.style.height=z+'px';
   p.style.left=rnd()*1080+'px';p.style.top=rnd()*1350+'px';p.style.background=cols[i%3];p.style.boxShadow=`0 0 ${z*2}px ${cols[i%3]}`;f.appendChild(p);}
-[[120,120],[940,90],[70,520],[1010,560],[160,1180],[930,1160],[300,40],[780,260]].forEach(([x,y],i)=>{const c=document.createElement('div');c.className='chispa';c.style.left=x+'px';c.style.top=y+'px';c.style.transform=`scale(${.8+(i%3)*.4})`;f.appendChild(c);});
+[[300,30],[760,24],[40,420],[1030,440],[60,880],[1010,900]].forEach(([x,y],i)=>{const c=document.createElement('div');c.className='chispa';c.style.left=x+'px';c.style.top=y+'px';c.style.transform=`scale(${.8+(i%3)*.4})`;f.appendChild(c);});
 </script></body></html>
