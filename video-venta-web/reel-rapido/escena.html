@@ -1,0 +1,177 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../tesauro-creditos/motor/base.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;800;900&family=Caveat:wght@600;700&display=swap">
+<style>
+#bg{display:none}
+#fondo{position:absolute;inset:0;background:#0b0b0f}
+#fondo:before{content:"";position:absolute;inset:-200px;background:radial-gradient(700px 700px at 50% 40%,var(--tinte,#2a1030),transparent 70%);transition:none}
+.esc{position:absolute;inset:0;opacity:0}
+.t{position:absolute;left:60px;right:60px;text-align:center;font-family:"Poppins";font-weight:900;line-height:1;letter-spacing:-2px;color:#fff;
+  -webkit-text-stroke:10px #000;paint-order:stroke fill;text-shadow:0 10px 30px rgba(0,0,0,.6)}
+.am{color:#ffd400}.ro{color:#ff3b4e}.ve{color:#2ee87a}
+.chip{display:inline-block;padding:10px 26px;border-radius:16px;background:#ff3b4e;color:#fff;-webkit-text-stroke:0;font-size:44px;letter-spacing:0;transform:rotate(-3deg)}
+/* teléfono */
+.tel{position:absolute;left:290px;width:500px;height:860px;border-radius:64px;background:#111;padding:16px;box-shadow:0 40px 100px rgba(0,0,0,.7),0 0 0 4px #333 inset}
+.tel .scr{position:relative;width:100%;height:100%;border-radius:50px;overflow:hidden;background:#ece5dd}
+.tel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0}
+.notch{position:absolute;top:12px;left:50%;width:120px;height:32px;margin-left:-60px;border-radius:18px;background:#000;z-index:5}
+.wahead{position:absolute;left:0;right:0;top:0;height:120px;background:#075e54;color:#fff;font:700 30px "Poppins";padding:62px 26px 0}
+.noti{position:absolute;left:18px;right:18px;padding:16px 20px;border-radius:22px;background:#fff;box-shadow:0 8px 20px rgba(0,0,0,.18);font:600 26px "Inter";color:#111;display:flex;gap:14px;align-items:center}
+.noti b{display:block;font-size:22px;color:#075e54}
+.noti i{flex:none;width:54px;height:54px;border-radius:50%;background:#cfd8dc;font-style:normal;display:flex;align-items:center;justify-content:center;font-size:30px}
+#badge{position:absolute;right:250px;top:470px;min-width:150px;height:150px;padding:0 20px;border-radius:75px;background:#ff3b4e;color:#fff;font:900 90px "Poppins";display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 10px #0b0b0f,0 20px 40px rgba(255,59,78,.5);z-index:6}
+/* clientes */
+.cli{position:absolute;font-size:170px;top:930px}
+.menos{position:absolute;font:900 64px "Poppins";color:#ff3b4e;-webkit-text-stroke:7px #000;paint-order:stroke fill}
+/* libreta */
+#libreta{position:absolute;left:150px;top:620px;width:780px;height:820px;border-radius:24px;background:repeating-linear-gradient(#fffdf3 0 78px,#9ecbff 78px 81px);box-shadow:0 30px 70px rgba(0,0,0,.6);transform:rotate(-3deg);overflow:hidden}
+#libreta:before{content:"";position:absolute;left:110px;top:0;bottom:0;width:4px;background:#ff8a8a}
+.ren{position:absolute;left:140px;font:700 62px "Caveat","Comic Sans MS","Segoe Print",cursive;color:#1a237e}
+.tach{position:absolute;height:10px;border-radius:5px;background:#e53935;transform-origin:0 50%}
+.circ{position:absolute;border:8px solid #e53935;border-radius:50%}
+/* solución */
+.paso{position:absolute;left:0;right:0;top:1500px;display:flex;justify-content:center;gap:14px}
+.paso span{padding:12px 22px;border-radius:999px;background:#1d1d24;border:3px solid #333;color:#888;font:800 34px "Poppins"}
+.paso span.on{background:#2ee87a;border-color:#2ee87a;color:#04140a}
+#toque{position:absolute;width:100px;height:100px;margin:-50px 0 0 -50px;border-radius:50%;border:6px solid #2ee87a;opacity:0;z-index:5}
+.checks{position:absolute;left:150px;right:150px;top:1080px;display:flex;flex-direction:column;gap:18px}
+.checks div{padding:18px 26px;border-radius:24px;background:#16161c;border:3px solid #2a2a33;font:800 44px "Poppins";color:#fff;display:flex;gap:18px;align-items:center}
+.checks i{font-style:normal;width:56px;height:56px;border-radius:50%;background:#2ee87a;color:#04140a;display:flex;align-items:center;justify-content:center;font-size:34px}
+#cmt{position:absolute;left:110px;width:860px;top:930px;display:flex;align-items:center;gap:24px;background:#fff;color:#111;border-radius:38px;padding:30px 36px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#cmt .av{flex:none;width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,#feda75,#d62976,#4f5bd5)}
+#cmt .u{font:700 28px "Inter";color:#666}
+#cmt .tx{font:900 72px "Poppins";letter-spacing:3px;min-height:84px}
+#caret{display:inline-block;width:6px;height:64px;background:#111;vertical-align:middle;margin-left:6px}
+#heart{margin-left:auto;font-size:60px;color:#ff3b5c}
+#flecha{position:absolute;right:70px;top:1180px;font-size:150px}
+#glitch{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:0;background:repeating-linear-gradient(0deg,rgba(255,0,80,.35) 0 6px,transparent 6px 14px)}
+#barra{position:absolute;left:0;top:0;height:10px;background:linear-gradient(90deg,#ffd400,#ff3b4e);z-index:90}
+</style></head><body><div id="stage"><div id="cam">
+<div id="fondo"></div>
+
+<!-- 1. gancho -->
+<div class="esc" id="e1">
+  <div class="t" id="h1" style="top:300px;font-size:120px">¿TIENES UNA<br><span class="am">BARBERÍA?</span> 💈</div>
+  <div class="t" id="h2" style="top:1300px;font-size:96px">DEJA DE HACER<br><span class="ro">ESTO</span> 🚫</div>
+  <div class="tel" id="tel1" style="top:610px;height:620px;width:400px;left:340px"><div class="scr"><div class="notch"></div><div class="wahead">WhatsApp</div></div></div>
+</div>
+<!-- 2. notificaciones -->
+<div class="esc" id="e2">
+  <div class="t" style="top:170px;font-size:88px"><span class="am" id="cnt">0</span> MENSAJES<br>DE <span class="ro">"¿HAY CUPO?"</span> 😵</div>
+  <div class="tel" style="top:520px"><div class="scr" id="pila"><div class="notch"></div><div class="wahead">Barbería · 💬</div></div></div>
+</div>
+<!-- 3. clientes se van -->
+<div class="esc" id="e3">
+  <div class="t" style="top:250px;font-size:100px">CLIENTES QUE<br>SE CANSAN<br>Y <span class="ro">SE VAN</span> 😤</div>
+  <div id="clis"></div>
+  <div class="t" id="perdida" style="top:1300px;font-size:84px"><span class="chip">PLATA PERDIDA</span></div>
+</div>
+<!-- 4. libreta -->
+<div class="esc" id="e4">
+  <div class="t" style="top:250px;font-size:100px">CITAS<br><span class="ro">CRUZADAS</span> 🤯</div>
+  <div id="libreta">
+    <div class="ren" style="top:12px">2:00 pm · Andrés</div>
+    <div class="ren" style="top:90px">2:30 pm · Mateo</div>
+    <div class="ren" style="top:168px">3:00 pm · Juan</div>
+    <div class="ren" style="top:246px">3:00 pm · Pedro ??</div>
+    <div class="ren" style="top:324px">3:30 pm · ¿Carlos?</div>
+    <div class="ren" style="top:402px">4:00 pm · Brayan</div>
+    <div class="tach" id="x1" style="left:130px;top:118px;width:520px;transform:rotate(-4deg)"></div>
+    <div class="tach" id="x2" style="left:130px;top:356px;width:560px;transform:rotate(3deg)"></div>
+    <div class="circ" id="o1" style="left:120px;top:160px;width:620px;height:170px"></div>
+  </div>
+</div>
+<!-- 5. hasta que -->
+<div class="esc" id="e5"><div class="t" id="hq" style="top:820px;font-size:150px">HASTA<br><span class="am">QUE…</span></div></div>
+<!-- 6. solución -->
+<div class="esc" id="e6">
+  <div class="t" style="top:150px;font-size:86px">TUS CLIENTES<br>AGENDAN <span class="ve">SOLOS</span> ✅</div>
+  <div class="tel" id="tel6" style="top:470px;height:980px;width:560px;left:260px"><div class="scr" style="background:#0a0a0a">
+    <img id="iCorte" src="../reel-ejemplos/img/b-corte.jpg"><img id="iBarbero" src="../reel-ejemplos/img/b-barbero.jpg"><img id="iDia" src="../reel-ejemplos/img/b-dia.jpg"><img id="iHora" src="../reel-ejemplos/img/b-hora.jpg"><img id="iListo" src="../reel-ejemplos/img/b-listo.jpg"><img id="iCitas" src="../reel-ejemplos/img/p-citas.jpg"><div id="toque"></div></div></div>
+  <div class="paso" id="pasos"><span>Corte</span><span>Barbero</span><span>Día</span><span>Hora</span></div>
+  <div class="t" id="tpanel" style="top:150px;font-size:86px">Y TÚ VES <span class="ve">TODAS</span><br>LAS CITAS 📲</div>
+</div>
+<!-- 8. precio -->
+<div class="esc" id="e8">
+  <div class="t" style="top:330px;font-size:70px">TU PÁGINA WEB POR</div>
+  <div class="t am" id="pr" style="top:450px;font-size:210px;letter-spacing:-8px">$400.000</div>
+  <div class="t" style="top:720px;font-size:60px"><span class="chip" style="background:#2ee87a;color:#04140a">PAGO ÚNICO</span></div>
+  <div class="checks" id="chk"><div><i>✓</i>Agenda en línea 24/7</div><div><i>✓</i>Panel para tus barberos</div><div><i>✓</i>Lista en pocos días</div></div>
+</div>
+<!-- 9. cierre -->
+<div class="esc" id="e9">
+  <div class="t" style="top:360px;font-size:110px">¿QUIERES<br>LA <span class="am">TUYA?</span></div>
+  <div id="cmt"><div class="av"></div><div><div class="u">tu_barberia</div><div class="tx"><span id="typed"></span><span id="caret"></span></div></div><div id="heart">♡</div></div>
+  <div class="t" style="top:1240px;font-size:100px">COMENTA <span class="am">"WEB"</span></div>
+  <div class="t" style="top:1380px;font-size:50px;letter-spacing:0">y te mando la info por privado 📩</div>
+  
+</div>
+<div id="glitch"></div>
+</div><div id="barra"></div></div>
+<script src="tiempos.js"></script>
+<script>window.NO_BRAND=true;</script>
+<script src="../../tesauro-creditos/motor/base.js"></script>
+<script>
+const MSJ=[['Juan','¿Hay cupo?'],['Kevin','¿A qué hora puedo ir?'],['Andrés','¿Me atiende hoy?'],['Mateo','Voy pa\' allá'],['Brayan','¿Hay turno?'],['Sebas','¿Cuánto el fade?'],['Camilo','¿¿Hola??'],['Luis','¿Me guarda cupo?'],['Felipe','Llego en 5'],['Diego','¿Atiende domingo?'],['Jhon','¡Responda!']];
+MSJ.forEach(([n,m],i)=>{const d=document.createElement('div');d.className='noti';d.innerHTML=`<i>👤</i><div><b>${n}</b>${m}</div>`;$('pila').appendChild(d);});
+const notis=[...document.querySelectorAll('.noti')];
+const CL=['🧔🏽‍♂️','👨🏻','👱🏽‍♂️','👨🏿‍🦱','🧑🏻'];
+CL.forEach((c,i)=>{const d=document.createElement('div');d.className='cli';d.textContent=c;$('clis').appendChild(d);const m=document.createElement('div');m.className='menos';m.textContent='−$25.000';$('clis').appendChild(m);});
+const clis=[...document.querySelectorAll('.cli')], menos=[...document.querySelectorAll('.menos')];
+const ESC=[['e1','hook','notif'],['e2','notif','van'],['e3','van','libreta'],['e4','libreta','hasta'],['e5','hasta','sol'],['e6','sol','precio'],['e8','precio','cta'],['e9','cta',null]];
+const TINTE={e1:'#3a0f1c',e2:'#3a0f1c',e3:'#3a0f1c',e4:'#3a0f1c',e5:'#2a2a00',e6:'#06301a',e8:'#2a2400',e9:'#1a1440'};
+window.scene=function(t){
+  $('barra').style.width=(t/D*100)+'%';
+  let actual='e1';
+  ESC.forEach(([id,a,b])=>{const ta=K(a), tb=b?K(b):D+1; const v=t>=ta&&t<tb; $(id).style.opacity=v?1:0; if(v) actual=id;});
+  $('fondo').style.setProperty('--tinte',TINTE[actual]);
+  // golpes de cámara en cada corte
+  const cortes=['notif','van','libreta','hasta','sol','panel','precio','cta'].map(K);
+  let z=0; cortes.forEach(c=>{z+=punch(t,c,.08);});
+  const tem=t<K('hasta')?Math.sin(t*41)*3:0;
+  $('cam').style.transform=`scale(${1+z}) translate(${tem}px,${Math.cos(t*37)*tem*.6}px)`;
+  flash(t,K('hasta'),.8); flash(t,K('listo'),.25); flash(t,K('precio'),.35);
+  $('glitch').style.opacity=Math.max(win(t,K('hasta')-.05,K('hasta')+.35,.05)*.9, win(t,K('sol')-.1,K('sol')+.15,.05)*.6);
+  // 1. gancho
+  { const a=pop($('h1'),t,0,.35,-80,.4); pop($('h2'),t,.85,.3,80,.3);
+    $('tel1').style.transform=`rotate(${Math.sin(t*60)*3}deg) translateX(${Math.sin(t*50)*6}px)`; }
+  // 2. notificaciones que se apilan
+  { const t0=K('notif'); let n=0;
+    notis.forEach((d,i)=>{const ti=t0+.1+i*.27; const p=(t-ti)/.18; const vis=t>=ti; if(vis)n++;
+      d.style.opacity=vis?1:0; d.style.top=(140+ (notis.length-1-i)*0+ 0)+'px';
+      const orden=Math.max(0,Math.min(notis.length,Math.floor((t-t0-.1)/.27)+1))-1-i; // las nuevas arriba
+      d.style.transform=`translateY(${Math.max(0,orden)*104}px) scale(${.85+.15*back(p)})`;});
+    $('cnt').textContent=Math.min(47,Math.round(easeIO((t-t0)/3)*47));
+  }
+  // 3. clientes se van
+  { const t0=K('van'); clis.forEach((c,i)=>{const ti=t0+.25+i*.32, p=clamp((t-ti)/.9);
+      c.style.left=(40+i*200 + p*900)+'px'; c.style.opacity=1-p*p; c.style.transform=`translateY(${-Math.abs(Math.sin(p*14))*30}px) scaleX(-1)`;
+      const m=menos[i], q=(t-ti)/.9; m.style.opacity=q>0&&q<1.2?Math.min(1,(1.2-q)*2):0; m.style.left=(60+i*200)+'px'; m.style.top=(900-q*260)+'px';});
+    pop($('perdida'),t,t0+1.4,.3,40,.4); }
+  // 4. libreta
+  { const t0=K('libreta'); $('libreta').style.transform=`rotate(-3deg) translateY(${(1-back((t-t0)/.4))*300}px)`;
+    $('x1').style.transform=`rotate(-4deg) scaleX(${ease((t-t0-.45)/.25)})`; $('x2').style.transform=`rotate(3deg) scaleX(${ease((t-t0-.85)/.25)})`;
+    $('o1').style.opacity=t>K('libreta')+1.1?1:0; $('o1').style.transform=`scale(${1+.3*Math.max(0,1-(t-t0-1.1)/.2)})`; }
+  // 5. hasta que
+  { const p=(t-K('hasta'))/.35; $('hq').style.transform=`scale(${t<K('hasta')?3:Math.max(1,3-2*ease(p))})`; }
+  // 6. solución
+  { const t0=K('sol'); $('tel6').style.transform=`translateY(${(1-back((t-t0)/.5))*700}px) rotate(${Math.sin(t*2)*1.5}deg)`;
+    const pant=[['iCorte',t0],['iBarbero',K('s2')-.05],['iDia',K('s3')-.05],['iHora',K('s4')-.05],['iListo',K('listo')],['iCitas',K('panel')]];
+    pant.forEach(([id,a],i)=>{$(id).style.opacity=t>=a&&(i===pant.length-1||t<pant[i+1][1])?1:0;});
+    const taps=[[K('s1'),270,330],[K('s2'),270,300],[K('s3'),300,300],[K('s4'),380,330]]; let o=0,x=0,y=0;
+    taps.forEach(([k,tx,ty])=>{const d=t-(k-.15); if(d>0&&d<.4){o=1-d/.4;x=tx;y=ty;}}); $('toque').style.opacity=o; $('toque').style.left=x+'px'; $('toque').style.top=y+'px'; $('toque').style.transform=`scale(${1.4-o*.6})`;
+    [...$('pasos').children].forEach((s,i)=>{s.className=t>=K('s'+(i+1))?'on':''; s.style.transform=`scale(${t>=K('s'+(i+1))?1+.25*Math.exp(-(t-K('s'+(i+1)))*8):1})`;});
+    $('pasos').style.opacity=t<K('panel')?1:0;
+    document.querySelector('#e6 .t').style.opacity=t<K('panel')?1:0; $('tpanel').style.opacity=t>=K('panel')?1:0;
+    if(t>=K('panel')) pop($('tpanel'),t,K('panel'),.3,-40,.5); }
+  // 8. precio
+  { const t0=K('precio'), p=(t-t0-.1)/.35; $('pr').style.transform=`scale(${t<t0+.1?2.6:Math.max(1,2.6-1.6*ease(p))}) rotate(-3deg)`;
+    [...$('chk').children].forEach((c,i)=>{const a=t0+.6+i*.3; c.style.opacity=clamp((t-a)/.2); c.style.transform=`translateX(${(1-ease((t-a)/.3))*-300}px)`;}); }
+  // 9. cierre
+  { const t0=K('cta'); $('cmt').style.transform=`translateY(${(1-back((t-t0)/.45))*500}px)`;
+    const n=Math.floor(clamp((t-t0-.5)/.4)*3); $('typed').textContent='WEB'.slice(0,n); $('caret').style.opacity=Math.floor(t*3)%2?0:1;
+    const lk=t0+1.2, liked=t>lk; $('heart').textContent=liked?'♥':'♡'; $('heart').style.transform=`scale(${liked?1+.5*Math.max(0,1-(t-lk)/.3):1})`;
+     }
+};
+render(0);
+</script></body></html>

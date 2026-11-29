@@ -1,0 +1,1 @@
+window.TL={"words": [], "lines": [{"t": 0, "e": 20.5}], "keys": {"hook": 0, "notif": 1.9, "van": 5.2, "libreta": 7.4, "hasta": 9.3, "sol": 10.4, "s1": 11.0, "s2": 12.0, "s3": 13.0, "s4": 14.0, "listo": 14.6, "panel": 15.4, "precio": 17.3, "cta": 19.4}, "duration": 22.5};
