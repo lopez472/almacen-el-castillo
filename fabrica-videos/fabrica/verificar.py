@@ -5,7 +5,7 @@ import re
 import subprocess
 from pathlib import Path
 
-from .medios import ALTO, ANCHO, sondear
+from .medios import alto, ancho, sondear
 
 
 def verificar_video(ruta: Path, dur_min: float, dur_max: float) -> dict:
@@ -26,8 +26,8 @@ def verificar_video(ruta: Path, dur_min: float, dur_max: float) -> dict:
     else:
         info.update(resolucion=f"{v['width']}x{v['height']}", codec_video=v["codec_name"],
                     fps=v.get("r_frame_rate"))
-        if (v["width"], v["height"]) != (ANCHO, ALTO):
-            errores.append(f"Resolución {v['width']}x{v['height']} (se esperaba {ANCHO}x{ALTO}).")
+        if (v["width"], v["height"]) != (ancho(), alto()):
+            errores.append(f"Resolución {v['width']}x{v['height']} (se esperaba {ancho()}x{alto()}).")
         if v["codec_name"] != "h264":
             errores.append(f"Códec de video {v['codec_name']} (se esperaba h264).")
     if not a:

@@ -101,6 +101,7 @@ def test_produccion_completa_con_dobles(entorno, monkeypatch):
     from fabrica import produccion, visuales
     cfg = cargar_config()
     cfg["investigar_tendencias"] = True
+    cfg["resolucion"] = "1080p"
     claude = ClaudeFalso()
     rep = ReplicateFalso()
     monkeypatch.setattr(produccion, "Guionista", lambda c: g.Guionista(c, claude=claude))
@@ -152,6 +153,26 @@ def test_produccion_completa_con_dobles(entorno, monkeypatch):
     indice = json.loads((sitio / "datos" / "videos.json").read_text())
     assert indice["videos"][0]["estado"] == "aprobado"
     assert (sitio / "index.html").exists() and (sitio / "panel.js").exists()
+
+
+def test_produccion_4k_con_logo(entorno, monkeypatch):
+    from fabrica import produccion, visuales
+    cfg = cargar_config()
+    cfg.update(resolucion="4k", modo_animacion="imagen", investigar_tendencias=False)
+    rep = ReplicateFalso()
+    monkeypatch.setattr(produccion, "Guionista", lambda c: g.Guionista(c, claude=ClaudeFalso()))
+    monkeypatch.setattr(produccion, "Visuales",
+                        lambda c, carpeta: visuales.Visuales(c, carpeta, rep=rep))
+    monkeypatch.setattr(Narrador, "linea", linea_falsa)
+    r = produccion.producir(cfg, Franja("tarde", "17:00", "tarde"), fecha="2026-12-02")
+    v = next(s for s in sondear(Path(r["video_local"]))["streams"] if s["codec_type"] == "video")
+    assert (v["width"], v["height"]) == (2160, 3840)
+    assert r["resolucion"] == "2160x3840" and r["verificacion"]["ok"]
+    assert {e["tipo"] for e in r["escenas"]} == {"imagen_con_movimiento"}
+    assert any("esrgan" in m for m, _ in rep.entradas)       # escalador IA usado en 4K
+    assert not r["avisos"]
+    vista = Path(r["video_local"]).with_name(f"{r['id']}-1080p.mp4")
+    assert vista.exists() and vista.stat().st_size < 49_000_000
 
 
 def test_produccion_fallida_queda_registrada(entorno, monkeypatch):

@@ -10,7 +10,8 @@ from .almacen import Almacen
 from .config import (ErrorFabrica, Franja, ahora_colombia, directorio_salida, guardar_json)
 from .github_api import RAMA_DATOS, GitHub
 from .guionista import Guionista, contar_palabras
-from .montaje import DURACION_TARJETA, crear_miniatura, montar
+from .medios import es_4k, fijar_resolucion
+from .montaje import DURACION_TARJETA, crear_miniatura, crear_vista_previa, montar
 from .notificar import notificar
 from .publicacion import armar_descripcion
 from .subtitulos import generar_ass
@@ -39,6 +40,7 @@ def costo_claude(modelo: str, uso: dict) -> float | None:
 
 
 def producir(cfg: dict, franja: Franja, fecha: str | None = None, forzar: bool = False) -> dict:
+    ancho_salida, alto_salida = fijar_resolucion(cfg.get("resolucion", "1080p"))
     almacen = Almacen()
     gh = GitHub()
     hoy = ahora_colombia(cfg)
@@ -57,6 +59,7 @@ def producir(cfg: dict, franja: Franja, fecha: str | None = None, forzar: bool =
         "hora_publicacion": franja.publicar, "estado": "produciendo",
         "creado_en": hoy.isoformat(timespec="seconds"), "titulo": "(en producción)",
         "modo_animacion": cfg.get("modo_animacion"),
+        "resolucion": f"{ancho_salida}x{alto_salida}",
         "historial": [{"estado": "produciendo", "fecha": hoy.isoformat(timespec="seconds")}],
     }
     almacen.guardar_video(registro)
@@ -159,7 +162,10 @@ def producir(cfg: dict, franja: Franja, fecha: str | None = None, forzar: bool =
             registro["issue"] = issue["number"]
             registro["issue_url"] = issue["html_url"]
         almacen.guardar_video(registro)
-        notificar(texto_notificacion(registro, gh), final, resumen_md(registro, gh))
+        aviso_video = final
+        if es_4k():   # Telegram admite máximo 50 MB: se envía una vista previa 1080p.
+            aviso_video = crear_vista_previa(final, trabajo / f"{video_id}-1080p.mp4")
+        notificar(texto_notificacion(registro, gh), aviso_video, resumen_md(registro, gh))
         log.info("Producción terminada: %s", video_id)
         return {**registro, "_nuevo": True}
 
@@ -186,7 +192,7 @@ def texto_notificacion(r: dict, gh: GitHub) -> str:
     partes = ["🎬 Nuevo video listo para revisar",
               f"«{r['titulo']}»",
               f"📅 {r['fecha']} · publicar {r['hora_publicacion']} (Colombia)",
-              f"⏱ {r.get('duracion')} s · calidad del guion {r.get('puntaje_guion')}/10",
+              f"⏱ {r.get('duracion')} s · {r.get('resolucion')} · guion {r.get('puntaje_guion')}/10",
               "Estado: pendiente de tu aprobación"]
     if r.get("issue_url"):
         partes.append(f"Aprobar: {r['issue_url']}")
@@ -222,7 +228,7 @@ def cuerpo_issue(r: dict, guion: dict, textos: dict, gh: GitHub) -> str:
 | | |
 |---|---|
 | Publicar | **{r['fecha']} a las {r['hora_publicacion']}** (hora Colombia) |
-| Duración | {r.get('duracion')} s |
+| Duración | {r.get('duracion')} s · {r.get('resolucion')} |
 | Formato | {r.get('formato')} |
 | Puntaje del guion | {r.get('puntaje_guion')}/10 {'(calidad justa)' if r.get('calidad_justa') else ''} |
 | Escenas | {', '.join(e['tipo'] for e in r.get('escenas', []))} |

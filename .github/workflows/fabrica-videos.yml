@@ -19,6 +19,11 @@ on:
         description: "Producir aunque ya exista un video para esa franja"
         type: boolean
         default: false
+      resolucion:
+        description: "Resolución: config (lo de marca.yaml), 4k o 1080p"
+        type: choice
+        options: [config, 4k, 1080p]
+        default: config
       modo_animacion:
         description: "Animación: config (lo de marca.yaml), video (IA) o imagen (económico)"
         type: choice
@@ -36,7 +41,7 @@ concurrency:
 jobs:
   producir:
     runs-on: ubuntu-24.04
-    timeout-minutes: 100
+    timeout-minutes: 120
     defaults:
       run:
         working-directory: fabrica-videos
@@ -84,6 +89,7 @@ jobs:
           MARCA_USUARIO: ${{ vars.MARCA_USUARIO }}
           FABRICA_URL_PANEL: ${{ vars.FABRICA_URL_PANEL }}
           MODO_ANIMACION: ${{ (inputs.modo_animacion != 'config' && inputs.modo_animacion) || vars.MODO_ANIMACION || '' }}
+          RESOLUCION: ${{ (inputs.resolucion != 'config' && inputs.resolucion) || vars.RESOLUCION || '' }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           FABRICA_DATOS: ${{ github.workspace }}/datos-rama
           FABRICA_SALIDA: ${{ runner.temp }}/salida

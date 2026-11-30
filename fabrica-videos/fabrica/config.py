@@ -41,6 +41,8 @@ def cargar_config(ruta: Path | None = None) -> dict:
     # Variables de entorno opcionales que sobreescriben el YAML.
     if os.environ.get("MODO_ANIMACION"):
         cfg["modo_animacion"] = os.environ["MODO_ANIMACION"]
+    if os.environ.get("RESOLUCION"):
+        cfg["resolucion"] = os.environ["RESOLUCION"]
     for clave, env in (("whatsapp", "MARCA_WHATSAPP"), ("sitio_web", "MARCA_SITIO_WEB"),
                        ("usuario_redes", "MARCA_USUARIO")):
         if os.environ.get(env):

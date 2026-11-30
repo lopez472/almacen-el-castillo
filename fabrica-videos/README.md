@@ -21,7 +21,7 @@ encendido. Los videos **quedan pendientes de tu aprobación**; nada se publica s
  │ 6. Voces           una voz por personaje, con tiempos por palabra        │
  │ 7. Escenas         imagen IA (personaje consistente) → animación IA      │
  │ 8. Montaje         transiciones, subtítulos dinámicos, música, efectos,  │
- │                    tarjeta final, 1080x1920 H.264, -14 LUFS              │
+ │                    tarjeta final, logo, 4K H.264, -14 LUFS              │
  │ 9. Verificación    resolución, duración, audio, video≈audio, sin negro   │
  │10. Guardado        MP4 → Releases · guion/textos/estado → rama datos     │
  │11. Aviso           issue de aprobación + Telegram (con el video)         │
@@ -37,7 +37,8 @@ encendido. Los videos **quedan pendientes de tu aprobación**; nada se publica s
 | Animación de escenas | **Replicate** · `kling-v2.1` (imagen → video) | Sí en modo `video` |
 | Voces en español latino | Microsoft Edge TTS (gratis, voces es-CO/es-MX) | Incluido |
 | Voces premium | ElevenLabs | Opcional |
-| Edición y montaje | ffmpeg + libass (en el runner de GitHub) | Incluido |
+| Edición y montaje | ffmpeg + libass (en el runner de GitHub), exporta en **4K** | Incluido |
+| Escalado a 4K de imágenes | **Replicate** · `real-esrgan` | Incluido en 4K |
 | Almacenamiento | GitHub Releases (MP4) + rama `fabrica-datos` | Incluido |
 | Panel de control | GitHub Pages | Incluido |
 | Notificaciones | Issue de GitHub + Telegram (+ webhook Discord/Slack) | Telegram opcional |
@@ -107,9 +108,17 @@ elige `modo_animacion = imagen`. Tarda ~5–10 min en modo imagen y ~15–30 min
 3. Pégalos en `config/marca.yaml` (campo `elevenlabs_voice_id` de cada voz) y guarda la
    clave como secret `ELEVENLABS_API_KEY`. Las voces sin ID siguen usando Edge TTS.
 
-### Opcional · Logo y música
-- Logo: guarda tu logo como `assets/logo-mundo-online.png` (fondo transparente) y aparece en
-  la tarjeta final.
+### Logo, resolución y música
+- **Logo:** ya está integrado (`assets/logo-mundo-online*.png`): aparece grande en la tarjeta
+  final y pequeño arriba a la derecha durante el video (`marca_de_agua: true/false`).
+- **Resolución:** `resolucion: "4k"` (2160x3840) por defecto en `marca.yaml`; cámbiala a
+  `"1080p"` si prefieres archivos más livianos y producción más rápida. También se puede
+  elegir en *Run workflow* o con la variable `RESOLUCION`. En 4K, Telegram recibe una vista
+  previa en 1080p (su límite es 50 MB) y el archivo 4K completo queda en Releases.
+  Ten en cuenta que los modelos de IA generan a menor resolución: las imágenes se agrandan con
+  un escalador IA y los clips animados con un filtro de alta calidad. Instagram, TikTok y
+  Facebook recomprimen al publicar, así que la ventaja del 4K se nota sobre todo al editar o
+  reutilizar el material.
 - Música: pon pistas libres de derechos en `assets/musica/` (ver `assets/musica/LEEME.md`).
 
 ---

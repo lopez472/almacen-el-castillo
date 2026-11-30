@@ -8,6 +8,8 @@ from pathlib import Path
 
 import requests
 
+from .medios import alto, ancho
+
 log = logging.getLogger("fabrica.notificar")
 
 
@@ -23,7 +25,7 @@ def telegram(texto: str, video: Path | None = None) -> bool:
             with open(video, "rb") as f:
                 r = requests.post(f"{base}/sendVideo", data={
                     "chat_id": chat, "caption": texto[:1024], "supports_streaming": "true",
-                    "width": 1080, "height": 1920}, files={"video": f}, timeout=300)
+                    "width": ancho(), "height": alto()}, files={"video": f}, timeout=300)
         else:
             r = requests.post(f"{base}/sendMessage", data={
                 "chat_id": chat, "text": texto[:4000], "disable_web_page_preview": "false"},

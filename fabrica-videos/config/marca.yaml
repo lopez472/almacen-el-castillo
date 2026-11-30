@@ -112,6 +112,8 @@ modelos:
   imagen: "black-forest-labs/flux-1.1-pro"                 # texto → imagen
   imagen_con_referencia: "black-forest-labs/flux-kontext-pro"  # mantiene al personaje igual
   video: "kwaivgi/kling-v2.1"                               # imagen → video
+  # Escalador IA de imágenes, usado solo en 4K (deja "" para desactivarlo).
+  escalador: "nightmareai/real-esrgan"
 
 # Animación de escenas:
 #  - "video":  cada escena se anima con un modelo imagen→video (más caro, más fluido).
@@ -122,6 +124,16 @@ modo_animacion: "video"
 escenas_animadas_max: 8
 # Clips en paralelo hacia Replicate.
 paralelo: 4
+
+# Resolución de exportación (vertical 9:16):
+#  - "4k":    2160x3840. Máxima nitidez; archivos más pesados (~50-100 MB) y render más lento.
+#  - "1080p": 1080x1920. Lo que muestran Reels/TikTok/Facebook en el celular.
+# Los modelos de IA generan a menor resolución; para 4K las imágenes pasan por un escalador IA
+# (modelos.escalador) y los clips animados se escalan con filtro Lanczos.
+resolucion: "4k"
+
+# Logo pequeño arriba a la derecha durante el video (usa assets/logo-mundo-online.png).
+marca_de_agua: true
 
 # Duración objetivo del video (segundos).
 duracion_min: 20

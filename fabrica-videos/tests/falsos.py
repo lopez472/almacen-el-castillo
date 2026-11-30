@@ -116,6 +116,8 @@ class ReplicateFalso:
         self.entradas = []
 
     def esquema(self, modelo):
+        if "esrgan" in modelo:
+            return {"image": {}, "scale": {"type": "number", "maximum": 10}, "face_enhance": {}}
         if "kling" in modelo:
             return {"prompt": {"type": "string"}, "start_image": {"type": "string"},
                     "duration": {"type": "integer", "enum": [5, 10]},
@@ -139,9 +141,19 @@ class ReplicateFalso:
                             "-vf", "scale=720:1280,zoompan=z='1+0.002*on':d=150:s=720x1280:fps=24",
                             "-frames:v", "120", "-c:v", "libx264", "-pix_fmt", "yuv420p",
                             str(destino)], check=True)
+        elif "esrgan" in url:
+            Image.open(self.entradas_imagen_tmp()).resize((2880, 5120)).save(destino, "JPEG")
         else:
             imagen_prueba(destino, url)
         return destino
+
+    def entradas_imagen_tmp(self):
+        import base64, tempfile
+        datos = base64.b64decode(self.entradas[-1][1]["image"].split(",", 1)[1])
+        f = tempfile.NamedTemporaryFile(suffix=".jpg", delete=False)
+        f.write(datos)
+        f.close()
+        return f.name
 
 
 def linea_falsa(self, texto, voz, hablante, carpeta, idx, tempo=1.0):

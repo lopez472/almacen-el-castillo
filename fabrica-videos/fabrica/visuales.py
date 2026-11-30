@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from .config import ErrorFabrica
-from .medios import (ajustar_imagen_vertical, clip_desde_imagen, imagen_liviana,
+from .medios import (ajustar_imagen_vertical, clip_desde_imagen, es_4k, imagen_liviana,
                      normalizar_clip)
 from .replicate_api import (Replicate, data_uri, duracion_permitida, primer_campo,
                             valor_permitido)
@@ -50,13 +50,41 @@ class Visuales:
             entrada["negative_prompt"] = NEGATIVO
         return entrada
 
+    def escalar(self, crudo: Path) -> Path:
+        """En 4K agranda la imagen con un escalador IA (más detalle que un reescalado normal)."""
+        modelo = (self.cfg["modelos"].get("escalador") or "").strip()
+        if not (es_4k() and modelo):
+            return crudo
+        try:
+            props = self.rep.esquema(modelo)
+            campo = primer_campo(props, ["image", "img", "input_image"])
+            if not campo:
+                raise ErrorFabrica(f"{modelo} no acepta imagen de entrada")
+            liviana = imagen_liviana(crudo, crudo.with_suffix(".esc.jpg"))
+            entrada = {campo: data_uri(liviana)}
+            if "scale" in props:
+                entrada["scale"] = 4 if (props["scale"].get("maximum", 4) >= 4) else props["scale"]["maximum"]
+            if "face_enhance" in props:
+                entrada["face_enhance"] = False
+            url = self.rep.predecir(modelo, entrada, limite_s=300)
+            grande = self.rep.descargar(url, crudo.with_suffix(".x4"))
+            liviana.unlink(missing_ok=True)
+            return grande
+        except ErrorFabrica as e:
+            self.avisos.append(f"Escalador IA no disponible; se escaló con Lanczos ({e}).")
+            return crudo
+
+    def _finalizar_imagen(self, crudo: Path, destino: Path) -> Path:
+        grande = self.escalar(crudo)
+        ajustar_imagen_vertical(grande, destino)
+        for f in {crudo, grande}:
+            f.unlink(missing_ok=True)
+        return destino
+
     def texto_a_imagen(self, prompt: str, destino: Path) -> Path:
         modelo = self.cfg["modelos"]["imagen"]
         url = self.rep.predecir(modelo, self._entrada_imagen(modelo, prompt), limite_s=300)
-        crudo = self.rep.descargar(url, destino.with_suffix(".orig"))
-        ajustar_imagen_vertical(crudo, destino)
-        crudo.unlink(missing_ok=True)
-        return destino
+        return self._finalizar_imagen(self.rep.descargar(url, destino.with_suffix(".orig")), destino)
 
     def imagen_con_referencia(self, prompt: str, referencia: Path, destino: Path) -> Path:
         modelo = self.cfg["modelos"]["imagen_con_referencia"]
@@ -68,11 +96,8 @@ class Visuales:
         entrada = self._entrada_imagen(modelo, prompt)
         entrada[campo] = data_uri(liviana)
         url = self.rep.predecir(modelo, entrada, limite_s=300)
-        crudo = self.rep.descargar(url, destino.with_suffix(".orig"))
-        ajustar_imagen_vertical(crudo, destino)
-        crudo.unlink(missing_ok=True)
         liviana.unlink(missing_ok=True)
-        return destino
+        return self._finalizar_imagen(self.rep.descargar(url, destino.with_suffix(".orig")), destino)
 
     # ── elenco consistente ───────────────────────────────────
     def referencia_personaje(self, pid: str) -> Path | None:
