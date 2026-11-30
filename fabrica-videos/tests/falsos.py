@@ -67,7 +67,7 @@ class ClaudeFalso:
         self.llamadas.append("investigar")
         return "- Temporada navideña: más búsquedas de regalos locales."
 
-    def json(self, sistema, mensaje, esquema, esfuerzo="high", max_tokens=16000):
+    def json(self, sistema, mensaje, esquema, esfuerzo="high", max_tokens=16000, imagenes=None):
         props = esquema["properties"]
         if "ideas" in props:
             self.llamadas.append("ideas")
@@ -79,6 +79,16 @@ class ClaudeFalso:
                  "personajes": ["ramiro"]}
                 for i, tema in enumerate(["panaderos astronautas", "peluquería del futuro",
                                           "taller de motos parlante"])]}
+        if "patrones_ganadores" in props:
+            self.llamadas.append("radar")
+            self.ultimo_radar = mensaje
+            return {"videos": [{"indice": 0, "por_que_funciona": "giro absurdo en 1 s",
+                                "tipo_de_gancho": "objeto que habla", "formato": "mini historia",
+                                "estructura": "gancho-conflicto-giro", "estilo_visual": "3D cartoon",
+                                "como_adaptarlo_a_paginas_web": "la web habla con el dueño"}],
+                    "patrones_ganadores": ["objetos que hablan"], "ganchos_que_funcionan": ["¿Y si tu tienda hablara?"],
+                    "ideas_adaptadas": [{"titulo": "La vitrina habla", "premisa": "...", "basada_en": [0]}],
+                    "evitar": ["memes viejos"]}
         if "evaluaciones" in props:
             self.llamadas.append("eval_ideas")
             return {"evaluaciones": [
@@ -168,3 +178,17 @@ def linea_falsa(self, texto, voz, hablante, carpeta, idx, tempo=1.0):
 
 
 __all__ = ["ClaudeFalso", "ReplicateFalso", "linea_falsa", "GUION", "Palabra"]
+
+
+class ApifyFalso:
+    """Devuelve resultados con el formato de los actores de TikTok e Instagram."""
+
+    def __init__(self, tiktok=None, instagram=None):
+        self.ejecuciones = 0
+        self.entradas = []
+        self.datos = {"tiktok": tiktok or [], "instagram": instagram or []}
+
+    def ejecutar(self, actor, entrada, max_items, limite_s=600):
+        self.ejecuciones += 1
+        self.entradas.append((actor, entrada, max_items))
+        return self.datos["tiktok" if "tiktok" in actor else "instagram"]

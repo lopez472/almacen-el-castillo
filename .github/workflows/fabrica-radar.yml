@@ -1,0 +1,52 @@
+name: Fábrica · radar viral
+
+# El radar corre solo antes de cada producción (5:00 a. m. y 3:00 p. m. Colombia).
+# Este flujo permite lanzarlo a mano cuando quieras ver qué está funcionando.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fabrica-produccion
+  cancel-in-progress: false
+
+jobs:
+  radar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: fabrica-videos
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: fabrica-videos/requirements.txt
+      - run: pip install -q -r requirements.txt
+      - name: Preparar rama de datos
+        run: bash scripts/rama_datos.sh preparar "$GITHUB_WORKSPACE/datos-rama"
+      - name: Buscar videos virales
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          NOTIFICACION_WEBHOOK_URL: ${{ secrets.NOTIFICACION_WEBHOOK_URL }}
+          FABRICA_DATOS: ${{ github.workspace }}/datos-rama
+        run: python -m fabrica radar --forzar
+      - name: Guardar
+        if: always()
+        run: bash scripts/rama_datos.sh guardar "$GITHUB_WORKSPACE/datos-rama" "Radar viral"
+
+  panel:
+    needs: radar
+    if: always()
+    uses: ./.github/workflows/fabrica-panel.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

@@ -75,12 +75,26 @@ jobs:
       - name: Preparar rama de datos
         run: bash scripts/rama_datos.sh preparar "$GITHUB_WORKSPACE/datos-rama"
 
+      - name: Radar viral (TikTok + Instagram)
+        continue-on-error: true   # si falla, el video se produce igual
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          NOTIFICACION_WEBHOOK_URL: ${{ secrets.NOTIFICACION_WEBHOOK_URL }}
+          FABRICA_DATOS: ${{ github.workspace }}/datos-rama
+        run: |
+          if [ -z "$APIFY_TOKEN" ]; then echo "Sin APIFY_TOKEN: se omite el radar."; exit 0; fi
+          python -m fabrica radar
+
       - name: Producir video
         id: produccion
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           REPLICATE_API_TOKEN: ${{ secrets.REPLICATE_API_TOKEN }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           NOTIFICACION_WEBHOOK_URL: ${{ secrets.NOTIFICACION_WEBHOOK_URL }}

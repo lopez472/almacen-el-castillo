@@ -152,5 +152,49 @@ dias_sin_repetir: 60
 # Investigación en la web de tendencias del día (usa la búsqueda web de Claude).
 investigar_tendencias: true
 
+# ─────────────────────────────────────────────────────────────
+#  RADAR VIRAL (TikTok + Instagram vía Apify; requiere el secret APIFY_TOKEN)
+#  Antes de cada producción busca videos animados con IA del nicho que superen el umbral
+#  de vistas, Claude analiza por qué funcionan y el guionista adapta esos patrones a
+#  historias ORIGINALES sobre páginas web. Nunca se copian ni descargan los videos.
+# ─────────────────────────────────────────────────────────────
+radar:
+  activo: true
+  umbral_vistas: 2000000      # mínimo de vistas por video
+  dias_max: 45                # "funcionando ahora": publicados en los últimos N días
+  max_virales: 15             # cuántos analizar como máximo
+  refrescar_horas: 8          # si el último radar es más reciente, se reutiliza
+  # Un video cuenta como "hecho con IA / animado" si su texto o hashtags tienen alguna:
+  palabras_ia: [ia, ai, inteligencia artificial, inteligenciaartificial, animacion, animado,
+                animada, animacionia, animacionconia, videoia, videosconia, hechoconia,
+                aianimation, aivideo, aiart, aigenerated, animation, 3d, pixar style, kling,
+                sora, veo3, runway, hailuo, midjourney]
+  tiktok:
+    activo: true
+    actor: "clockworks/tiktok-scraper"
+    max_resultados: 400
+    # Entrada que se envía tal cual al actor (ajústala si el actor cambia sus campos).
+    entrada:
+      hashtags: [animacionia, videoia, aianimation, emprendedores, negocios, marketingdigital,
+                 paginaweb, emprendimiento]
+      searchQueries: ["animación IA negocio", "video animado IA emprendedor",
+                      "historia animada inteligencia artificial negocio",
+                      "AI animated story small business", "página web negocio humor"]
+      resultsPerPage: 30
+      oldestPostDate: ""        # se llena solo con dias_max
+      shouldDownloadVideos: false
+      shouldDownloadCovers: false
+      shouldDownloadSubtitles: false
+      shouldDownloadSlideshowImages: false
+  instagram:
+    activo: true
+    actor: "apify/instagram-hashtag-scraper"
+    max_resultados: 300
+    entrada:
+      hashtags: [animacionia, videosconia, aianimation, emprendedoreslatinos, marketingdigital,
+                 paginasweb, negociosdigitales, emprendedorescolombia]
+      resultsLimit: 40
+      resultsType: "reels"
+
 # Música de fondo: pon archivos .mp3 libres de derechos en assets/musica/.
 volumen_musica: 0.12

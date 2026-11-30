@@ -55,7 +55,7 @@ function tarjeta(v) {
         🛠 Producido ${esc((v.creado_en || "").replace("T", " ").slice(0, 16))} · ${esc(v.formato || "")}</div>
       ${v.error ? `<pre>${esc(v.error)}</pre>` : ""}
       ${(v.avisos || []).map((a) => `<div class="aviso">⚠️ ${esc(a)}</div>`).join("")}
-      ${v.premisa ? `<details><summary>💡 Idea utilizada</summary><p>${esc(v.premisa)}</p><div class="ideas" data-carga="idea"></div></details>` : ""}
+      ${v.premisa ? `<details><summary>💡 Idea utilizada</summary><p>${esc(v.premisa)}</p>${v.inspiracion ? `<p class="meta"><b>Inspiración:</b> ${esc(v.inspiracion)}</p>` : ""}<div class="ideas" data-carga="idea"></div></details>` : ""}
       ${v.carpeta ? `<details><summary>📝 Guion</summary><div data-carga="guion">Cargando…</div></details>` : ""}
       ${pub.instagram ? `<details><summary>📣 Descripciones y hashtags</summary>
         ${copiar("Instagram", pub.instagram)}${copiar("TikTok", pub.tiktok)}${copiar("Facebook", pub.facebook)}</details>` : ""}
@@ -127,9 +127,63 @@ async function accion(v, a, boton) {
   boton.disabled = false;
 }
 
+// ── Radar viral ───────────────────────────────────────────
+const fmt = (n) => n >= 1e6 ? (n / 1e6).toFixed(1) + " M" : n >= 1e3 ? Math.round(n / 1e3) + " K" : String(n || 0);
+const lista = (xs) => (xs || []).length ? `<ul>${xs.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="meta">Sin datos.</p>`;
+
+async function cargarRadar() {
+  const cont = $("#vistaRadar");
+  cont.innerHTML = `<p class="meta">Cargando radar…</p>`;
+  let r;
+  try {
+    const resp = await fetch("datos/tendencias/ultimo.json", { cache: "no-store" });
+    if (!resp.ok) throw new Error();
+    r = await resp.json();
+  } catch {
+    cont.innerHTML = `<div class="vacio">Todavía no hay radar viral. Se genera antes de cada producción (requiere el secret APIFY_TOKEN).</div>`;
+    return;
+  }
+  const a = r.analisis || {};
+  const ideas = (a.ideas_adaptadas || []).map((i) => `${i.titulo}: ${i.premisa}`);
+  const tarjetas = (r.virales || []).map((v) => {
+    const an = v.analisis || {};
+    return `<article class="card viral"><div class="cuerpo">
+      <div><span class="red ${esc(v.plataforma)}">${esc(v.plataforma)}</span> <span class="meta">@${esc(v.autor)} · ${esc((v.fecha || "").slice(0, 10))}</span></div>
+      <div class="vistas">${fmt(v.vistas)} vistas</div>
+      <div class="meta">❤️ ${fmt(v.likes)} · 💬 ${fmt(v.comentarios)} · 🔁 ${fmt(v.compartidos)} · interacción ${esc(v.interaccion)}%</div>
+      <p style="margin:4px 0">${esc((v.texto || "").slice(0, 180))}</p>
+      ${an.por_que_funciona ? `<dl><dt>Por qué funciona</dt><dd>${esc(an.por_que_funciona)}</dd>
+        <dt>Gancho</dt><dd>${esc(an.tipo_de_gancho)}</dd><dt>Formato</dt><dd>${esc(an.formato)}</dd>
+        <dt>Cómo adaptarlo a páginas web</dt><dd>${esc(an.como_adaptarlo_a_paginas_web)}</dd></dl>` : ""}
+      <div class="acciones"><a href="${esc(v.url)}" target="_blank" rel="noopener"><button>▶️ Ver original</button></a></div>
+    </div></article>`;
+  }).join("");
+  cont.innerHTML = `<div class="radar-cab"><h2>📡 Radar viral</h2>
+      <div class="meta">Actualizado ${esc((r.creado_en || "").replace("T", " ").slice(0, 16))} UTC ·
+      ${r.revisados} videos revisados · cumplen ≥ ${fmt(r.criterios.umbral_vistas)} vistas, hechos con IA,
+      últimos ${esc(r.criterios.dias_max)} días: TikTok <b>${r.virales_por_red.tiktok}</b>, Instagram <b>${r.virales_por_red.instagram}</b></div>
+      ${(r.errores || []).map((e) => `<div class="aviso">⚠️ ${esc(e)}</div>`).join("")}</div>
+    <div class="cols">
+      <div class="radar-cab"><b>🏆 Patrones ganadores</b>${lista(a.patrones_ganadores)}</div>
+      <div class="radar-cab"><b>🪝 Ganchos que funcionan</b>${lista(a.ganchos_que_funcionan)}</div>
+      <div class="radar-cab"><b>💡 Ideas adaptadas a páginas web</b>${lista(ideas)}</div>
+      <div class="radar-cab"><b>🚫 Evitar</b>${lista(a.evitar)}</div>
+    </div>
+    <div class="grid">${tarjetas || `<div class="vacio">Ningún video cumplió los filtros en esta búsqueda.</div>`}</div>`;
+}
+
+function mostrar(vista) {
+  const radar = vista === "radar";
+  $("#vistaVideos").hidden = radar; $("#vistaRadar").hidden = !radar; $("#orden").hidden = radar;
+  $("#tabVideos").className = radar ? "" : "prim"; $("#tabRadar").className = radar ? "prim" : "";
+  if (radar) cargarRadar();
+}
+$("#tabVideos").onclick = () => mostrar("videos");
+$("#tabRadar").onclick = () => mostrar("radar");
+
 $("#btnToken").onclick = () => { $("#token").value = leerToken(); $("#dlgToken").showModal(); };
 $("#btnGuardar").onclick = () => { guardarToken($("#token").value.trim()); $("#dlgToken").close(); toast("Token guardado en este navegador"); };
 $("#btnBorrar").onclick = () => { guardarToken(""); $("#token").value = ""; $("#dlgToken").close(); };
-$("#btnRecargar").onclick = cargar;
+$("#btnRecargar").onclick = () => ($("#vistaRadar").hidden ? cargar() : cargarRadar());
 $("#orden").onchange = pintar;
 cargar();

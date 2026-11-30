@@ -1,6 +1,7 @@
 """Cliente de Claude: respuestas JSON estructuradas e investigación web."""
 from __future__ import annotations
 
+import base64
 import json
 import logging
 
@@ -47,12 +48,19 @@ class Claude:
             raise ErrorFabrica("La respuesta de Claude quedó cortada (max_tokens).")
 
     def json(self, sistema: str, mensaje: str, esquema: dict, esfuerzo: str = "high",
-             max_tokens: int = 16000) -> dict:
+             max_tokens: int = 16000, imagenes: list[tuple[str, bytes]] | None = None) -> dict:
+        """Respuesta JSON validada contra `esquema`. `imagenes` = [(mime, bytes), ...]."""
+        contenido: str | list = mensaje
+        if imagenes:
+            contenido = [{"type": "image", "source": {
+                "type": "base64", "media_type": mime,
+                "data": base64.b64encode(datos).decode()}} for mime, datos in imagenes]
+            contenido.append({"type": "text", "text": mensaje})
         r = self._crear(
             model=self.modelo,
             max_tokens=max_tokens,
             system=sistema,
-            messages=[{"role": "user", "content": mensaje}],
+            messages=[{"role": "user", "content": contenido}],
             output_config={"effort": esfuerzo,
                            "format": {"type": "json_schema", "schema": esquema}},
         )

@@ -83,6 +83,28 @@ def construir_panel(salida: Path) -> None:
     log.info("Panel construido en %s con %d videos.", salida, len(alm.videos()))
 
 
+def correr_radar(forzar: bool = False) -> None:
+    from .notificar import notificar
+    from .radar import ejecutar_radar, radar_vigente, reporte_markdown
+    cfg = cargar_config()
+    raiz = Almacen().raiz
+    if not forzar and radar_vigente(raiz, float(cfg["radar"].get("refrescar_horas", 8))):
+        log.info("Ya hay un radar reciente; se reutiliza (usa --forzar para repetirlo).")
+        return
+    r = ejecutar_radar(cfg, raiz)
+    top = "\n".join(f"{i + 1}. {v['plataforma']} · {v['vistas'] / 1e6:.1f} M vistas · {v['url']}"
+                     for i, v in enumerate(r["virales"][:5]))
+    patrones = "\n".join(f"• {x}" for x in (r.get("analisis") or {}).get("patrones_ganadores", [])[:4])
+    texto = (f"📡 Radar viral: {len(r['virales'])} videos con IA de más de "
+             f"{int(cfg['radar']['umbral_vistas']) / 1e6:.0f} M vistas "
+             f"(TikTok {r['virales_por_red']['tiktok']}, Instagram {r['virales_por_red']['instagram']}; "
+             f"revisados {r['revisados']}).\n\n{top or 'Ninguno cumplió los filtros hoy.'}"
+             + (f"\n\nPatrones:\n{patrones}" if patrones else ""))
+    notificar(texto, markdown=reporte_markdown(r))
+    print(json.dumps({"virales": len(r["virales"]), "por_red": r["virales_por_red"],
+                      "revisados": r["revisados"], "errores": r["errores"]}, ensure_ascii=False))
+
+
 def main(argv=None) -> int:
     configurar_logs()
     p = argparse.ArgumentParser(prog="fabrica", description="Fábrica de videos IA · Mundo Online")
@@ -100,6 +122,8 @@ def main(argv=None) -> int:
     pa = sub.add_parser("panel")
     pa.add_argument("--salida", default="_site")
     sub.add_parser("estado")
+    ra = sub.add_parser("radar")
+    ra.add_argument("--forzar", action="store_true", help="ignorar el radar reciente")
     a = p.parse_args(argv)
 
     try:
@@ -119,6 +143,8 @@ def main(argv=None) -> int:
             procesar_comentario()
         elif a.cmd == "panel":
             construir_panel(Path(a.salida))
+        elif a.cmd == "radar":
+            correr_radar(a.forzar)
         elif a.cmd == "estado":
             for v in Almacen().videos():
                 print(f"{v['id']:<24} {ESTADOS.get(v['estado'], v['estado']):<26} {v.get('titulo', '')}")

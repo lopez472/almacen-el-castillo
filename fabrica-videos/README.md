@@ -13,6 +13,8 @@ encendido. Los videos **quedan pendientes de tu aprobación**; nada se publica s
  10:00 UTC = 5:00 a. m. COL ─┐            20:00 UTC = 3:00 p. m. COL ─┐
                              ▼                                         ▼
  ┌──────────────────────────────────────────────────────────────────────────┐
+ │ 0. Radar viral     TikTok + Instagram: videos con IA de +2 M vistas y    │
+ │                    análisis de por qué funcionan (Apify + Claude)        │
  │ 1. Investigación   Claude + búsqueda web: fechas comerciales, tendencias │
  │ 2. Ideas           6 ideas nuevas, comparadas con los últimos 60 días    │
  │ 3. Filtro          descarta repetidas (similitud local + juicio de IA)   │
@@ -33,6 +35,7 @@ encendido. Los videos **quedan pendientes de tu aprobación**; nada se publica s
 |---|---|---|
 | Ideas, guiones, evaluación, textos para redes | **Claude API** (Anthropic), modelo `claude-opus-5-5` | Sí |
 | Investigación de tendencias | Búsqueda web de Claude (misma cuenta) | Incluido (se puede apagar) |
+| Radar viral TikTok + Instagram | **Apify** (datos públicos) + análisis de Claude | Recomendado |
 | Imágenes de escenas y personajes | **Replicate** · `flux-1.1-pro` y `flux-kontext-pro` | Sí |
 | Animación de escenas | **Replicate** · `kling-v2.1` (imagen → video) | Sí en modo `video` |
 | Voces en español latino | Microsoft Edge TTS (gratis, voces es-CO/es-MX) | Incluido |
@@ -66,19 +69,33 @@ La tienda en Netlify no se reconstruye por estos cambios (ver `netlify.toml`).
 2. *Account → Billing*: agrega una tarjeta (Replicate cobra por uso).
 3. *Account → API tokens → Create token*. Copia el token (empieza por `r8_`).
 
-### Paso 4 · Telegram para recibir cada video en el celular (recomendado)
+### Paso 4 · Apify para el radar viral → `APIFY_TOKEN` (recomendado)
+TikTok e Instagram no tienen una API pública para buscar videos de otras cuentas por número de
+vistas. Apify es un servicio que consulta esos datos públicos (vistas, likes, textos, enlaces).
+1. Entra a **apify.com** y crea una cuenta (tiene un crédito mensual gratis para probar).
+2. Abre y agrega los actores **clockworks/tiktok-scraper** y **apify/instagram-hashtag-scraper**
+   (botón *Try for free*). Revisa su precio por resultado en esa misma página.
+3. *Settings → API & Integrations → Personal API tokens*: copia tu token.
+4. Guárdalo como secret `APIFY_TOKEN`.
+
+Ten presente que extraer datos de TikTok e Instagram con estas herramientas puede ir contra
+sus condiciones de uso; el uso de Apify es decisión tuya. La fábrica solo lee datos públicos,
+**no descarga ni reutiliza los videos** y crea historias propias.
+
+### Paso 5 · Telegram para recibir cada video en el celular (recomendado)
 1. En Telegram abre **@BotFather**, escribe `/newbot`, ponle un nombre. Te da un **token**.
 2. Abre tu bot nuevo y escríbele cualquier mensaje (por ejemplo "hola").
 3. En el navegador abre `https://api.telegram.org/bot<TOKEN>/getUpdates` y busca
    `"chat":{"id": 123456789` → ese número es tu **chat id**.
 
-### Paso 5 · Guardar las claves en GitHub
+### Paso 6 · Guardar las claves en GitHub
 En el repositorio: **Settings → Secrets and variables → Actions → New repository secret**.
 
 | Secret | Valor |
 |---|---|
 | `ANTHROPIC_API_KEY` | clave de Anthropic |
 | `REPLICATE_API_TOKEN` | token de Replicate |
+| `APIFY_TOKEN` | token de Apify (radar viral) |
 | `TELEGRAM_BOT_TOKEN` | token de @BotFather (opcional) |
 | `TELEGRAM_CHAT_ID` | tu chat id (opcional) |
 | `ELEVENLABS_API_KEY` | solo si usas ElevenLabs (opcional) |
@@ -93,11 +110,11 @@ En la pestaña **Variables** (misma pantalla) agrega tus datos de contacto para 
 | `MARCA_USUARIO` | `@mundoonline` |
 | `MODO_ANIMACION` | `video` o `imagen` (opcional; si no, usa `marca.yaml`) |
 
-### Paso 6 · Activar el panel (GitHub Pages)
+### Paso 7 · Activar el panel (GitHub Pages)
 **Settings → Pages → Build and deployment → Source: GitHub Actions.**
 El panel queda en `https://lopez472.github.io/almacen-el-castillo/`.
 
-### Paso 7 · Primera prueba
+### Paso 8 · Primera prueba
 **Actions → "Fábrica de videos IA" → Run workflow**. Para gastar poco en la primera prueba
 elige `modo_animacion = imagen`. Tarda ~5–10 min en modo imagen y ~15–30 min en modo video.
 
@@ -123,7 +140,30 @@ elige `modo_animacion = imagen`. Tarda ~5–10 min en modo imagen y ~15–30 min
 
 ---
 
-## 3. Revisar y aprobar
+## 3. Radar viral
+
+Antes de cada producción (5:00 a. m. y 3:00 p. m.) la fábrica:
+1. Busca en TikTok (hashtags + búsquedas) e Instagram (hashtags de Reels) del nicho:
+   negocios, emprendimiento, marketing, páginas web, animación con IA.
+2. Se queda solo con los videos que **superan 2 millones de vistas**, fueron **publicados en los
+   últimos 45 días** y están **hechos o animados con IA** (según texto y hashtags).
+3. Claude analiza cada uno (también su portada): por qué funciona, tipo de gancho, formato,
+   estructura, estilo visual y cómo adaptarlo a páginas web. Además resume los patrones y ganchos
+   comunes y propone ideas adaptadas.
+4. El guionista usa esos patrones en al menos la mitad de las ideas del día, con historia,
+   personajes y chistes propios. Cada video guarda en qué se inspiró.
+
+Resultado: aviso por Telegram con los 5 más vistos y la pestaña **📡 Radar viral** del panel,
+con enlace a cada original. También puedes lanzarlo a mano en *Actions → "Fábrica · radar viral"*.
+Umbral, días, hashtags y búsquedas se cambian en `marca.yaml` (sección `radar`). Si Apify falla
+o no hay token, el video se produce igual sin el radar.
+
+> Copiar patrones probados sube las probabilidades, pero **ningún sistema puede garantizar
+> 100 000 o 1 000 000 de vistas**: también influyen la cuenta, la constancia, el horario y el
+> algoritmo de cada red. Usa el panel para ver qué patrones te funcionan y rechaza (con motivo)
+> lo que no te guste, para que la fábrica aprenda.
+
+## 4. Revisar y aprobar
 
 Cada video llega así:
 - **Telegram**: el video + título + enlace para aprobar.
@@ -147,7 +187,7 @@ queda en `Falló la producción` con el error y te llega un aviso.
 
 ---
 
-## 4. Dónde queda cada cosa
+## 5. Dónde queda cada cosa
 
 - **MP4**: *Releases* del repositorio, una por día (`videos-2026-12-01`), archivo
   `2026-12-01-0700.mp4`. Además, copia de respaldo 30 días en los *artifacts* de cada ejecución.
@@ -155,10 +195,11 @@ queda en `Falló la producción` con el error y te llega un aviso.
   `registro.json` (estado y métricas), `guion.json`, `idea.json` (idea elegida, candidatas,
   evaluaciones, tendencias del día), `descripcion.md`, `publicacion.json`, `subtitulos.ass`,
   `miniatura.jpg`. Personajes del elenco: `datos/personajes/*.jpg`.
+  Radar viral: `datos/tendencias/` (`ultimo.json`, `ultimo.md` y un archivo por búsqueda).
 
 ---
 
-## 5. Costos aproximados (verifícalos en cada servicio)
+## 6. Costos aproximados (verifícalos en cada servicio)
 
 El registro de cada video guarda los tokens de Claude y el número de generaciones en Replicate
 para que veas el gasto real. Referencias aproximadas:
@@ -168,6 +209,9 @@ para que veas el gasto real. Referencias aproximadas:
 - **Replicate** – revisa el precio en la página de cada modelo. Por video: 5–8 imágenes y, en
   modo `video`, 5–8 clips de 5 s. El modo `video` es la parte más cara (de varios dólares por
   video según el modelo); el modo `imagen` cuesta centavos.
+- **Apify** (radar): se paga por resultado; con la configuración por defecto se revisan
+  hasta ~700 resultados por búsqueda, dos veces al día. Revisa el precio de cada actor y baja
+  `max_resultados` o `refrescar_horas: 24` (una búsqueda diaria) si quieres gastar menos.
 - **Edge TTS, GitHub Actions** (repos públicos), **Pages, Releases, Telegram**: sin costo.
 
 Para bajar costos: `modo_animacion: imagen`, o `escenas_animadas_max: 3` (anima solo las 3
@@ -176,7 +220,7 @@ imagen→video más económico en `modelos.video`.
 
 ---
 
-## 6. Ajustes frecuentes (`config/marca.yaml`)
+## 7. Ajustes frecuentes (`config/marca.yaml`)
 
 - Personajes recurrentes (Webi, Don Ramiro, Lupita, Carlos): agrega o edita su apariencia y voz.
 - `estilo_visual`: el look de todas las escenas.
@@ -187,7 +231,7 @@ imagen→video más económico en `modelos.video`.
 
 ---
 
-## 7. Desarrollo local
+## 8. Desarrollo local
 
 ```bash
 cd fabrica-videos
@@ -196,6 +240,7 @@ python -m pytest -q tests                # pruebas sin servicios externos
 export ANTHROPIC_API_KEY=... REPLICATE_API_TOKEN=...
 python -m fabrica producir --franja manana
 python -m fabrica estado
+python -m fabrica radar --forzar          # requiere APIFY_TOKEN
 python -m fabrica revisar --id 2026-12-01-0700 --accion aprobar
 python -m fabrica panel --salida _site
 ```
@@ -204,6 +249,9 @@ Las pruebas usan dobles locales (en `tests/`) solo para reemplazar las llamadas 
 montaje, subtítulos, verificación, registro y panel se ejecutan de verdad.
 
 ### Limitaciones conocidas
+- Los campos de los actores de Apify no se pudieron comprobar en vivo durante el desarrollo;
+  el sistema reconoce varios nombres posibles y, si un actor cambia, registra en el log los
+  campos que recibió. La entrada de cada actor se puede ajustar en `marca.yaml` sin tocar código.
 - Edge TTS usa el servicio de voz de Microsoft Edge sin cuenta; es estable pero no tiene
   garantía oficial. Si alguna vez falla, configura ElevenLabs.
 - GitHub puede retrasar unos minutos las tareas programadas en horas pico.

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import logging
+import os
 import shutil
 import traceback
 from datetime import datetime
@@ -14,6 +15,7 @@ from .medios import es_4k, fijar_resolucion
 from .montaje import DURACION_TARJETA, crear_miniatura, crear_vista_previa, montar
 from .notificar import notificar
 from .publicacion import armar_descripcion
+from .radar import ejecutar_radar, radar_vigente, resumen_para_guionista
 from .subtitulos import generar_ass
 from .verificar import verificar_video
 from .visuales import Visuales
@@ -37,6 +39,26 @@ def costo_claude(modelo: str, uso: dict) -> float | None:
         return None
     pi, po = precios[modelo]
     return round(uso["input_tokens"] / 1e6 * pi + uso["output_tokens"] / 1e6 * po, 3)
+
+
+def obtener_radar(cfg: dict, almacen: Almacen, guionista) -> dict | None:
+    """Usa el radar viral reciente o lo ejecuta. Si falla, la producción sigue sin él."""
+    cr = cfg.get("radar") or {}
+    if not cr.get("activo"):
+        return None
+    raiz = almacen.raiz
+    vigente = radar_vigente(raiz, float(cr.get("refrescar_horas", 8)))
+    if vigente:
+        log.info("Se reutiliza el radar viral de %s.", vigente["creado_en"])
+        return vigente
+    if not os.environ.get("APIFY_TOKEN", "").strip():
+        log.warning("Radar viral desactivado: falta APIFY_TOKEN.")
+        return None
+    try:
+        return ejecutar_radar(cfg, raiz, claude=guionista.claude)
+    except Exception as e:   # el radar es un plus: nunca detiene la producción
+        log.warning("El radar viral falló: %s", e)
+        return None
 
 
 def producir(cfg: dict, franja: Franja, fecha: str | None = None, forzar: bool = False) -> dict:
@@ -74,11 +96,19 @@ def producir(cfg: dict, franja: Franja, fecha: str | None = None, forzar: bool =
         guionista = Guionista(cfg)
         historial = almacen.historial_reciente(int(cfg.get("dias_sin_repetir", 60)))
         historial = [h for h in historial if h["titulo"] != "(en producción)"]
+        reporte_radar = obtener_radar(cfg, almacen, guionista)
         idea, guion, meta = guionista.crear(historial, almacen.comentarios_rechazo(),
-                                            fecha_en_texto(fecha_dt), franja.nombre)
+                                            fecha_en_texto(fecha_dt), franja.nombre,
+                                            resumen_para_guionista(reporte_radar))
+        if reporte_radar:
+            meta["radar"] = {"creado_en": reporte_radar["creado_en"],
+                             "virales_por_red": reporte_radar["virales_por_red"],
+                             "referencias": [{k: v.get(k) for k in ("plataforma", "url", "autor", "vistas")}
+                                             for v in reporte_radar["virales"][:8]]}
         registro.update(titulo=guion["titulo"], premisa=idea["premisa"],
                         formato=idea["formato"], personajes=guion.get("personajes_usados", []),
                         puntaje_idea=idea.get("puntaje"),
+                        inspiracion=idea.get("inspiracion", ""),
                         puntaje_guion=meta["critica"]["promedio"],
                         calidad_justa=bool(meta["critica"].get("calidad_justa")))
         guardar_json(carpeta_datos / "idea.json", {"idea": idea, **meta})
@@ -236,6 +266,8 @@ def cuerpo_issue(r: dict, guion: dict, textos: dict, gh: GitHub) -> str:
 
 ### Premisa
 {r.get('premisa')}
+
+**Inspiración:** {r.get('inspiracion') or 'original'}
 
 ### Guion
 {guion_md}

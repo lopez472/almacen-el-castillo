@@ -43,20 +43,31 @@ dialog{border:1px solid var(--borde);border-radius:16px;background:var(--card);c
 dialog input{width:100%;padding:9px;border-radius:10px;border:1px solid var(--borde);background:var(--bg);color:var(--txt);font:inherit}
 .idea{font-size:13px;margin:4px 0;padding:6px 8px;border-radius:8px;background:var(--bg)}
 .idea.desc{opacity:.6;text-decoration:line-through}
+.radar-cab{background:var(--card);border:1px solid var(--borde);border-radius:16px;padding:14px 16px;margin-bottom:16px}
+.radar-cab h2{margin:0 0 6px;font-size:18px}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:16px}
+.cols ul{margin:6px 0;padding-left:18px}.viral .vistas{font-size:22px;font-weight:800;color:var(--azul)}
+.red{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;color:#fff;background:#111}
+.red.instagram{background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af)}
+.viral dl{margin:6px 0;font-size:13px}.viral dt{font-weight:700;margin-top:6px}.viral dd{margin:0;color:var(--sub)}
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:10}
 </style>
 </head>
 <body>
 <header>
   <h1>🎬 Fábrica de videos · <b>Mundo Online</b></h1>
+  <button id="tabVideos" class="prim">🎬 Videos</button>
+  <button id="tabRadar">📡 Radar viral</button>
   <select id="orden"><option value="desc">Más recientes</option><option value="asc">Más antiguos</option></select>
   <button id="btnToken">🔑 Acceso</button>
   <button id="btnRecargar">↻</button>
 </header>
 <main>
-  <div class="resumen" id="resumen"></div>
-  <div class="grid" id="grid"></div>
-  <div class="vacio" id="vacio" hidden>Aún no hay videos en esta vista.</div>
+  <section id="vistaVideos">
+    <div class="resumen" id="resumen"></div>
+    <div class="grid" id="grid"></div>
+    <div class="vacio" id="vacio" hidden>Aún no hay videos en esta vista.</div>
+  </section>
+  <section id="vistaRadar" hidden></section>
 </main>
 
 <dialog id="dlgToken">

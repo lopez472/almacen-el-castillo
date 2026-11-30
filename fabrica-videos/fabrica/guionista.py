@@ -69,6 +69,7 @@ ESQUEMA_IDEAS = _obj({"ideas": {"type": "array", "items": _obj({
     "solucion_web": _S,
     "giro_humor": _S,
     "personajes": {"type": "array", "items": _S},
+    "inspiracion": _S,
 })}})
 
 ESQUEMA_EVAL_IDEAS = _obj({"evaluaciones": {"type": "array", "items": _obj({
@@ -185,7 +186,7 @@ class Guionista:
 
     # 2 ─ ideas
     def generar_ideas(self, historial: list[dict], rechazos: list[str], tendencias: str,
-                      fecha_texto: str, franja: str) -> list[dict]:
+                      fecha_texto: str, franja: str, radar: str = "") -> list[dict]:
         n = int(self.cfg.get("ideas_candidatas", 6))
         hist = "\n".join(f"- [{h['formato']}] {h['titulo']}: {h['premisa']}" for h in historial) \
             or "(sin videos previos)"
@@ -200,11 +201,17 @@ COMENTARIOS DEL DUEÑO SOBRE VIDEOS RECHAZADOS (aprende de esto):
 TENDENCIAS E INSPIRACIÓN DE HOY (úsalas solo si encajan):
 {tendencias or '(sin investigación hoy)'}
 
+RADAR VIRAL — LO QUE ESTÁ FUNCIONANDO AHORA EN TIKTOK E INSTAGRAM:
+{radar or '(sin datos del radar hoy)'}
+Al menos la mitad de las ideas deben aprovechar un patrón comprobado del radar (formato,
+tipo de gancho, ritmo, estilo visual), pero con historia, personajes y chistes 100% propios.
+
 Propón {n} ideas MUY diferentes entre sí para un video de 20 a 40 segundos. Varía el formato,
 el tipo de negocio, el escenario y el tono. Para cada una: un gancho visual + frase que atrape
 en los primeros 2 segundos, el problema concreto del negocio, cómo una página web lo resuelve
 y el giro de humor. En `personajes` pon ids del elenco recurrente o descripciones cortas de
-personajes nuevos."""
+personajes nuevos. En `inspiracion` explica qué patrón viral o tendencia aprovecha (o
+"original" si no se basa en ninguno)."""
         datos = self.claude.json(self.sistema, msg, ESQUEMA_IDEAS, esfuerzo="high")
         ideas = datos["ideas"]
         log.info("Claude propuso %d ideas.", len(ideas))
@@ -225,11 +232,13 @@ personajes nuevos."""
 
         hist = "\n".join(f"- {h['titulo']}: {h['premisa']}" for h in historial) or "(ninguno)"
         lista = "\n".join(f"{i}. [{x['formato']}] {x['titulo']} — {x['premisa']} | Gancho: "
-                          f"{x['gancho']} | Humor: {x['giro_humor']}"
+                          f"{x['gancho']} | Humor: {x['giro_humor']} | Inspiración: "
+                          f"{x.get('inspiracion', '')}"
                           for i, x in enumerate(candidatas))
         msg = f"""Evalúa con dureza cada idea de 1 a 10 en: gancho (¿detiene el scroll en 2 s?),
 originalidad, humor, claridad (¿se entiende el problema y la solución?) y potencial de
-compartir/comentar. Marca `repetida`=true si se parece en esencia a un video ya hecho.
+compartir/comentar (premia las que aprovechan bien un patrón viral comprobado sin copiarlo).
+Marca `repetida`=true si se parece en esencia a un video ya hecho.
 
 VIDEOS YA HECHOS:
 {hist}
@@ -335,9 +344,10 @@ GUION ACTUAL:
         return self.claude.json(self.sistema, msg, esquema_guion(self.voces), esfuerzo="high")
 
     # Orquestación completa
-    def crear(self, historial, rechazos, fecha_texto, franja) -> tuple[dict, dict, dict]:
+    def crear(self, historial, rechazos, fecha_texto, franja, radar: str = ""
+              ) -> tuple[dict, dict, dict]:
         tendencias = self.investigar(fecha_texto)
-        ideas = self.generar_ideas(historial, rechazos, tendencias, fecha_texto, franja)
+        ideas = self.generar_ideas(historial, rechazos, tendencias, fecha_texto, franja, radar)
         validas = self.elegir_ideas(ideas, historial)
         mejor = None
         for idea in validas[:3]:
