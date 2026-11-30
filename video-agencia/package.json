@@ -1,0 +1,17 @@
+{
+  "name": "video-agencia-paginas-web",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "estudio": "remotion studio",
+    "render": "remotion render src/index.jsx Publicidad salida/publicidad-paginas-web.mp4 --browser-executable=$CHROME --codec=h264 --crf=18",
+    "cuadro": "remotion still src/index.jsx Publicidad salida/cuadro.png --browser-executable=$CHROME"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.242",
+    "@remotion/google-fonts": "4.0.242",
+    "remotion": "4.0.242",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  }
+}
