@@ -3,153 +3,215 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap">
 <style>
 #bg{display:none}
-:root{--a:#4f7cff;--a2:#2f5bff;--claro:#e9f0ff}
-#fondo{position:absolute;inset:0;background:radial-gradient(900px 900px at 50% 40%,#7da0ff,#3e6bff 55%,#2447d6)}
-#fondo.blanco{background:radial-gradient(900px 900px at 50% 40%,#ffffff,#eef3ff 60%,#dfe8ff)}
-.esc{position:absolute;inset:0;opacity:0}
+#fondo{position:absolute;inset:0;background:radial-gradient(1000px 1000px at 50% 38%,#86a8ff,#4270ff 50%,#2141cf 90%)}
+.luzm{position:absolute;border-radius:50%;filter:blur(80px);mix-blend-mode:screen}
+#gl{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#gl.frente{z-index:30}
+.esc{position:absolute;inset:0;opacity:0;perspective:1600px}
 .nun{font-family:"Nunito",sans-serif;font-weight:900}
-/* mascota: ventana de navegador con ojos */
-.masc{position:absolute;width:420px;height:340px;border-radius:70px;background:#fff;box-shadow:0 40px 80px rgba(10,30,120,.35),inset 0 -16px 0 #dbe5ff}
-.masc .barra{position:absolute;left:0;right:0;top:0;height:80px;border-radius:70px 70px 0 0;background:#eef3ff;display:flex;gap:14px;align-items:center;padding-left:46px}
-.masc .barra i{width:22px;height:22px;border-radius:50%}
-.masc .ojo{position:absolute;top:130px;width:96px;height:120px;border-radius:50%;background:#1d2340;overflow:hidden}
-.masc .ojo:after{content:"";position:absolute;left:22px;top:20px;width:34px;height:40px;border-radius:50%;background:#fff}
-.masc .ojoI{left:110px}.masc .ojoD{right:110px}
-.masc .boca{position:absolute;left:50%;top:262px;width:70px;height:34px;margin-left:-35px;border-radius:0 0 40px 40px;background:#1d2340}
-.masc .mej{position:absolute;top:248px;width:44px;height:22px;border-radius:50%;background:#ff9bb3;opacity:.7}
-/* tarjeta tipo tienda */
-#card{position:absolute;left:110px;right:110px;top:560px;padding:40px;border-radius:48px;background:#fff;box-shadow:0 40px 90px rgba(10,30,120,.35);display:flex;gap:34px;align-items:center}
-#card .ic{flex:none;width:200px;height:200px;border-radius:50px;background:linear-gradient(135deg,#7da0ff,#2f5bff);display:flex;align-items:center;justify-content:center}
-#card h2{font:900 56px "Nunito";color:#1d2340;line-height:1.05}
-#card p{font:700 30px "Nunito";color:#6b7899;margin-top:8px}
-#card .row{display:flex;gap:26px;margin-top:20px;align-items:center}
-#card .est{font:900 30px "Nunito";color:#ffb800}
-#card .btn{padding:14px 38px;border-radius:999px;background:var(--a2);color:#fff;font:900 32px "Nunito"}
+.tit{position:absolute;left:60px;right:60px;text-align:center;color:#fff;line-height:1.02;letter-spacing:-1px}
+.tit span{display:inline-block;margin:0 10px;text-shadow:0 8px 0 rgba(20,40,140,.35),0 20px 40px rgba(10,30,120,.35)}
+.tit .y{color:#ffd84d}
+/* tienda de apps a pantalla completa */
+#store{position:absolute;left:80px;right:80px;top:330px;height:1240px;border-radius:70px;background:#fff;box-shadow:0 60px 120px rgba(10,30,120,.45);overflow:hidden;transform-style:preserve-3d}
+#store .top{display:flex;gap:40px;align-items:center;padding:70px 60px 30px}
+#store .ic{flex:none;width:250px;height:250px;border-radius:64px;background:linear-gradient(135deg,#86a8ff,#2f5bff);box-shadow:inset 0 -14px 0 rgba(0,0,0,.15),0 20px 40px rgba(47,91,255,.4);display:flex;align-items:center;justify-content:center;font-size:150px}
+#store h2{font:900 70px "Nunito";color:#1d2340;line-height:1}
+#store p{font:700 34px "Nunito";color:#7a86a8;margin-top:12px}
+#store .btn{display:inline-block;margin-top:24px;padding:18px 56px;border-radius:999px;background:#2f5bff;color:#fff;font:900 40px "Nunito";box-shadow:inset 0 -8px 0 rgba(0,0,0,.2);position:relative;overflow:hidden}
+#store .rip{position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px;border-radius:50%;background:rgba(255,255,255,.6)}
+#store .stats{display:flex;justify-content:space-around;margin:10px 50px 0;padding:30px 0;border-top:3px solid #eef2ff;border-bottom:3px solid #eef2ff}
+#store .stats div{text-align:center;font:900 46px "Nunito";color:#1d2340}
+#store .stats small{display:block;font:700 26px "Nunito";color:#9aa4c2;margin-top:4px}
+#shots{position:absolute;left:50px;top:690px;display:flex;gap:30px}
+.shot{flex:none;width:300px;height:500px;border-radius:40px;padding:26px;box-shadow:0 20px 40px rgba(10,30,120,.25);display:flex;flex-direction:column;justify-content:space-between;color:#fff}
+.shot b{font:900 46px/1.05 "Nunito"}
+.shot i{font-style:normal;font-size:150px;text-align:center}
 /* carga */
-#carga .t{position:absolute;left:0;right:0;top:620px;text-align:center;font-size:72px;color:#fff}
-#carga .pista{position:absolute;left:140px;right:140px;top:780px;height:70px;border-radius:40px;background:rgba(255,255,255,.3);overflow:hidden}
-#carga .lleno{height:100%;width:0;border-radius:40px;background:linear-gradient(90deg,#58cc02,#89e219);box-shadow:inset 0 -10px 0 rgba(0,0,0,.12)}
-#carga .lleno:after{content:"";position:absolute}
-#carga .pct{position:absolute;left:0;right:0;top:900px;text-align:center;font-size:110px;color:#fff}
+#carga .pista{position:absolute;left:140px;right:140px;top:880px;height:80px;border-radius:40px;background:rgba(255,255,255,.28);overflow:hidden;box-shadow:inset 0 6px 0 rgba(0,0,0,.08)}
+#carga .lleno{position:relative;height:100%;width:0;border-radius:40px;background:linear-gradient(180deg,#89e219,#58cc02);box-shadow:inset 0 -12px 0 rgba(0,0,0,.14)}
+#carga .lleno:after{content:"";position:absolute;left:20px;right:20px;top:12px;height:14px;border-radius:7px;background:rgba(255,255,255,.45)}
+#carga .pct{position:absolute;left:0;right:0;top:1000px;text-align:center;font-size:140px;color:#fff;text-shadow:0 10px 0 rgba(20,40,140,.35)}
 /* armado */
-#tel{position:absolute;left:250px;top:330px;width:580px;height:1100px;border-radius:80px;background:#1d2340;padding:20px;box-shadow:0 50px 100px rgba(10,30,120,.4)}
-#tel .scr{position:relative;width:100%;height:100%;border-radius:62px;overflow:hidden;background:#f5f7ff}
+#tel{position:absolute;left:250px;top:420px;width:580px;height:1100px;border-radius:84px;background:linear-gradient(135deg,#2b3360,#141936);padding:20px;box-shadow:0 60px 120px rgba(10,30,120,.5),inset 0 0 0 4px #3a4478;transform-style:preserve-3d}
+#tel .scr{position:relative;width:100%;height:100%;border-radius:64px;overflow:hidden;background:#f5f7ff}
 .blq{position:absolute;left:28px;right:28px;border-radius:26px;opacity:0}
 .blq.h{top:60px;height:90px;background:#fff;box-shadow:0 6px 16px rgba(0,0,0,.08)}
 .blq.h:before{content:"";position:absolute;left:24px;top:28px;width:150px;height:34px;border-radius:17px;background:#c9d6ff}
-.blq.hero{top:175px;height:300px;background:linear-gradient(135deg,#7da0ff,#2f5bff)}
+.blq.hero{top:175px;height:300px;background:linear-gradient(135deg,#86a8ff,#2f5bff)}
 .blq.hero:before{content:"";position:absolute;left:30px;top:60px;width:260px;height:40px;border-radius:20px;background:rgba(255,255,255,.9)}
-.blq.hero:after{content:"";position:absolute;left:30px;top:200px;width:180px;height:56px;border-radius:28px;background:#ffd400}
+.blq.hero:after{content:"";position:absolute;left:30px;top:200px;width:180px;height:56px;border-radius:28px;background:#ffd84d}
 .prod{position:absolute;width:240px;height:260px;border-radius:26px;background:#fff;box-shadow:0 6px 16px rgba(0,0,0,.08);opacity:0}
 .prod:before{content:"";position:absolute;left:16px;right:16px;top:16px;height:150px;border-radius:18px;background:#dfe8ff}
 .prod:after{content:"";position:absolute;left:16px;top:186px;width:150px;height:26px;border-radius:13px;background:#c9d6ff}
-#waBtn{position:absolute;right:30px;bottom:40px;width:120px;height:120px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;font-size:62px;box-shadow:0 12px 30px rgba(37,211,102,.5);opacity:0}
-.chk{position:absolute;padding:14px 24px;border-radius:999px;background:#fff;color:#1d2340;font:900 34px "Nunito";box-shadow:0 14px 34px rgba(10,30,120,.3);opacity:0;white-space:nowrap}
+#waBtn{position:absolute;right:30px;bottom:40px;width:120px;height:120px;border-radius:50%;background:linear-gradient(180deg,#3ee07f,#1fb257);display:flex;align-items:center;justify-content:center;font-size:62px;box-shadow:inset 0 -8px 0 rgba(0,0,0,.18),0 12px 30px rgba(37,211,102,.5);opacity:0}
+.chk{position:absolute;padding:16px 28px;border-radius:999px;background:#fff;color:#1d2340;font:900 38px "Nunito";box-shadow:inset 0 -6px 0 #e3ebff,0 18px 40px rgba(10,30,120,.35);opacity:0;white-space:nowrap}
 .chk b{color:#58cc02}
-/* grilla de negocios */
-#grid .t{position:absolute;left:0;right:0;top:250px;text-align:center;font-size:88px;color:#fff;line-height:1}
-#iconos{position:absolute;left:150px;right:150px;top:520px;display:grid;grid-template-columns:repeat(3,1fr);gap:46px}
-#iconos div{height:220px;border-radius:56px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:100px;box-shadow:0 20px 40px rgba(10,30,120,.3);opacity:0}
-#iconos div span{font:900 26px "Nunito";color:#1d2340;margin-top:4px}
+/* negocios */
+#iconos{position:absolute;left:130px;right:130px;top:620px;display:grid;grid-template-columns:repeat(3,1fr);gap:46px;transform-style:preserve-3d}
+#iconos div{height:240px;border-radius:60px;background:linear-gradient(180deg,#fff,#eef3ff);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:110px;box-shadow:inset 0 -12px 0 #d6e1ff,0 24px 44px rgba(10,30,120,.3);opacity:0;backface-visibility:hidden}
+#iconos div span{font:900 28px "Nunito";color:#1d2340;margin-top:4px}
 /* cápsulas */
-.flot{position:absolute;font-size:110px;opacity:.9;filter:drop-shadow(0 20px 30px rgba(10,30,120,.35))}
-.pill{position:absolute;left:50%;top:880px;display:flex;align-items:center;gap:26px;padding:26px 50px 26px 30px;border-radius:999px;background:#fff;
-  box-shadow:0 30px 70px rgba(10,30,120,.35),inset 0 -8px 0 #e3ebff;white-space:nowrap;opacity:0}
-.pill i{font-style:normal;font-size:84px}
-.pill span{font:900 60px "Nunito";color:#2f5bff}
-/* logo */
-#logo .masc{left:330px;top:500px}
-#logo .w{position:absolute;left:0;right:0;top:1000px;text-align:center;font-size:110px;color:#fff;letter-spacing:-2px}
-#logo .s{position:absolute;left:0;right:0;top:1140px;text-align:center;font:800 44px "Nunito";color:#e9f0ff}
-/* cierre */
-#cta .t1{position:absolute;left:0;right:0;top:420px;text-align:center;font-size:96px;color:#1d2340;line-height:1.02}
-#cmt{position:absolute;left:110px;width:860px;top:780px;display:flex;align-items:center;gap:24px;background:#fff;color:#111;border-radius:38px;padding:30px 36px;box-shadow:0 30px 70px rgba(10,30,120,.25)}
-#cmt .av{flex:none;width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,#7da0ff,#2f5bff)}
+.pill{position:absolute;left:50%;top:1000px;display:flex;align-items:center;gap:28px;padding:28px 56px 28px 32px;border-radius:999px;background:linear-gradient(180deg,#fff,#f1f5ff);
+  box-shadow:inset 0 -10px 0 #d9e3ff,0 34px 70px rgba(10,30,120,.4);white-space:nowrap;opacity:0}
+.pill i{font-style:normal;font-size:96px}
+.pill span{font:900 64px "Nunito";color:#2f5bff}
+/* logo y cierre */
+#logo .w{position:absolute;left:0;right:0;top:1180px;text-align:center;font-size:124px;color:#fff;letter-spacing:-3px;text-shadow:0 10px 0 rgba(20,40,140,.35)}
+#logo .s{position:absolute;left:0;right:0;top:1330px;text-align:center;font:800 46px "Nunito";color:#e9f0ff}
+#cmt{position:absolute;left:110px;width:860px;top:860px;display:flex;align-items:center;gap:24px;background:#fff;color:#111;border-radius:40px;padding:30px 36px;box-shadow:inset 0 -8px 0 #e3ebff,0 30px 70px rgba(10,30,120,.35)}
+#cmt .av{flex:none;width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,#86a8ff,#2f5bff)}
 #cmt .u{font:700 28px "Inter";color:#666}
-#cmt .tx{font:900 72px "Nunito";letter-spacing:3px;min-height:84px;color:#1d2340}
-#caret{display:inline-block;width:6px;height:64px;background:#111;vertical-align:middle;margin-left:6px}
+#cmt .tx{font:900 76px "Nunito";letter-spacing:3px;min-height:88px;color:#1d2340}
+#caret{display:inline-block;width:6px;height:66px;background:#111;vertical-align:middle;margin-left:6px}
 #heart{margin-left:auto;font-size:60px;color:#ff3b5c}
-#cta .t2{position:absolute;left:0;right:0;top:1060px;text-align:center;font-size:66px;color:#1d2340}
-#cta .t3{position:absolute;left:0;right:0;top:1150px;text-align:center;font-size:120px;color:#2f5bff}
+#cta .tit{color:#1d2340}#cta .tit span{text-shadow:0 6px 0 rgba(47,91,255,.15),0 16px 30px rgba(47,91,255,.15)}#cta .tit .y{color:#2f5bff}
+#barra{position:absolute;left:0;top:0;height:10px;background:linear-gradient(90deg,#ffd84d,#89e219);z-index:90}
 </style></head><body><div id="stage"><div id="cam">
-<div id="fondo"></div>
-<div id="flots"></div>
+<div id="fondo"><div class="luzm" id="l1" style="width:700px;height:700px;background:#a8c0ff"></div><div class="luzm" id="l2" style="width:600px;height:600px;background:#7dd3ff"></div></div>
+<canvas id="gl" width="1080" height="1920"></canvas>
 
-<div class="esc" id="e1"><div class="masc" id="m1" style="left:330px;top:780px"><div class="barra"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div><div class="ojo ojoI"></div><div class="ojo ojoD"></div><div class="mej" style="left:70px"></div><div class="mej" style="right:70px"></div><div class="boca"></div></div></div>
+<div class="esc" id="e1"><div class="tit nun" id="t1" style="top:250px;font-size:104px"><span>¿Tu</span><span>negocio</span><span>aún</span><span>no</span><span>tiene</span><span class="y">página</span><span class="y">web?</span></div></div>
 
-<div class="esc" id="e2"><div id="card"><div class="ic"><div class="masc" style="position:relative;transform:scale(.4);margin:-80px"><div class="barra"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div><div class="ojo ojoI"></div><div class="ojo ojoD"></div><div class="boca"></div></div></div>
-  <div><h2>Tu página web</h2><p>Lista para vender 24/7</p><div class="row"><span class="est">★★★★★ 4,9</span><span class="btn" id="obt">Obtener</span></div></div></div></div>
+<div class="esc" id="e2"><div id="store">
+  <div class="top"><div class="ic">🌐</div><div><h2>Tu página<br>web</h2><p>Tu negocio en internet</p><span class="btn" id="obt">Obtener<span class="rip" id="rip"></span></span></div></div>
+  <div class="stats"><div>4,9 ★<small>calificación</small></div><div>24/7<small>abierta</small></div><div>📱<small>en celular</small></div></div>
+  <div id="shots">
+    <div class="shot" style="background:linear-gradient(160deg,#ff9a62,#ff5470)"><b>Vende<br>más</b><i>🛍️</i></div>
+    <div class="shot" style="background:linear-gradient(160deg,#5be38c,#1fb257)"><b>Pedidos al<br>WhatsApp</b><i>💬</i></div>
+    <div class="shot" style="background:linear-gradient(160deg,#8b7bff,#5a3ff0)"><b>Agenda<br>citas</b><i>🗓️</i></div>
+    <div class="shot" style="background:linear-gradient(160deg,#ffd84d,#ffaa00)"><b>Más<br>clientes</b><i>🚀</i></div>
+  </div></div></div>
 
-<div class="esc" id="carga"><div class="t nun">Creando tu página…</div><div class="pista"><div class="lleno" id="lleno"></div></div><div class="pct nun" id="pct">0%</div></div>
+<div class="esc" id="carga"><div class="tit nun" id="t3" style="top:620px;font-size:84px"><span>Creando</span><span>tu</span><span class="y">página…</span></div><div class="pista"><div class="lleno" id="lleno"></div></div><div class="pct nun" id="pct">0%</div></div>
 
-<div class="esc" id="arma"><div id="tel"><div class="scr">
-  <div class="blq h" id="b1"></div><div class="blq hero" id="b2"></div>
+<div class="esc" id="arma"><div class="tit nun" id="t4" style="top:200px;font-size:88px"><span>Hecha</span><span>a</span><span>tu</span><span class="y">medida</span></div>
+  <div id="tel"><div class="scr"><div class="blq h" id="b1"></div><div class="blq hero" id="b2"></div>
   <div class="prod" id="p1" style="left:28px;top:500px"></div><div class="prod" id="p2" style="right:28px;top:500px"></div>
-  <div class="prod" id="p3" style="left:28px;top:785px"></div><div class="prod" id="p4" style="right:28px;top:785px"></div>
-  <div id="waBtn">💬</div></div></div>
-  <div class="chk" id="k1" style="left:40px;top:430px"><b>✓</b> Tu logo y colores</div>
-  <div class="chk" id="k2" style="right:30px;top:640px"><b>✓</b> Tus productos</div>
-  <div class="chk" id="k3" style="left:40px;top:1060px"><b>✓</b> Pedidos al WhatsApp</div></div>
+  <div class="prod" id="p3" style="left:28px;top:785px"></div><div class="prod" id="p4" style="right:28px;top:785px"></div><div id="waBtn">💬</div></div></div>
+  <div class="chk" id="k1" style="left:30px;top:560px"><b>✓</b> Tu logo y colores</div>
+  <div class="chk" id="k2" style="right:20px;top:780px"><b>✓</b> Tus productos</div>
+  <div class="chk" id="k3" style="left:30px;top:1180px"><b>✓</b> Pedidos al WhatsApp</div></div>
 
-<div class="esc" id="grid"><div class="t nun">Para cualquier<br>negocio</div><div id="iconos">
+<div class="esc" id="grid"><div class="tit nun" id="t5" style="top:300px;font-size:100px"><span>Para</span><span>cualquier</span><span class="y">negocio</span></div><div id="iconos">
   <div>🛒<span>Tiendas</span></div><div>💈<span>Barberías</span></div><div>💅<span>Uñas</span></div>
   <div>🍔<span>Comidas</span></div><div>🏋️<span>Gimnasios</span></div><div>🩺<span>Consultorios</span></div></div></div>
 
-<div class="esc" id="pills"></div>
+<div class="esc" id="pills"><div class="tit nun" id="t6" style="top:330px;font-size:96px"><span>Todo</span><span>lo</span><span>que</span><span class="y">incluye</span></div></div>
 
-<div class="esc" id="logo"><div class="masc" id="m2"><div class="barra"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div><div class="ojo ojoI"></div><div class="ojo ojoD"></div><div class="mej" style="left:70px"></div><div class="mej" style="right:70px"></div><div class="boca"></div></div>
-  <div class="w nun">tu página web</div><div class="s">Tu negocio abierto las 24 horas</div></div>
+<div class="esc" id="logo"><div class="w nun">tu página web</div><div class="s">Tu negocio abierto las 24 horas</div></div>
 
-<div class="esc" id="cta"><div class="t1 nun">¿Quieres<br>la tuya? 👀</div>
+<div class="esc" id="cta"><div class="tit nun" id="t8" style="top:420px;font-size:104px"><span>¿Quieres</span><span>la</span><span class="y">tuya?</span><span>👀</span></div>
   <div id="cmt"><div class="av"></div><div><div class="u">tu_negocio</div><div class="tx"><span id="typed"></span><span id="caret"></span></div></div><div id="heart">♡</div></div>
-  <div class="t2 nun">Para más información</div><div class="t3 nun">escribe "WEB"</div></div>
-</div></div>
+  <div class="tit nun" id="t9" style="top:1140px;font-size:70px"><span>Para</span><span>más</span><span>información</span></div>
+  <div class="tit nun" id="t10" style="top:1240px;font-size:130px"><span>escribe</span><span class="y">"WEB"</span></div></div>
+</div><div id="barra"></div></div>
 <script src="tiempos.js"></script>
 <script>window.NO_BRAND=true;window.HIDE_CAPS=()=>true;</script>
 <script src="../../tesauro-creditos/motor/base.js"></script>
+<script src="tres.bundle.js"></script>
 <script>
-const PILLS=[['📱','Perfecta en el celular'],['💬','Botón de WhatsApp'],['🗓️','Agenda de citas'],['🛍️','Catálogo de productos'],['📍','Ubicación en Maps'],['⚡','Lista en pocos días']];
-const pills=PILLS.map(([i,t])=>{const d=document.createElement('div');d.className='pill';d.innerHTML=`<i>${i}</i><span>${t}</span>`;$('pills').appendChild(d);return d;});
-const FL=['📱','💬','🗓️','🛍️','📍','⚡','⭐','🚀'].map((e,i)=>{const d=document.createElement('div');d.className='flot';d.textContent=e;$('flots').appendChild(d);
-  return{d,x:[120,860,80,900,180,820,480,520][i],y:[300,340,1300,1260,620,700,180,1520][i],ph:i};});
-const ESC=[['e1','masc','card'],['e2','card','carga'],['carga','carga','arma'],['arma','arma','grid'],['grid','grid','pills'],['pills','pills','logo'],['logo','logo','cta'],['cta','cta',null]];
-function mascota(el,t,t0){ // rebote, squash y parpadeo
-  const p=t-t0, s=back(p/.45,2.6), sq=1+.12*Math.sin(p*9)*Math.exp(-p*3);
-  el.style.transform=`translateY(${Math.sin(t*3)*14}px) scale(${1.45*s*sq},${1.45*s/sq})`;
-  const parp=(t*1000)%2600<110; el.querySelectorAll('.ojo').forEach(o=>o.style.transform=`scaleY(${parp?.1:1})`);
+// ================= 3D =================
+const T3=THREE;
+const renderer=new T3.WebGLRenderer({canvas:$('gl'),antialias:true,alpha:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(1); renderer.setSize(1080,1920,false);
+renderer.outputColorSpace=T3.SRGBColorSpace; renderer.toneMapping=T3.ACESFilmicToneMapping; renderer.toneMappingExposure=1.05;
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=T3.PCFSoftShadowMap;
+const scene3=new T3.Scene(); scene3.fog=new T3.Fog(0x3c66f5,14,30);
+const cam3=new T3.PerspectiveCamera(32,1080/1920,.1,100); cam3.position.set(0,0,16);
+scene3.add(new T3.HemisphereLight(0xffffff,0x3355dd,1.1));
+const key=new T3.DirectionalLight(0xffffff,2.2); key.position.set(-5,8,10); key.castShadow=true; key.shadow.mapSize.set(1024,1024);
+Object.assign(key.shadow.camera,{left:-6,right:6,top:6,bottom:-6}); scene3.add(key);
+const rim=new T3.DirectionalLight(0x9fd0ff,1.6); rim.position.set(6,3,-6); scene3.add(rim);
+const mat=(c,r=.35,m=0)=>new T3.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+// mascota
+const masc=new T3.Group(); scene3.add(masc);
+const cuerpo=new T3.Mesh(new RoundedBoxGeometry(3.4,2.8,1.7,8,.6),mat(0xffffff,.32)); cuerpo.castShadow=true; masc.add(cuerpo);
+const barra=new T3.Mesh(new RoundedBoxGeometry(3.42,.72,1.72,6,.34),mat(0xe4ecff,.4)); barra.position.y=1.06; masc.add(barra);
+[[0xff5f57,-1.15],[0xfebc2e,-.8],[0x28c840,-.45]].forEach(([c,x])=>{const b=new T3.Mesh(new T3.SphereGeometry(.12,24,24),mat(c,.3));b.position.set(x,1.08,.88);masc.add(b);});
+const ojos=[];[-.68,.68].forEach(x=>{const g=new T3.Group();const o=new T3.Mesh(new T3.SphereGeometry(.5,40,40),mat(0x1d2340,.15,.1));o.scale.set(.82,1,.45);g.add(o);
+  const br=new T3.Mesh(new T3.SphereGeometry(.15,24,24),mat(0xffffff,.1));br.position.set(-.13,.18,.2);g.add(br);
+  const br2=new T3.Mesh(new T3.SphereGeometry(.06,16,16),mat(0xffffff,.1));br2.position.set(.12,-.1,.2);g.add(br2);
+  g.position.set(x,-.1,.82);masc.add(g);ojos.push(g);});
+const boca=new T3.Mesh(new T3.TorusGeometry(.3,.08,16,40,Math.PI),mat(0x1d2340,.3)); boca.rotation.z=Math.PI; boca.position.set(0,-.72,.86); masc.add(boca);
+[-1.15,1.15].forEach(x=>{const m=new T3.Mesh(new T3.SphereGeometry(.24,24,24),mat(0xff9bb3,.6));m.scale.set(1,.55,.3);m.position.set(x,-.58,.84);masc.add(m);});
+const brazos=[-1,1].map(s=>{const g=new T3.Group();const a=new T3.Mesh(new T3.CapsuleGeometry(.2,.7,8,16),mat(0xffffff,.32));a.position.y=-.5;a.castShadow=true;g.add(a);g.position.set(s*1.85,-.2,0);masc.add(g);return g;});
+const piso=new T3.Mesh(new T3.PlaneGeometry(30,30),new T3.ShadowMaterial({opacity:.25})); piso.rotation.x=-Math.PI/2; piso.position.y=-2.1; piso.receiveShadow=true; scene3.add(piso);
+// objetos flotantes con profundidad
+const COLS=[0xffd84d,0x89e219,0xff7aa2,0xffffff,0x7dd3ff,0xb39bff];
+let sd=11;const r3=()=>(sd=(sd*9301+49297)%233280)/233280;
+const flot=[];
+for(let i=0;i<16;i++){const tipo=i%4; const geo=tipo===0?new T3.SphereGeometry(.5,32,32):tipo===1?new T3.TorusGeometry(.45,.18,20,48):tipo===2?new RoundedBoxGeometry(.85,.85,.85,4,.2):new T3.OctahedronGeometry(.55);
+  const m=new T3.Mesh(geo,mat(COLS[i%6],.28,.05)); const lado=i%2?1:-1;
+  const o={m,x:lado*(2.6+r3()*2.8),y:-7+r3()*14,z:-14+r3()*14,v:.25+r3()*.4,rx:r3()*2,ry:r3()*2,s:.6+r3()*.9}; m.scale.setScalar(o.s); scene3.add(m); flot.push(o);}
+function render3(t,est){
+  // mascota
+  masc.visible=est.mv>0.001; masc.position.set(est.mx,est.my,0); const s=est.mv;
+  const sq=1+.1*Math.sin((t-est.mt)*10)*Math.exp(-(t-est.mt)*3);
+  masc.scale.set(s*sq,s/sq,s); masc.rotation.y=Math.sin(t*1.2)*.28; masc.rotation.x=Math.sin(t*.9)*.08; masc.position.y+=Math.sin(t*3)*.12;
+  const parp=(t*1000)%2600<120; ojos.forEach((o,i)=>{o.scale.y=parp?.1:1; o.position.x=(i?.68:-.68)+Math.sin(t*1.7)*.08;});
+  boca.scale.set(1,1+.5*Math.max(0,Math.sin(t*7)),1);
+  brazos[0].rotation.z=-.3+Math.sin(t*2)*.1; brazos[1].rotation.z=est.saluda?(2.4+Math.sin(t*12)*.45):(.3+Math.sin(t*2+1)*.1);
+  piso.visible=masc.visible; piso.position.y=est.my-2.1;
+  flot.forEach((o,i)=>{const y=((o.y+t*o.v+7)%14+14)%14-7; o.m.position.set(o.x+Math.sin(t*.6+i)*.3,y,o.z); o.m.rotation.set(o.rx+t*.6,o.ry+t*.8,0); o.m.visible=est.fv;});
+  renderer.render(scene3,cam3);
 }
+// ================= escenas HTML =================
+const PILLS=[['📱','Perfecta en el celular'],['💬','Botón de WhatsApp'],['🗓️','Agenda de citas'],['🛍️','Catálogo de productos'],['📍','Ubicación en Maps'],['⚡','Lista en pocos días']];
+const pills=PILLS.map(([i,tx])=>{const d=document.createElement('div');d.className='pill';d.innerHTML=`<i>${i}</i><span>${tx}</span>`;$('pills').appendChild(d);return d;});
+const ESC=[['e1','masc','card'],['e2','card','carga'],['carga','carga','arma'],['arma','arma','grid'],['grid','grid','pills'],['pills','pills','logo'],['logo','logo','cta'],['cta','cta',null]];
+function palabras(id,t,t0,paso=.09){[...$(id).children].forEach((w,i)=>{const p=(t-t0-i*paso)/.35;w.style.opacity=clamp(p*3);w.style.transform=`translateY(${(1-ease(p))*60}px) scale(${.5+.5*back(p,2.4)}) rotate(${(1-ease(p))*(i%2?6:-6)}deg)`;});}
 window.scene=function(t){
-  let act='e1'; ESC.forEach(([id,a,b])=>{const v=t>=K(a)&&(!b||t<K(b)); $(id).style.opacity=v?1:0; if(v)act=id;});
-  $('fondo').className=act==='cta'?'blanco':'';
-  const cortes=['card','carga','arma','grid','pills','logo','cta'].map(K); let z=0; cortes.forEach(c=>z+=punch(t,c,.05));
-  $('cam').style.transform=`scale(${1+z})`;
-  // íconos flotantes (solo en las cápsulas)
-  FL.forEach(f=>{const v=act==='pills'; f.d.style.opacity=v?.9:0; f.d.style.transform=`translate(${f.x}px,${f.y+Math.sin(t*1.5+f.ph)*24}px) rotate(${Math.sin(t+f.ph)*10}deg) scale(${v?back((t-K('pills'))/.5):0})`;});
-  // 1 mascota
-  mascota($('m1'),t,0.15);
-  // 2 tarjeta
-  { const p=(t-K('card'))/.45; $('card').style.transform=`translateY(${(1-back(p))*500}px) scale(1.12)`; $('obt').style.transform=`scale(${t>K('card')+1.25&&t<K('card')+1.5?.88:1})`; }
-  // 3 carga
-  { const p=clamp((t-K('carga')-.2)/(K('cargaFin')-K('carga')-.3)); const q=easeIO(p); $('lleno').style.width=(q*100)+'%'; $('pct').textContent=Math.round(q*100)+'%';
-    $('pct').style.transform=`scale(${p>=1?1+.2*Math.exp(-(t-K('cargaFin'))*6):1})`; }
-  // 4 armado
-  { const a=K('arma'); $('tel').style.transform=`translateY(${(1-back((t-a)/.45))*700}px)`;
-    [['b1',.35],['b2',.55],['p1',.85],['p2',1.0],['p3',1.15],['p4',1.3]].forEach(([id,d])=>pop($(id),t,a+d,.3,40,.7));
-    pop($('waBtn'),t,a+2.3,.35,0,.2); if(t>a+2.7) $('waBtn').style.transform=`scale(${1+.08*Math.sin(t*8)})`;
-    [['k1',.6],['k2',1.2],['k3',2.4]].forEach(([id,d])=>pop($(id),t,a+d,.35,30,.4)); }
-  // 5 grilla
-  [...document.querySelectorAll('#iconos div')].forEach((d,i)=>pop(d,t,K('grid')+.2+i*.15,.35,60,.3));
-  // 6 cápsulas que entran deslizando
-  pills.forEach((p,i)=>{const a=K('pills')+i*.75, b=a+.75; const pin=ease((t-a)/.3), pout=ease((t-b)/.3);
-    const vis=t>=a&&t<b+.3; p.style.opacity=vis?Math.min(1,pin*2)*(1-pout):0;
-    p.style.transform=`translate(calc(-50% + ${(1-pin)*700 - pout*700}px),${Math.sin(t*3)*8}px) scale(${.85+.15*back((t-a)/.35)})`;});
-  // 7 logo
-  { const a=K('logo'); $('m2').style.left='330px'; $('m2').style.top='480px'; mascota($('m2'),t,a); pop(document.querySelector('#logo .w'),t,a+.35,.4,60,.5); pop(document.querySelector('#logo .s'),t,a+.6,.4,40,.6); }
-  // 8 cierre
-  { const a=K('cta'); pop(document.querySelector('#cta .t1'),t,a,.4,-60,.5); $('cmt').style.transform=`translateY(${(1-back((t-a-.3)/.45))*400}px)`;
+  $('barra').style.width=(t/D*100)+'%';
+  // transición: entra con zoom y desenfoque, sale agrandándose
+  let act='e1';
+  ESC.forEach(([id,a,b])=>{const ta=K(a), tb=b?K(b):D+1, el=$(id);
+    const pin=clamp((t-ta)/.35), pout=b?clamp((t-(tb-.25))/.3):0, vis=t>=ta-.01&&t<tb+.1;
+    if(t>=ta&&t<tb) act=id;
+    el.style.opacity=vis?ease(pin)*(1-pout):0;
+    el.style.filter=`blur(${(1-ease(pin))*14+pout*16}px)`;
+    el.style.transform=`scale(${.9+.1*ease(pin)+pout*.18})`;});
+  $('l1').style.transform=`translate(${-100+Math.sin(t*.5)*200}px,${200+Math.cos(t*.4)*150}px)`;
+  $('l2').style.transform=`translate(${600+Math.cos(t*.45)*200}px,${1200+Math.sin(t*.35)*200}px)`;
+  const blanco=act==='cta';
+  $('fondo').style.background=blanco?'radial-gradient(1000px 1000px at 50% 38%,#ffffff,#eef3ff 60%,#d9e4ff)':'';
+  scene3.fog.color.set(blanco?0xeef3ff:0x3c66f5);
+  // estado 3D por escena
+  const est={mv:0,mx:0,my:-1.2,mt:0,saluda:false,fv:true};
+  if(act==='e1'){est.mv=.88*back((t-.1)/.6,2.2); est.my=-2.0; est.mt=.1; est.saluda=t>.9;}
+  if(act==='logo'){const a=K('logo'); est.mv=back((t-a)/.6,2.2); est.my=1.4; est.mt=a; est.saluda=t>a+.6;}
+  if(act==='pills'){const a=K('pills'); est.mv=.6*ease((t-a-.3)/.5); est.mx=2.1; est.my=-4.4; est.mt=a; est.saluda=true;}
+  if(act==='carga'){est.mv=.6*ease((t-K('carga'))/.5); est.my=2.8; est.mt=K('carga');}
+  $('gl').className=(act==='pills'||act==='carga')?'frente':'';
+  render3(t,est);
+  // títulos palabra por palabra
+  palabras('t1',t,.35); palabras('t3',t,K('carga')+.1); palabras('t4',t,K('arma')+.1); palabras('t5',t,K('grid')+.1); palabras('t6',t,K('pills')+.1);
+  palabras('t8',t,K('cta')+.05); palabras('t9',t,K('cta')+.6); palabras('t10',t,K('cta')+.8);
+  // tienda
+  { const a=K('card'), p=(t-a)/.6; $('store').style.transform=`translateY(${(1-back(p))*700}px) rotateX(${(1-ease(p))*25+Math.sin(t*1.3)*2}deg) rotateY(${Math.sin(t*1.1)*4}deg)`;
+    const pr=t-(a+1.0); $('obt').style.transform=`scale(${pr>0&&pr<.18?.9:1})`; $('rip').style.transform=`scale(${pr>0?pr*30:0})`; $('rip').style.opacity=pr>0?Math.max(0,1-pr*2):0;
+    $('shots').style.transform=`translateX(${-easeIO((t-a-.6)/1.2)*360}px)`; }
+  // carga
+  { const p=clamp((t-K('carga')-.3)/(K('cargaFin')-K('carga')-.4)), q=easeIO(p); $('lleno').style.width=(q*100)+'%'; $('pct').textContent=Math.round(q*100)+'%';
+    $('pct').style.transform=`scale(${p>=1?1+.25*Math.exp(-(t-K('cargaFin'))*6):1})`; }
+  // armado con giro 3D del celular
+  { const a=K('arma'), p=(t-a)/.6; $('tel').style.transform=`translateY(${(1-back(p))*800}px) rotateY(${(1-ease(p))*-40+Math.sin(t*1.4)*10}deg) rotateX(${Math.sin(t*1.1)*5}deg)`;
+    [['b1',.4],['b2',.6],['p1',.9],['p2',1.05],['p3',1.2],['p4',1.35]].forEach(([id,d])=>pop($(id),t,a+d,.3,40,.7));
+    pop($('waBtn'),t,a+2.2,.35,0,.2); if(t>a+2.6) $('waBtn').style.transform=`scale(${1+.08*Math.sin(t*8)})`;
+    [['k1',.7],['k2',1.3],['k3',2.3]].forEach(([id,d])=>{pop($(id),t,a+d,.35,30,.4); if(t>a+d+.35) $(id).style.transform+=` translateY(${Math.sin(t*2+d)*8}px)`;}); }
+  // íconos que giran al entrar
+  [...document.querySelectorAll('#iconos div')].forEach((d,i)=>{const p=(t-K('grid')-.3-i*.13)/.45; d.style.opacity=clamp(p*3);
+    d.style.transform=`rotateY(${(1-ease(p))*90}deg) translateY(${Math.sin(t*2+i)*8}px) scale(${.8+.2*back(p)})`;});
+  // cápsulas que entran inclinadas
+  pills.forEach((p,i)=>{const a=K('pills')+.4+i*.68, b=a+.68; const pin=ease((t-a)/.3), pout=ease((t-b)/.3);
+    p.style.opacity=t>=a&&t<b+.3?Math.min(1,pin*2)*(1-pout):0;
+    p.style.transform=`translate(calc(-50% + ${(1-pin)*800-pout*800}px),${Math.sin(t*3)*10}px) rotateY(${(1-pin)*-35+pout*35}deg) rotateX(8deg) scale(${.85+.15*back((t-a)/.35)})`;});
+  // logo
+  pop(document.querySelector('#logo .w'),t,K('logo')+.4,.45,60,.4); pop(document.querySelector('#logo .s'),t,K('logo')+.7,.4,40,.6);
+  // cierre
+  { const a=K('cta'); $('cmt').style.transform=`translateY(${(1-back((t-a-.3)/.45))*400}px)`;
     const n=Math.floor(clamp((t-a-.8)/.4)*3); $('typed').textContent='WEB'.slice(0,n); $('caret').style.opacity=Math.floor(t*3)%2?0:1;
-    const lk=a+1.6, liked=t>lk; $('heart').textContent=liked?'♥':'♡'; $('heart').style.transform=`scale(${liked?1+.5*Math.max(0,1-(t-lk)/.3):1})`;
-    pop(document.querySelector('#cta .t2'),t,a+.5,.35,30,.6); pop(document.querySelector('#cta .t3'),t,a+.7,.4,30,.4); }
+    const lk=a+1.6, liked=t>lk; $('heart').textContent=liked?'♥':'♡'; $('heart').style.transform=`scale(${liked?1+.5*Math.max(0,1-(t-lk)/.3):1})`; }
 };
 render(0);
 </script></body></html>

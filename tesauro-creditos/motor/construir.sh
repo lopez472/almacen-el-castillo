@@ -12,11 +12,11 @@ if [ "$SUAVE" = 1 ]; then VOZ_FX="highpass=f=70,lowpass=f=9000,equalizer=f=220:t
 if [ "${2:-}" != "" ]; then rm -rf "$TMP/pv"; node "$RAIZ/motor/render.js" "$V/escena.html" "$TMP/pv" 30 "$2"
   ffmpeg -loglevel error -y -i "$TMP/pv/f%05d.jpg" -vf "scale=270:-1,tile=$(echo "$2" | tr ',' '\n' | wc -l)x1" -frames:v 1 "$TMP/preview.jpg"; echo "$TMP/preview.jpg"; exit 0; fi
 python3 -I "$RAIZ/motor/musica.py" "$V/guion.json"
-rm -rf "$TMP/frames"; node "$RAIZ/motor/render.js" "$V/escena.html" "$TMP/frames" 30
+FPS="${FPS:-30}"; rm -rf "$TMP/frames"; node "$RAIZ/motor/render.js" "$V/escena.html" "$TMP/frames" $FPS
 ffmpeg -loglevel error -y -i "$V/voz.wav" -i "$V/musica.wav" -i "$V/sfx.wav" -filter_complex \
 "[0]aresample=44100,${VOZ_FX}pan=stereo|c0=c0|c1=c0,asplit=2[v][vsc];\
 [1]volume=0.5[m];[m][vsc]sidechaincompress=threshold=0.04:ratio=6:attack=15:release=300[md];\
 [2]volume=0.75[s];[v][md][s]amix=inputs=3:normalize=0,loudnorm=I=-14:TP=-1:LRA=9" -ar 44100 "$TMP/mezcla.wav"
-ffmpeg -loglevel error -y -framerate 30 -i "$TMP/frames/f%05d.jpg" -i "$TMP/mezcla.wav" -c:v libx264 -pix_fmt yuv420p -crf 19 -preset medium \
+ffmpeg -loglevel error -y -framerate $FPS -i "$TMP/frames/f%05d.jpg" -i "$TMP/mezcla.wav" -c:v libx264 -pix_fmt yuv420p -crf 19 -preset medium \
   -c:a aac -b:a 192k -shortest -movflags +faststart "$RAIZ/entregables/$N.mp4"
 echo "LISTO: $RAIZ/entregables/$N.mp4"
