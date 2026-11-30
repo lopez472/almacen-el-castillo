@@ -1,0 +1,155 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../tesauro-creditos/motor/base.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap">
+<style>
+#bg{display:none}
+:root{--a:#4f7cff;--a2:#2f5bff;--claro:#e9f0ff}
+#fondo{position:absolute;inset:0;background:radial-gradient(900px 900px at 50% 40%,#7da0ff,#3e6bff 55%,#2447d6)}
+#fondo.blanco{background:radial-gradient(900px 900px at 50% 40%,#ffffff,#eef3ff 60%,#dfe8ff)}
+.esc{position:absolute;inset:0;opacity:0}
+.nun{font-family:"Nunito",sans-serif;font-weight:900}
+/* mascota: ventana de navegador con ojos */
+.masc{position:absolute;width:420px;height:340px;border-radius:70px;background:#fff;box-shadow:0 40px 80px rgba(10,30,120,.35),inset 0 -16px 0 #dbe5ff}
+.masc .barra{position:absolute;left:0;right:0;top:0;height:80px;border-radius:70px 70px 0 0;background:#eef3ff;display:flex;gap:14px;align-items:center;padding-left:46px}
+.masc .barra i{width:22px;height:22px;border-radius:50%}
+.masc .ojo{position:absolute;top:130px;width:96px;height:120px;border-radius:50%;background:#1d2340;overflow:hidden}
+.masc .ojo:after{content:"";position:absolute;left:22px;top:20px;width:34px;height:40px;border-radius:50%;background:#fff}
+.masc .ojoI{left:110px}.masc .ojoD{right:110px}
+.masc .boca{position:absolute;left:50%;top:262px;width:70px;height:34px;margin-left:-35px;border-radius:0 0 40px 40px;background:#1d2340}
+.masc .mej{position:absolute;top:248px;width:44px;height:22px;border-radius:50%;background:#ff9bb3;opacity:.7}
+/* tarjeta tipo tienda */
+#card{position:absolute;left:110px;right:110px;top:560px;padding:40px;border-radius:48px;background:#fff;box-shadow:0 40px 90px rgba(10,30,120,.35);display:flex;gap:34px;align-items:center}
+#card .ic{flex:none;width:200px;height:200px;border-radius:50px;background:linear-gradient(135deg,#7da0ff,#2f5bff);display:flex;align-items:center;justify-content:center}
+#card h2{font:900 56px "Nunito";color:#1d2340;line-height:1.05}
+#card p{font:700 30px "Nunito";color:#6b7899;margin-top:8px}
+#card .row{display:flex;gap:26px;margin-top:20px;align-items:center}
+#card .est{font:900 30px "Nunito";color:#ffb800}
+#card .btn{padding:14px 38px;border-radius:999px;background:var(--a2);color:#fff;font:900 32px "Nunito"}
+/* carga */
+#carga .t{position:absolute;left:0;right:0;top:620px;text-align:center;font-size:72px;color:#fff}
+#carga .pista{position:absolute;left:140px;right:140px;top:780px;height:70px;border-radius:40px;background:rgba(255,255,255,.3);overflow:hidden}
+#carga .lleno{height:100%;width:0;border-radius:40px;background:linear-gradient(90deg,#58cc02,#89e219);box-shadow:inset 0 -10px 0 rgba(0,0,0,.12)}
+#carga .lleno:after{content:"";position:absolute}
+#carga .pct{position:absolute;left:0;right:0;top:900px;text-align:center;font-size:110px;color:#fff}
+/* armado */
+#tel{position:absolute;left:250px;top:330px;width:580px;height:1100px;border-radius:80px;background:#1d2340;padding:20px;box-shadow:0 50px 100px rgba(10,30,120,.4)}
+#tel .scr{position:relative;width:100%;height:100%;border-radius:62px;overflow:hidden;background:#f5f7ff}
+.blq{position:absolute;left:28px;right:28px;border-radius:26px;opacity:0}
+.blq.h{top:60px;height:90px;background:#fff;box-shadow:0 6px 16px rgba(0,0,0,.08)}
+.blq.h:before{content:"";position:absolute;left:24px;top:28px;width:150px;height:34px;border-radius:17px;background:#c9d6ff}
+.blq.hero{top:175px;height:300px;background:linear-gradient(135deg,#7da0ff,#2f5bff)}
+.blq.hero:before{content:"";position:absolute;left:30px;top:60px;width:260px;height:40px;border-radius:20px;background:rgba(255,255,255,.9)}
+.blq.hero:after{content:"";position:absolute;left:30px;top:200px;width:180px;height:56px;border-radius:28px;background:#ffd400}
+.prod{position:absolute;width:240px;height:260px;border-radius:26px;background:#fff;box-shadow:0 6px 16px rgba(0,0,0,.08);opacity:0}
+.prod:before{content:"";position:absolute;left:16px;right:16px;top:16px;height:150px;border-radius:18px;background:#dfe8ff}
+.prod:after{content:"";position:absolute;left:16px;top:186px;width:150px;height:26px;border-radius:13px;background:#c9d6ff}
+#waBtn{position:absolute;right:30px;bottom:40px;width:120px;height:120px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;font-size:62px;box-shadow:0 12px 30px rgba(37,211,102,.5);opacity:0}
+.chk{position:absolute;padding:14px 24px;border-radius:999px;background:#fff;color:#1d2340;font:900 34px "Nunito";box-shadow:0 14px 34px rgba(10,30,120,.3);opacity:0;white-space:nowrap}
+.chk b{color:#58cc02}
+/* grilla de negocios */
+#grid .t{position:absolute;left:0;right:0;top:250px;text-align:center;font-size:88px;color:#fff;line-height:1}
+#iconos{position:absolute;left:150px;right:150px;top:520px;display:grid;grid-template-columns:repeat(3,1fr);gap:46px}
+#iconos div{height:220px;border-radius:56px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:100px;box-shadow:0 20px 40px rgba(10,30,120,.3);opacity:0}
+#iconos div span{font:900 26px "Nunito";color:#1d2340;margin-top:4px}
+/* cápsulas */
+.flot{position:absolute;font-size:110px;opacity:.9;filter:drop-shadow(0 20px 30px rgba(10,30,120,.35))}
+.pill{position:absolute;left:50%;top:880px;display:flex;align-items:center;gap:26px;padding:26px 50px 26px 30px;border-radius:999px;background:#fff;
+  box-shadow:0 30px 70px rgba(10,30,120,.35),inset 0 -8px 0 #e3ebff;white-space:nowrap;opacity:0}
+.pill i{font-style:normal;font-size:84px}
+.pill span{font:900 60px "Nunito";color:#2f5bff}
+/* logo */
+#logo .masc{left:330px;top:500px}
+#logo .w{position:absolute;left:0;right:0;top:1000px;text-align:center;font-size:110px;color:#fff;letter-spacing:-2px}
+#logo .s{position:absolute;left:0;right:0;top:1140px;text-align:center;font:800 44px "Nunito";color:#e9f0ff}
+/* cierre */
+#cta .t1{position:absolute;left:0;right:0;top:420px;text-align:center;font-size:96px;color:#1d2340;line-height:1.02}
+#cmt{position:absolute;left:110px;width:860px;top:780px;display:flex;align-items:center;gap:24px;background:#fff;color:#111;border-radius:38px;padding:30px 36px;box-shadow:0 30px 70px rgba(10,30,120,.25)}
+#cmt .av{flex:none;width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,#7da0ff,#2f5bff)}
+#cmt .u{font:700 28px "Inter";color:#666}
+#cmt .tx{font:900 72px "Nunito";letter-spacing:3px;min-height:84px;color:#1d2340}
+#caret{display:inline-block;width:6px;height:64px;background:#111;vertical-align:middle;margin-left:6px}
+#heart{margin-left:auto;font-size:60px;color:#ff3b5c}
+#cta .t2{position:absolute;left:0;right:0;top:1060px;text-align:center;font-size:66px;color:#1d2340}
+#cta .t3{position:absolute;left:0;right:0;top:1150px;text-align:center;font-size:120px;color:#2f5bff}
+</style></head><body><div id="stage"><div id="cam">
+<div id="fondo"></div>
+<div id="flots"></div>
+
+<div class="esc" id="e1"><div class="masc" id="m1" style="left:330px;top:780px"><div class="barra"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div><div class="ojo ojoI"></div><div class="ojo ojoD"></div><div class="mej" style="left:70px"></div><div class="mej" style="right:70px"></div><div class="boca"></div></div></div>
+
+<div class="esc" id="e2"><div id="card"><div class="ic"><div class="masc" style="position:relative;transform:scale(.4);margin:-80px"><div class="barra"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div><div class="ojo ojoI"></div><div class="ojo ojoD"></div><div class="boca"></div></div></div>
+  <div><h2>Tu página web</h2><p>Lista para vender 24/7</p><div class="row"><span class="est">★★★★★ 4,9</span><span class="btn" id="obt">Obtener</span></div></div></div></div>
+
+<div class="esc" id="carga"><div class="t nun">Creando tu página…</div><div class="pista"><div class="lleno" id="lleno"></div></div><div class="pct nun" id="pct">0%</div></div>
+
+<div class="esc" id="arma"><div id="tel"><div class="scr">
+  <div class="blq h" id="b1"></div><div class="blq hero" id="b2"></div>
+  <div class="prod" id="p1" style="left:28px;top:500px"></div><div class="prod" id="p2" style="right:28px;top:500px"></div>
+  <div class="prod" id="p3" style="left:28px;top:785px"></div><div class="prod" id="p4" style="right:28px;top:785px"></div>
+  <div id="waBtn">💬</div></div></div>
+  <div class="chk" id="k1" style="left:40px;top:430px"><b>✓</b> Tu logo y colores</div>
+  <div class="chk" id="k2" style="right:30px;top:640px"><b>✓</b> Tus productos</div>
+  <div class="chk" id="k3" style="left:40px;top:1060px"><b>✓</b> Pedidos al WhatsApp</div></div>
+
+<div class="esc" id="grid"><div class="t nun">Para cualquier<br>negocio</div><div id="iconos">
+  <div>🛒<span>Tiendas</span></div><div>💈<span>Barberías</span></div><div>💅<span>Uñas</span></div>
+  <div>🍔<span>Comidas</span></div><div>🏋️<span>Gimnasios</span></div><div>🩺<span>Consultorios</span></div></div></div>
+
+<div class="esc" id="pills"></div>
+
+<div class="esc" id="logo"><div class="masc" id="m2"><div class="barra"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div><div class="ojo ojoI"></div><div class="ojo ojoD"></div><div class="mej" style="left:70px"></div><div class="mej" style="right:70px"></div><div class="boca"></div></div>
+  <div class="w nun">tu página web</div><div class="s">Tu negocio abierto las 24 horas</div></div>
+
+<div class="esc" id="cta"><div class="t1 nun">¿Quieres<br>la tuya? 👀</div>
+  <div id="cmt"><div class="av"></div><div><div class="u">tu_negocio</div><div class="tx"><span id="typed"></span><span id="caret"></span></div></div><div id="heart">♡</div></div>
+  <div class="t2 nun">Para más información</div><div class="t3 nun">escribe "WEB"</div></div>
+</div></div>
+<script src="tiempos.js"></script>
+<script>window.NO_BRAND=true;window.HIDE_CAPS=()=>true;</script>
+<script src="../../tesauro-creditos/motor/base.js"></script>
+<script>
+const PILLS=[['📱','Perfecta en el celular'],['💬','Botón de WhatsApp'],['🗓️','Agenda de citas'],['🛍️','Catálogo de productos'],['📍','Ubicación en Maps'],['⚡','Lista en pocos días']];
+const pills=PILLS.map(([i,t])=>{const d=document.createElement('div');d.className='pill';d.innerHTML=`<i>${i}</i><span>${t}</span>`;$('pills').appendChild(d);return d;});
+const FL=['📱','💬','🗓️','🛍️','📍','⚡','⭐','🚀'].map((e,i)=>{const d=document.createElement('div');d.className='flot';d.textContent=e;$('flots').appendChild(d);
+  return{d,x:[120,860,80,900,180,820,480,520][i],y:[300,340,1300,1260,620,700,180,1520][i],ph:i};});
+const ESC=[['e1','masc','card'],['e2','card','carga'],['carga','carga','arma'],['arma','arma','grid'],['grid','grid','pills'],['pills','pills','logo'],['logo','logo','cta'],['cta','cta',null]];
+function mascota(el,t,t0){ // rebote, squash y parpadeo
+  const p=t-t0, s=back(p/.45,2.6), sq=1+.12*Math.sin(p*9)*Math.exp(-p*3);
+  el.style.transform=`translateY(${Math.sin(t*3)*14}px) scale(${1.45*s*sq},${1.45*s/sq})`;
+  const parp=(t*1000)%2600<110; el.querySelectorAll('.ojo').forEach(o=>o.style.transform=`scaleY(${parp?.1:1})`);
+}
+window.scene=function(t){
+  let act='e1'; ESC.forEach(([id,a,b])=>{const v=t>=K(a)&&(!b||t<K(b)); $(id).style.opacity=v?1:0; if(v)act=id;});
+  $('fondo').className=act==='cta'?'blanco':'';
+  const cortes=['card','carga','arma','grid','pills','logo','cta'].map(K); let z=0; cortes.forEach(c=>z+=punch(t,c,.05));
+  $('cam').style.transform=`scale(${1+z})`;
+  // íconos flotantes (solo en las cápsulas)
+  FL.forEach(f=>{const v=act==='pills'; f.d.style.opacity=v?.9:0; f.d.style.transform=`translate(${f.x}px,${f.y+Math.sin(t*1.5+f.ph)*24}px) rotate(${Math.sin(t+f.ph)*10}deg) scale(${v?back((t-K('pills'))/.5):0})`;});
+  // 1 mascota
+  mascota($('m1'),t,0.15);
+  // 2 tarjeta
+  { const p=(t-K('card'))/.45; $('card').style.transform=`translateY(${(1-back(p))*500}px) scale(1.12)`; $('obt').style.transform=`scale(${t>K('card')+1.25&&t<K('card')+1.5?.88:1})`; }
+  // 3 carga
+  { const p=clamp((t-K('carga')-.2)/(K('cargaFin')-K('carga')-.3)); const q=easeIO(p); $('lleno').style.width=(q*100)+'%'; $('pct').textContent=Math.round(q*100)+'%';
+    $('pct').style.transform=`scale(${p>=1?1+.2*Math.exp(-(t-K('cargaFin'))*6):1})`; }
+  // 4 armado
+  { const a=K('arma'); $('tel').style.transform=`translateY(${(1-back((t-a)/.45))*700}px)`;
+    [['b1',.35],['b2',.55],['p1',.85],['p2',1.0],['p3',1.15],['p4',1.3]].forEach(([id,d])=>pop($(id),t,a+d,.3,40,.7));
+    pop($('waBtn'),t,a+2.3,.35,0,.2); if(t>a+2.7) $('waBtn').style.transform=`scale(${1+.08*Math.sin(t*8)})`;
+    [['k1',.6],['k2',1.2],['k3',2.4]].forEach(([id,d])=>pop($(id),t,a+d,.35,30,.4)); }
+  // 5 grilla
+  [...document.querySelectorAll('#iconos div')].forEach((d,i)=>pop(d,t,K('grid')+.2+i*.15,.35,60,.3));
+  // 6 cápsulas que entran deslizando
+  pills.forEach((p,i)=>{const a=K('pills')+i*.75, b=a+.75; const pin=ease((t-a)/.3), pout=ease((t-b)/.3);
+    const vis=t>=a&&t<b+.3; p.style.opacity=vis?Math.min(1,pin*2)*(1-pout):0;
+    p.style.transform=`translate(calc(-50% + ${(1-pin)*700 - pout*700}px),${Math.sin(t*3)*8}px) scale(${.85+.15*back((t-a)/.35)})`;});
+  // 7 logo
+  { const a=K('logo'); $('m2').style.left='330px'; $('m2').style.top='480px'; mascota($('m2'),t,a); pop(document.querySelector('#logo .w'),t,a+.35,.4,60,.5); pop(document.querySelector('#logo .s'),t,a+.6,.4,40,.6); }
+  // 8 cierre
+  { const a=K('cta'); pop(document.querySelector('#cta .t1'),t,a,.4,-60,.5); $('cmt').style.transform=`translateY(${(1-back((t-a-.3)/.45))*400}px)`;
+    const n=Math.floor(clamp((t-a-.8)/.4)*3); $('typed').textContent='WEB'.slice(0,n); $('caret').style.opacity=Math.floor(t*3)%2?0:1;
+    const lk=a+1.6, liked=t>lk; $('heart').textContent=liked?'♥':'♡'; $('heart').style.transform=`scale(${liked?1+.5*Math.max(0,1-(t-lk)/.3):1})`;
+    pop(document.querySelector('#cta .t2'),t,a+.5,.35,30,.6); pop(document.querySelector('#cta .t3'),t,a+.7,.4,30,.4); }
+};
+render(0);
+</script></body></html>
