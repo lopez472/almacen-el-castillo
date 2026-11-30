@@ -1,0 +1,18 @@
+{
+  "nota": "Video sin voz: tiempos fijos en tiempos.json",
+  "lineas": [], "whoosh_lineas": false,
+  "musica": {"bpm": 112, "estilo": "trap"},
+  "sfx": [
+    {"tipo":"boom","t":0.05,"g":0.6},{"tipo":"notif","t":0.4,"g":0.4},{"tipo":"notif","t":0.8,"g":0.4},
+    {"tipo":"notif","t":1.5,"g":0.6},{"tipo":"notif","t":2.7,"g":0.6},
+    {"tipo":"teclas","t":3.8,"n":4,"cada":0.12},{"tipo":"pop","t":4.4,"g":0.6},{"tipo":"boom","t":4.45,"g":0.5},
+    {"tipo":"pop","t":5.6,"g":0.6},{"tipo":"whoosh","t":6.0,"g":0.6},
+    {"tipo":"swipe","t":7.2,"g":0.4},{"tipo":"swipe","t":8.2,"g":0.4},{"tipo":"notif","t":9.0,"g":0.5},
+    {"tipo":"whoosh","t":9.6,"g":0.5},{"tipo":"pop","t":10.0,"g":0.6},{"tipo":"whoosh","t":10.3,"g":0.6},
+    {"tipo":"click","t":11.0,"g":2.2},{"tipo":"click","t":11.6,"g":2.2},{"tipo":"click","t":12.2,"g":2.2},{"tipo":"click","t":12.8,"g":2.2},{"tipo":"ding","t":13.2,"g":0.8},
+    {"tipo":"whoosh","t":13.6,"g":0.5},{"tipo":"notif","t":14.2,"g":0.6},
+    {"tipo":"teclas","t":15.2,"n":4,"cada":0.12},{"tipo":"pop","t":15.8,"g":0.6},
+    {"tipo":"notif","t":16.8,"g":0.6},{"tipo":"boom","t":16.85,"g":0.7},{"tipo":"ding","t":16.9,"g":0.8},
+    {"tipo":"whoosh","t":17.8,"g":0.6},{"tipo":"teclas","t":18.8,"n":3,"cada":0.13},{"tipo":"ding","t":19.6,"g":0.7}
+  ]
+}

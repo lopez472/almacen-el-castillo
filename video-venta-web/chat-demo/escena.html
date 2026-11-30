@@ -1,0 +1,128 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../tesauro-creditos/motor/base.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;800;900&display=swap">
+<style>
+#bg{display:none}
+#chat{position:absolute;inset:0;background:#0b141a;background-image:radial-gradient(rgba(255,255,255,.04) 2px,transparent 2px);background-size:38px 38px;transform-origin:50% 60%}
+#head{position:absolute;left:0;right:0;top:0;height:230px;padding:96px 34px 0;background:#202c33;display:flex;align-items:center;gap:22px;z-index:20}
+#head .back{font-size:58px;color:#d1d7db}
+#head .av{width:96px;height:96px;border-radius:50%;background:linear-gradient(135deg,#f6d365,#fda085);display:flex;align-items:center;justify-content:center;font-size:52px}
+#head b{display:block;font:700 40px "Inter";color:#e9edef}
+#head span{font:500 28px "Inter";color:#8696a0}
+#view{position:absolute;left:0;right:0;top:230px;bottom:190px;overflow:hidden}
+#lista{position:absolute;left:0;right:0;top:30px;padding:0 30px;display:flex;flex-direction:column;gap:20px}
+.m{max-width:790px;padding:22px 28px 14px;border-radius:30px;font:500 44px/1.28 "Inter";box-shadow:0 4px 12px rgba(0,0,0,.3);position:relative;opacity:0}
+.m .h{display:block;text-align:right;font-size:22px;color:rgba(233,237,239,.55);margin-top:4px}
+.in{align-self:flex-start;background:#202c33;color:#e9edef;border-top-left-radius:8px}
+.out{align-self:flex-end;background:#005c4b;color:#e9edef;border-top-right-radius:8px}
+.out .h:after{content:" ✓✓";color:#53bdeb}
+.m b{color:#ffd400}
+.foto{padding:10px;width:560px}
+.foto .pic{height:460px;border-radius:22px;overflow:hidden;background:#111}
+.foto .pic img{width:100%;height:100%;object-fit:cover;object-position:top}
+.foto .cap{font-size:36px;padding:10px 8px 0}
+#escribe{position:absolute;padding:22px 30px;border-radius:30px;background:#005c4b;display:flex;gap:12px;opacity:0;z-index:5;right:30px}
+#escribe i{width:16px;height:16px;border-radius:50%;background:#9fd3c7}
+#input{position:absolute;left:20px;right:20px;bottom:60px;height:110px;border-radius:60px;background:#202c33;display:flex;align-items:center;padding:0 40px;color:#8696a0;font:500 38px "Inter";z-index:20}
+#input .send{position:absolute;right:-4px;top:-2px;width:114px;height:114px;border-radius:50%;background:#00a884;display:flex;align-items:center;justify-content:center;font-size:48px;color:#fff}
+/* gancho */
+#hook{position:absolute;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;flex-direction:column;background:rgba(5,8,10,.82)}
+.t{font-family:"Poppins";font-weight:900;color:#fff;text-align:center;line-height:1;letter-spacing:-2px;-webkit-text-stroke:10px #000;paint-order:stroke fill}
+.am{color:#ffd400}.ve{color:#25d366}
+/* zoom a la página */
+.zoom{position:absolute;inset:0;z-index:30;opacity:0;background:radial-gradient(800px 900px at 50% 45%,#1c2a33,#05080a)}
+.zoom .tel{position:absolute;left:210px;top:300px;width:660px;height:1190px;border-radius:80px;background:#111;padding:18px;box-shadow:0 50px 120px rgba(0,0,0,.8),0 0 0 4px #333 inset}
+.zoom .scr{position:relative;width:100%;height:100%;border-radius:62px;overflow:hidden;background:#fff}
+.zoom img{position:absolute;left:0;top:0;width:100%}
+.zoom .etq{position:absolute;left:0;right:0;top:120px;text-align:center}
+.zoom .etq span{display:inline-block;padding:16px 34px;border-radius:999px;background:#fff;color:#0b141a;font:900 44px "Poppins";box-shadow:0 14px 40px rgba(0,0,0,.5)}
+#wa1{position:absolute;right:60px;top:1260px;padding:20px 30px;border-radius:28px;background:#25d366;color:#fff;font:900 40px "Poppins";box-shadow:0 18px 40px rgba(37,211,102,.5);opacity:0}
+#toque{position:absolute;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;border:7px solid #25d366;opacity:0;z-index:5}
+.paso{position:absolute;left:0;right:0;top:1530px;display:flex;justify-content:center;gap:14px}
+.paso span{padding:12px 22px;border-radius:999px;background:#1d2a32;border:3px solid #2e3d46;color:#8696a0;font:800 34px "Poppins"}
+.paso span.on{background:#25d366;border-color:#25d366;color:#04140a}
+.conf{position:absolute;width:20px;height:32px;border-radius:4px;z-index:35}
+/* cierre */
+#cta{position:absolute;inset:0;z-index:50;opacity:0;background:radial-gradient(800px 800px at 50% 40%,#103a2c,#05080a 70%)}
+#cmt{position:absolute;left:110px;width:860px;top:800px;display:flex;align-items:center;gap:24px;background:#fff;color:#111;border-radius:38px;padding:30px 36px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#cmt .av{flex:none;width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,#feda75,#d62976,#4f5bd5)}
+#cmt .u{font:700 28px "Inter";color:#666}
+#cmt .tx{font:900 72px "Poppins";letter-spacing:3px;min-height:84px}
+#caret{display:inline-block;width:6px;height:64px;background:#111;vertical-align:middle;margin-left:6px}
+#heart{margin-left:auto;font-size:60px;color:#ff3b5c}
+#barra{position:absolute;left:0;top:0;height:10px;background:linear-gradient(90deg,#25d366,#ffd400);z-index:90}
+</style></head><body><div id="stage"><div id="cam">
+<div id="chat">
+  <div id="head"><span class="back">‹</span><div class="av">🏪</div><div><b>Don Carlos · Negocio</b><span id="st">en línea</span></div></div>
+  <div id="view"><div id="lista">
+    <div class="m in" data-k="m1">Hermano, mis clientes me preguntan TODO el día por WhatsApp 😩<span class="h">9:41</span></div>
+    <div class="m in" data-k="m2">¿Precios? ¿Horarios? ¿Hay cupo? ¿Qué tiene? 🤯<span class="h">9:41</span></div>
+    <div class="m out" data-k="m3">Eso se arregla con una <b>página web</b> 😎<span class="h">9:42</span></div>
+    <div class="m out foto" data-k="m4"><div class="pic"><img src="../reel-ejemplos/img/tienda-detalle.jpg"></div><div class="cap">Mira la tienda de <b>Almacén El Castillo</b> 🏪</div><span class="h">9:42</span></div>
+    <div class="m out foto" data-k="m5"><div class="pic"><img src="../reel-ejemplos/img/b-listo.jpg"></div><div class="cap">Y esta de una <b>barbería</b> ✂️</div><span class="h">9:43</span></div>
+    <div class="m in" data-k="m6">¡Uff, qué nivel! 🔥 ¿Y cuánto vale?<span class="h">9:43</span></div>
+    <div class="m out" data-k="m7">Escríbeme y te cuento todo 😉<span class="h">9:44</span></div>
+    <div class="m in" data-k="m8">¡Hágale pues! 🙌🙌<span class="h">9:44</span></div>
+  </div><div id="escribe"><i></i><i></i><i></i></div></div>
+  <div id="input">Mensaje<div class="send">➤</div></div>
+</div>
+<div class="zoom" id="z1"><div class="etq"><span>🏪 Tienda online</span></div><div class="tel"><div class="scr"><img id="tienda" src="../reel-ejemplos/img/tienda-larga.jpg"></div></div><div id="wa1">💬 Pedidos por WhatsApp</div></div>
+<div class="zoom" id="z2"><div class="etq"><span>✂️ Citas en línea</span></div><div class="tel"><div class="scr" style="background:#0a0a0a">
+  <img id="bC" src="../reel-ejemplos/img/b-corte.jpg" style="height:100%;object-fit:cover;object-position:top"><img id="bB" src="../reel-ejemplos/img/b-barbero.jpg" style="height:100%;object-fit:cover;object-position:top;opacity:0"><img id="bD" src="../reel-ejemplos/img/b-dia.jpg" style="height:100%;object-fit:cover;object-position:top;opacity:0"><img id="bH" src="../reel-ejemplos/img/b-hora.jpg" style="height:100%;object-fit:cover;object-position:top;opacity:0"><img id="bL" src="../reel-ejemplos/img/b-listo.jpg" style="height:100%;object-fit:cover;object-position:top;opacity:0"><div id="toque"></div></div></div>
+  <div class="paso" id="pasos"><span>Corte</span><span>Barbero</span><span>Día</span><span>Hora</span></div></div>
+<div id="hook"><div class="t" style="font-size:96px">¿TU NEGOCIO<br>VIVE EN<br><span class="ve">WHATSAPP?</span> 😵</div></div>
+<div id="confs"></div>
+<div id="cta"><div class="t" style="position:absolute;left:0;right:0;top:420px;font-size:110px">¿QUIERES<br>LA <span class="am">TUYA?</span></div>
+  <div id="cmt"><div class="av"></div><div><div class="u">tu_negocio</div><div class="tx"><span id="typed"></span><span id="caret"></span></div></div><div id="heart">♡</div></div>
+  <div class="t" style="position:absolute;left:0;right:0;top:1080px;font-size:74px">PARA MÁS INFORMACIÓN</div>
+  <div class="t" style="position:absolute;left:0;right:0;top:1180px;font-size:120px">ESCRIBE <span class="am">"WEB"</span></div></div>
+</div><div id="barra"></div></div>
+<script src="tiempos.js"></script>
+<script>window.NO_BRAND=true;window.HIDE_CAPS=()=>true;</script>
+<script src="../../tesauro-creditos/motor/base.js"></script>
+<script>
+const msgs=[...document.querySelectorAll('.m')]; const ap=msgs.map(m=>K(m.dataset.k));
+const COL=['#ffd400','#25d366','#53bdeb','#ff5470','#ffffff'];
+const CF=[...Array(60)].map((_,i)=>{const d=document.createElement('div');d.className='conf';d.style.background=COL[i%5];$('confs').appendChild(d);return{d,a:rnd()*Math.PI*2,v:500+rnd()*900,r:rnd()*720};});
+window.scene=function(t){
+  $('barra').style.width=(t/D*100)+'%';
+  // chat: aparecen mensajes y la lista se desplaza
+  let k=-1; ap.forEach((a,i)=>{if(t>=a)k=i;});
+  const bottoms=msgs.map(m=>m.offsetTop+m.offsetHeight);
+  msgs.forEach((m,i)=>{const p=(t-ap[i])/.25; m.style.opacity=t>=ap[i]?1:0; m.style.transform=`scale(${.8+.2*back(p)})`; m.style.transformOrigin=m.classList.contains('out')?'100% 100%':'0 100%';});
+  const vh=$('view').offsetHeight-140, tgt=i=>i<0?0:Math.max(0,bottoms[i]-vh);
+  const sc=k<0?0:tgt(k-1)+(tgt(k)-tgt(k-1))*ease((t-ap[k])/.3);
+  $('lista').style.transform=`translateY(${-sc}px)`;
+  // escribiendo…
+  const esc=[[K('t3'),K('m3')],[K('t7'),K('m7')]].find(([a,b])=>t>=a&&t<b);
+  const e=$('escribe'); if(esc){e.style.opacity=1; e.style.top=(bottoms[k]+50-sc)+'px'; [...e.children].forEach((d,j)=>d.style.transform=`translateY(${Math.sin(t*12-j)*6}px)`);} else e.style.opacity=0;
+  $('st').textContent=esc?'en línea':(t<K('m3')?'escribiendo…':'en línea');
+  // cámara viva
+  const golpes=['m3','m8','z1','z2'].map(K); let z=0; golpes.forEach(g=>z+=punch(t,g,.07));
+  $('chat').style.transform=`scale(${1.04+z+Math.sin(t*.8)*.01})`;
+  flash(t,K('m3'),.25); flash(t,K('m8'),.35);
+  // gancho
+  { const h=$('hook'); h.style.opacity=clamp((K('m1')-.1-t)/.3); h.firstElementChild.style.transform=`scale(${.7+.3*back(t/.4)}) rotate(${Math.sin(t*30)*1.5}deg)`; }
+  // zoom 1: tienda
+  { const el=$('z1'), a=K('z1'), b=K('z1e'); el.style.opacity=win(t,a,b,.25);
+    const p=ease((t-a)/.45); el.querySelector('.tel').style.transform=`scale(${.4+.6*p}) translateY(${(1-p)*300}px)`;
+    const img=$('tienda'), h=img.offsetHeight||2400; img.style.transform=`translateY(${-easeIO((t-a-.5)/2.6)*(h-1154)}px)`;
+    pop($('wa1'),t,b-.9,.35,60,.5); if(t>b-.2) $('wa1').style.opacity=Math.min(+$('wa1').style.opacity,clamp((b-t)/.2)); }
+  // zoom 2: barbería
+  { const el=$('z2'), a=K('z2'), b=K('z2e'); el.style.opacity=win(t,a,b,.25);
+    const p=ease((t-a)/.45); el.querySelector('.tel').style.transform=`scale(${.4+.6*p}) translateY(${(1-p)*300}px)`;
+    const pant=[['bC',a],['bB',K('s2')-.05],['bD',K('s3')-.05],['bH',K('s4')-.05],['bL',K('listo')]];
+    pant.forEach(([id,x],i)=>{$(id).style.opacity=t>=x&&(i===pant.length-1||t<pant[i+1][1])?1:0;});
+    const taps=[[K('s1'),330,400],[K('s2'),330,370],[K('s3'),360,370],[K('s4'),460,400]]; let o=0,x=0,y=0;
+    taps.forEach(([kk,tx,ty])=>{const d=t-(kk-.15); if(d>0&&d<.4){o=1-d/.4;x=tx;y=ty;}}); $('toque').style.opacity=o; $('toque').style.left=x+'px'; $('toque').style.top=y+'px'; $('toque').style.transform=`scale(${1.4-o*.6})`;
+    [...$('pasos').children].forEach((s,i)=>{const kk=K('s'+(i+1)); s.className=t>=kk?'on':''; s.style.transform=`scale(${t>=kk?1+.25*Math.exp(-(t-kk)*8):1})`;}); }
+  // confeti en "¡Hágale pues!"
+  CF.forEach(c=>{const d=t-K('m8'); if(d<0||t>K('cta')+.3){c.d.style.opacity=0;return;} c.d.style.opacity=clamp(1.6-d*.7);
+    c.d.style.transform=`translate(${540+Math.cos(c.a)*c.v*d}px,${900+Math.sin(c.a)*c.v*d*.8+700*d*d}px) rotate(${c.r*d}deg)`;});
+  // cierre
+  { const c=$('cta'), a=K('cta'); c.style.opacity=clamp((t-a)/.3); $('cmt').style.transform=`translateY(${(1-back((t-a-.2)/.45))*400}px)`;
+    const n=Math.floor(clamp((t-a-.85)/.4)*3); $('typed').textContent='WEB'.slice(0,n); $('caret').style.opacity=Math.floor(t*3)%2?0:1;
+    const lk=a+1.6, liked=t>lk; $('heart').textContent=liked?'♥':'♡'; $('heart').style.transform=`scale(${liked?1+.5*Math.max(0,1-(t-lk)/.3):1})`; }
+};
+render(0);
+</script></body></html>
