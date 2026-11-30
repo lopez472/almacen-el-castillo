@@ -1,0 +1,73 @@
+name: Fábrica · aprobar o rechazar video
+
+# Dos formas de revisar un video:
+#  1. Comentar en el issue del video: /aprobar · /rechazar motivo · /publicado
+#  2. Botones del panel web (lanzan este flujo con workflow_dispatch).
+on:
+  issue_comment:
+    types: [created]
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "Id del video (ej. 2026-12-01-0700)"
+        required: true
+      accion:
+        description: "Acción"
+        type: choice
+        options: [aprobar, rechazar, publicado, pendiente]
+        required: true
+      nota:
+        description: "Comentario (motivo del rechazo, etc.)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  revisar:
+    # Solo comentarios en issues de videos que empiecen con una orden.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.issue.pull_request == null &&
+       contains(github.event.issue.labels.*.name, 'video-ia') &&
+       startsWith(github.event.comment.body, '/'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: fabrica-videos
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: fabrica-videos/requirements.txt
+      - run: pip install -q -r requirements.txt
+      - name: Preparar rama de datos
+        run: bash scripts/rama_datos.sh preparar "$GITHUB_WORKSPACE/datos-rama"
+      - name: Aplicar la revisión
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FABRICA_DATOS: ${{ github.workspace }}/datos-rama
+          ID: ${{ inputs.id }}
+          ACCION: ${{ inputs.accion }}
+          NOTA: ${{ inputs.nota }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python -m fabrica revisar --id "$ID" --accion "$ACCION" --nota "$NOTA" --por "panel (${{ github.actor }})"
+          else
+            python -m fabrica comentario
+          fi
+      - name: Guardar
+        run: bash scripts/rama_datos.sh guardar "$GITHUB_WORKSPACE/datos-rama" "Revisión de video"
+
+  panel:
+    needs: revisar
+    uses: ./.github/workflows/fabrica-panel.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

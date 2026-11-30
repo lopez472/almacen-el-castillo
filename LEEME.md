@@ -36,3 +36,7 @@ pedido completo (cada artículo, color, cantidad, subtotal y total) se envía po
 En `/admin` > Configuración general escribe la **dirección** del almacén: al final de la tienda sale el
 mapa de Google, el botón **Cómo llegar** (abre Google Maps con la ruta) y las **reseñas** que agregues.
 Requiere haber corrido `actualizar-base-de-datos.sql` (incluye las columnas nuevas).
+
+## Fábrica de videos IA (Mundo Online)
+La carpeta `fabrica-videos/` contiene un sistema aparte que produce 2 videos diarios con IA
+mediante GitHub Actions. No afecta la tienda. Instrucciones en `fabrica-videos/README.md`.

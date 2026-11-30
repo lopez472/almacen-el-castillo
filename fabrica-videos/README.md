@@ -1,0 +1,202 @@
+# 🎬 Fábrica de videos IA · Mundo Online
+
+Produce **2 videos verticales animados por día** (7:00 a. m. y 5:00 p. m., hora Colombia)
+para vender páginas web. Todo corre en **GitHub Actions**: no necesitas tener el computador
+encendido. Los videos **quedan pendientes de tu aprobación**; nada se publica solo.
+
+---
+
+## 1. Cómo funciona
+
+```
+ GitHub Actions (cron en UTC)
+ 10:00 UTC = 5:00 a. m. COL ─┐            20:00 UTC = 3:00 p. m. COL ─┐
+                             ▼                                         ▼
+ ┌──────────────────────────────────────────────────────────────────────────┐
+ │ 1. Investigación   Claude + búsqueda web: fechas comerciales, tendencias │
+ │ 2. Ideas           6 ideas nuevas, comparadas con los últimos 60 días    │
+ │ 3. Filtro          descarta repetidas (similitud local + juicio de IA)   │
+ │ 4. Guion           gancho 2 s → historia → problema → web → CTA          │
+ │ 5. Control         rúbrica 1-10; reescribe hasta 2 veces; si no, otra idea│
+ │ 6. Voces           una voz por personaje, con tiempos por palabra        │
+ │ 7. Escenas         imagen IA (personaje consistente) → animación IA      │
+ │ 8. Montaje         transiciones, subtítulos dinámicos, música, efectos,  │
+ │                    tarjeta final, 1080x1920 H.264, -14 LUFS              │
+ │ 9. Verificación    resolución, duración, audio, video≈audio, sin negro   │
+ │10. Guardado        MP4 → Releases · guion/textos/estado → rama datos     │
+ │11. Aviso           issue de aprobación + Telegram (con el video)         │
+ └──────────────────────────────────────────────────────────────────────────┘
+                 Panel web (GitHub Pages) · aprobar / rechazar
+```
+
+| Pieza | Servicio | ¿Obligatorio? |
+|---|---|---|
+| Ideas, guiones, evaluación, textos para redes | **Claude API** (Anthropic), modelo `claude-opus-5-5` | Sí |
+| Investigación de tendencias | Búsqueda web de Claude (misma cuenta) | Incluido (se puede apagar) |
+| Imágenes de escenas y personajes | **Replicate** · `flux-1.1-pro` y `flux-kontext-pro` | Sí |
+| Animación de escenas | **Replicate** · `kling-v2.1` (imagen → video) | Sí en modo `video` |
+| Voces en español latino | Microsoft Edge TTS (gratis, voces es-CO/es-MX) | Incluido |
+| Voces premium | ElevenLabs | Opcional |
+| Edición y montaje | ffmpeg + libass (en el runner de GitHub) | Incluido |
+| Almacenamiento | GitHub Releases (MP4) + rama `fabrica-datos` | Incluido |
+| Panel de control | GitHub Pages | Incluido |
+| Notificaciones | Issue de GitHub + Telegram (+ webhook Discord/Slack) | Telegram opcional |
+
+Los nombres de los modelos de Replicate se cambian en `config/marca.yaml`. El sistema lee el
+esquema publicado de cada modelo y arma los parámetros que ese modelo acepta, así que puedes
+cambiar a otro modelo de imagen→video (por ejemplo uno más nuevo o más barato) sin tocar código.
+
+---
+
+## 2. Lo que tienes que configurar (una sola vez)
+
+### Paso 1 · Unir este código a la rama principal
+Las tareas programadas de GitHub **solo corren desde la rama principal** (`main`).
+Une la rama `claude/ai-video-factory-automation-10ybon` a `main` (Pull request → Merge).
+La tienda en Netlify no se reconstruye por estos cambios (ver `netlify.toml`).
+
+### Paso 2 · Cuenta de Anthropic (Claude) → `ANTHROPIC_API_KEY`
+1. Entra a **console.anthropic.com** y crea una cuenta.
+2. *Settings → Billing*: agrega una tarjeta y compra créditos (empieza con 10–20 USD).
+3. *Settings → API Keys → Create Key*. Copia la clave (empieza por `sk-ant-`).
+
+### Paso 3 · Cuenta de Replicate → `REPLICATE_API_TOKEN`
+1. Entra a **replicate.com** e inicia sesión con tu GitHub.
+2. *Account → Billing*: agrega una tarjeta (Replicate cobra por uso).
+3. *Account → API tokens → Create token*. Copia el token (empieza por `r8_`).
+
+### Paso 4 · Telegram para recibir cada video en el celular (recomendado)
+1. En Telegram abre **@BotFather**, escribe `/newbot`, ponle un nombre. Te da un **token**.
+2. Abre tu bot nuevo y escríbele cualquier mensaje (por ejemplo "hola").
+3. En el navegador abre `https://api.telegram.org/bot<TOKEN>/getUpdates` y busca
+   `"chat":{"id": 123456789` → ese número es tu **chat id**.
+
+### Paso 5 · Guardar las claves en GitHub
+En el repositorio: **Settings → Secrets and variables → Actions → New repository secret**.
+
+| Secret | Valor |
+|---|---|
+| `ANTHROPIC_API_KEY` | clave de Anthropic |
+| `REPLICATE_API_TOKEN` | token de Replicate |
+| `TELEGRAM_BOT_TOKEN` | token de @BotFather (opcional) |
+| `TELEGRAM_CHAT_ID` | tu chat id (opcional) |
+| `ELEVENLABS_API_KEY` | solo si usas ElevenLabs (opcional) |
+| `NOTIFICACION_WEBHOOK_URL` | webhook de Discord o Slack (opcional) |
+
+En la pestaña **Variables** (misma pantalla) agrega tus datos de contacto para la tarjeta final:
+
+| Variable | Ejemplo |
+|---|---|
+| `MARCA_WHATSAPP` | `+57 300 000 0000` |
+| `MARCA_SITIO_WEB` | `mundoonline.com.co` |
+| `MARCA_USUARIO` | `@mundoonline` |
+| `MODO_ANIMACION` | `video` o `imagen` (opcional; si no, usa `marca.yaml`) |
+
+### Paso 6 · Activar el panel (GitHub Pages)
+**Settings → Pages → Build and deployment → Source: GitHub Actions.**
+El panel queda en `https://lopez472.github.io/almacen-el-castillo/`.
+
+### Paso 7 · Primera prueba
+**Actions → "Fábrica de videos IA" → Run workflow**. Para gastar poco en la primera prueba
+elige `modo_animacion = imagen`. Tarda ~5–10 min en modo imagen y ~15–30 min en modo video.
+
+### Opcional · Voces premium con ElevenLabs
+1. Crea cuenta en **elevenlabs.io** (plan Starter o Creator).
+2. En *Voices → Voice Library* filtra por *Spanish* y acento *Latin American / Colombian*,
+   agrega las voces que te gusten y copia su **Voice ID**.
+3. Pégalos en `config/marca.yaml` (campo `elevenlabs_voice_id` de cada voz) y guarda la
+   clave como secret `ELEVENLABS_API_KEY`. Las voces sin ID siguen usando Edge TTS.
+
+### Opcional · Logo y música
+- Logo: guarda tu logo como `assets/logo-mundo-online.png` (fondo transparente) y aparece en
+  la tarjeta final.
+- Música: pon pistas libres de derechos en `assets/musica/` (ver `assets/musica/LEEME.md`).
+
+---
+
+## 3. Revisar y aprobar
+
+Cada video llega así:
+- **Telegram**: el video + título + enlace para aprobar.
+- **Issue de GitHub** con miniatura, enlace al MP4, guion y textos para Instagram, TikTok y
+  Facebook. Comenta:
+  - `/aprobar`
+  - `/rechazar el gancho no da risa` → la fábrica usa el motivo para mejorar las próximas ideas.
+  - `/publicado` cuando ya lo subiste.
+- **Panel web**: todos los videos con reproductor, estado, fecha, guion, idea utilizada,
+  ideas candidatas descartadas, descripciones con botón *Copiar*, historial y botones de
+  aprobar/rechazar. Para usar los botones, toca **🔑 Acceso** y pega un token *fine-grained*
+  de GitHub (github.com/settings/personal-access-tokens → solo este repositorio →
+  permiso **Actions: Read and write**).
+
+Estados: `Pendiente de aprobación` → `Aprobado` → `Publicado` (o `Rechazado`). Si algo falla
+queda en `Falló la producción` con el error y te llega un aviso.
+
+> **Importante:** este repositorio es **público**: el panel, los guiones y los MP4 se pueden ver
+> por cualquiera que tenga el enlace. Si prefieres privacidad, cambia el repositorio a privado
+> (GitHub Pages en repos privados requiere un plan pago de GitHub).
+
+---
+
+## 4. Dónde queda cada cosa
+
+- **MP4**: *Releases* del repositorio, una por día (`videos-2026-12-01`), archivo
+  `2026-12-01-0700.mp4`. Además, copia de respaldo 30 días en los *artifacts* de cada ejecución.
+- **Rama `fabrica-datos`** → `datos/AAAA-MM-DD/<id>/`:
+  `registro.json` (estado y métricas), `guion.json`, `idea.json` (idea elegida, candidatas,
+  evaluaciones, tendencias del día), `descripcion.md`, `publicacion.json`, `subtitulos.ass`,
+  `miniatura.jpg`. Personajes del elenco: `datos/personajes/*.jpg`.
+
+---
+
+## 5. Costos aproximados (verifícalos en cada servicio)
+
+El registro de cada video guarda los tokens de Claude y el número de generaciones en Replicate
+para que veas el gasto real. Referencias aproximadas:
+
+- **Claude** (`claude-opus-5-5`, 4 USD / 20 USD por millón de tokens de entrada/salida): unos
+  0,4–0,9 USD por video (ideas + evaluación + guion + reescrituras + búsqueda web).
+- **Replicate** – revisa el precio en la página de cada modelo. Por video: 5–8 imágenes y, en
+  modo `video`, 5–8 clips de 5 s. El modo `video` es la parte más cara (de varios dólares por
+  video según el modelo); el modo `imagen` cuesta centavos.
+- **Edge TTS, GitHub Actions** (repos públicos), **Pages, Releases, Telegram**: sin costo.
+
+Para bajar costos: `modo_animacion: imagen`, o `escenas_animadas_max: 3` (anima solo las 3
+primeras escenas, incluido el gancho, y el resto usa movimiento de cámara), o un modelo
+imagen→video más económico en `modelos.video`.
+
+---
+
+## 6. Ajustes frecuentes (`config/marca.yaml`)
+
+- Personajes recurrentes (Webi, Don Ramiro, Lupita, Carlos): agrega o edita su apariencia y voz.
+- `estilo_visual`: el look de todas las escenas.
+- `puntaje_minimo` / `puntaje_rescate`: qué tan exigente es el control de calidad.
+- `dias_sin_repetir`, `ideas_candidatas`, `duracion_min/max`, `investigar_tendencias`.
+- Horarios: cambia los `cron` en `.github/workflows/fabrica-videos.yml` (en UTC = hora
+  Colombia + 5) y `franjas` en `marca.yaml`.
+
+---
+
+## 7. Desarrollo local
+
+```bash
+cd fabrica-videos
+pip install -r requirements.txt          # requiere ffmpeg instalado
+python -m pytest -q tests                # pruebas sin servicios externos
+export ANTHROPIC_API_KEY=... REPLICATE_API_TOKEN=...
+python -m fabrica producir --franja manana
+python -m fabrica estado
+python -m fabrica revisar --id 2026-12-01-0700 --accion aprobar
+python -m fabrica panel --salida _site
+```
+
+Las pruebas usan dobles locales (en `tests/`) solo para reemplazar las llamadas de red; el
+montaje, subtítulos, verificación, registro y panel se ejecutan de verdad.
+
+### Limitaciones conocidas
+- Edge TTS usa el servicio de voz de Microsoft Edge sin cuenta; es estable pero no tiene
+  garantía oficial. Si alguna vez falla, configura ElevenLabs.
+- GitHub puede retrasar unos minutos las tareas programadas en horas pico.
+- Los modelos de IA a veces generan manos o caras imperfectas: por eso cada video pasa por tu
+  aprobación antes de publicarse.

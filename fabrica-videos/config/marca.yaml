@@ -1,0 +1,144 @@
+# ─────────────────────────────────────────────────────────────
+#  CONFIGURACIÓN DE LA FÁBRICA DE VIDEOS · MUNDO ONLINE
+#  Edita este archivo para cambiar marca, personajes, voces y modelos.
+# ─────────────────────────────────────────────────────────────
+
+marca:
+  nombre: "Mundo Online"
+  servicio: "páginas web profesionales para negocios y emprendedores"
+  # Lo que dice el cierre de cada video. Cámbialo por tu contacto real.
+  llamada_accion: "Escríbenos y te creamos tu página web profesional"
+  whatsapp: ""            # ej: "+57 300 000 0000" (aparece en la tarjeta final)
+  sitio_web: ""           # ej: "mundoonline.com.co"
+  usuario_redes: ""       # ej: "@mundoonline"
+  pais: "Colombia"
+  zona_horaria: "America/Bogota"
+  colores:
+    primario: "#2563EB"   # azul
+    secundario: "#FACC15" # amarillo para resaltar palabras
+    oscuro: "#0B1220"
+
+# Horarios de publicación (hora Colombia). La producción corre 2 horas antes.
+franjas:
+  manana: { publicar: "07:00", nombre: "mañana" }
+  tarde:  { publicar: "17:00", nombre: "tarde" }
+
+# Estilo visual común a todas las escenas (va en inglés porque los modelos de
+# imagen entienden mejor el inglés).
+estilo_visual: >-
+  stylized 3D animated cartoon, expressive characters with big eyes,
+  cinematic lighting, vibrant saturated colors, soft shadows, shallow depth of
+  field, Latin American setting, highly detailed, vertical 9:16 composition,
+  no text, no letters, no watermark
+
+# Elenco recurrente: aparecen en varias historias para crear familiaridad.
+# La primera vez que se usan, el sistema genera su imagen de referencia y la
+# guarda; luego la reutiliza para que el personaje se vea igual.
+personajes:
+  webi:
+    nombre: "Webi"
+    rol: "Mascota de Mundo Online: una página web con vida que habla, aconseja y salva negocios"
+    personalidad: "ingenioso, optimista, un poco presumido, muy carismático"
+    apariencia: >-
+      a friendly floating cartoon web browser window character with a glowing
+      blue screen as its face, big round expressive eyes, small arms, a tiny
+      yellow star antenna, sleek white frame
+    voz: narrador_joven
+  ramiro:
+    nombre: "Don Ramiro"
+    rol: "Dueño de una panadería de barrio, tradicional, desconfía de la tecnología"
+    personalidad: "terco, gracioso, de buen corazón, dice refranes"
+    apariencia: >-
+      a 58 year old Colombian bakery owner, thick grey mustache, round belly,
+      white apron dusted with flour, flat cap, warm brown skin
+    voz: hombre_mayor
+  lupita:
+    nombre: "Lupita"
+    rol: "Emprendedora joven que vende productos hechos a mano por Instagram"
+    personalidad: "enérgica, creativa, a veces caótica, muy determinada"
+    apariencia: >-
+      a 27 year old Latina entrepreneur, curly dark hair in a high ponytail,
+      big hoop earrings, colorful yellow blouse, holding a smartphone
+    voz: mujer_joven
+  carlos:
+    nombre: "Carlos"
+    rol: "Dueño de un taller de motos y competidor de todos; siempre cree que no necesita nada"
+    personalidad: "fanfarrón, competitivo, termina aprendiendo la lección"
+    apariencia: >-
+      a 40 year old Colombian mechanic, short black hair, stubble, grease
+      stained blue overalls, confident grin
+    voz: hombre_adulto
+
+# Voces. Hay dos proveedores:
+#  - edge: voces neuronales gratuitas de Microsoft (no necesita cuenta).
+#  - elevenlabs: voces premium. Se usa solo si existe ELEVENLABS_API_KEY y la
+#    voz tiene un voice_id configurado aquí.
+voces:
+  narrador:
+    edge: "es-CO-GonzaloNeural"
+    elevenlabs_voice_id: ""
+  narrador_joven:
+    edge: "es-MX-JorgeNeural"
+    elevenlabs_voice_id: ""
+  hombre_mayor:
+    edge: "es-CO-GonzaloNeural"
+    edge_pitch: "-8Hz"
+    edge_rate: "-4%"
+    elevenlabs_voice_id: ""
+  hombre_adulto:
+    edge: "es-MX-JorgeNeural"
+    edge_pitch: "-4Hz"
+    elevenlabs_voice_id: ""
+  mujer_joven:
+    edge: "es-CO-SalomeNeural"
+    elevenlabs_voice_id: ""
+  mujer_adulta:
+    edge: "es-MX-DaliaNeural"
+    elevenlabs_voice_id: ""
+  nino:
+    edge: "es-MX-DaliaNeural"
+    edge_pitch: "+25Hz"
+    elevenlabs_voice_id: ""
+
+# Velocidad base de las voces edge (+10% suena más dinámico en redes).
+edge_rate_base: "+8%"
+elevenlabs_modelo: "eleven_multilingual_v2"
+
+# Modelos de IA.
+modelos:
+  # Claude escribe ideas, guiones y descripciones, y los evalúa.
+  claude: "claude-opus-5-5"
+  # Replicate: generación de imágenes y animación.
+  imagen: "black-forest-labs/flux-1.1-pro"                 # texto → imagen
+  imagen_con_referencia: "black-forest-labs/flux-kontext-pro"  # mantiene al personaje igual
+  video: "kwaivgi/kling-v2.1"                               # imagen → video
+
+# Animación de escenas:
+#  - "video":  cada escena se anima con un modelo imagen→video (más caro, más fluido).
+#  - "imagen": cada escena es una imagen IA con movimiento de cámara hecho por
+#              ffmpeg (muy barato). Útil para probar o si el presupuesto es bajo.
+modo_animacion: "video"
+# Máximo de escenas a animar con IA por video (el resto usa movimiento de cámara).
+escenas_animadas_max: 8
+# Clips en paralelo hacia Replicate.
+paralelo: 4
+
+# Duración objetivo del video (segundos).
+duracion_min: 20
+duracion_max: 40
+
+# Control de calidad del guion (puntaje de 1 a 10).
+puntaje_minimo: 8.0
+max_reescrituras: 2
+# Si ningún guion llega al mínimo, se acepta el mejor si supera este puntaje
+# (queda marcado como "calidad justa" en el panel). Pon 0 para no aceptar ninguno.
+puntaje_rescate: 7.0
+ideas_candidatas: 6
+# Días hacia atrás que se revisan para no repetir historias.
+dias_sin_repetir: 60
+
+# Investigación en la web de tendencias del día (usa la búsqueda web de Claude).
+investigar_tendencias: true
+
+# Música de fondo: pon archivos .mp3 libres de derechos en assets/musica/.
+volumen_musica: 0.12

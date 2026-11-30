@@ -1,0 +1,5 @@
+salida/
+datos-locales/
+__pycache__/
+.pytest_cache/
+*.pyc
