@@ -13,6 +13,13 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:var(--fondo);fon
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 .f:before{content:"";position:absolute;inset:-100px;opacity:.5;
   background:repeating-linear-gradient(115deg,rgba(255,255,255,.012) 0 2px,transparent 2px 9px)}
+.bot.lejos{z-index:1;filter:blur(5px) brightness(.32) saturate(.7);opacity:.85}
+.bot.medio{z-index:1;filter:blur(1.6px) brightness(.55) drop-shadow(0 20px 40px rgba(0,0,0,.8))}
+.bot.frente{z-index:3;filter:drop-shadow(0 24px 30px rgba(0,0,0,.85)) drop-shadow(0 0 2px rgba(255,236,190,.35)) drop-shadow(-6px 0 14px rgba(243,208,138,.18)) brightness(1.04) contrast(1.06)}
+.niebla{position:absolute;left:0;right:0;pointer-events:none}
+.niebla.lejos{z-index:1;top:250px;height:800px;background:linear-gradient(transparent,rgba(30,22,12,.35) 40%,rgba(30,22,12,.35) 60%,transparent)}
+.niebla.medio{z-index:1;top:600px;height:700px;background:linear-gradient(transparent,rgba(5,5,5,.55) 70%,rgba(5,5,5,.75))}
+.piso{position:absolute;left:0;right:0;bottom:0;height:200px;z-index:3;pointer-events:none;background:radial-gradient(600px 120px at 50% 100%,rgba(243,208,138,.18),transparent 70%)}
 .oscuro{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(470px 560px at 50% 47%,rgba(5,5,5,.78),rgba(5,5,5,.35) 60%,transparent 80%)}
 .punto{position:absolute;border-radius:50%}
 .chispa{position:absolute;width:14px;height:14px;background:var(--oro2);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:.85}
@@ -25,7 +32,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:var(--fondo);fon
 .barra{position:absolute;left:-20px;right:-20px;bottom:0;height:120px;z-index:1;background:linear-gradient(180deg,rgba(30,18,40,.0),rgba(20,12,28,.85))}
 .barra:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,rgba(243,208,138,.7),transparent)}
 /* contenido */
-.c{position:relative;z-index:3;text-align:center}
+.c{position:relative;z-index:4;text-align:center}
 .logo{display:block;margin:34px auto 0;width:330px;filter:drop-shadow(0 0 18px rgba(217,169,91,.35))}
 h1{font-family:"Michroma",sans-serif;font-weight:400;font-size:70px;letter-spacing:16px;margin:12px 0 0 16px;
   background:linear-gradient(180deg,#fff 40%,#e9dcff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 30px rgba(155,92,255,.35)}
@@ -52,12 +59,12 @@ h1{font-family:"Michroma",sans-serif;font-weight:400;font-size:70px;letter-spaci
 .navidad .esp{color:#ffd0d6}
 .leyenda{display:inline-flex;gap:22px;margin-top:6px;padding:7px 18px;border-radius:999px;background:rgba(10,6,16,.7);font-weight:700;font-size:13px;letter-spacing:2px;color:#cfc6dd}
 .leyenda i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;vertical-align:-1px}
-.legal{position:absolute;left:0;right:0;bottom:0;z-index:4;text-align:center;font-size:12.5px;color:#cfc8dc;padding:14px 20px 16px;background:linear-gradient(transparent,rgba(5,5,5,.92) 35%)}
+.legal{position:absolute;left:0;right:0;bottom:0;z-index:5;text-align:center;font-size:12.5px;color:#cfc8dc;padding:14px 20px 16px;background:linear-gradient(transparent,rgba(5,5,5,.92) 35%)}
 </style></head><body><div class="f" id="f"></div>
 
 <!-- botellas de fondo -->
 <div id="botellas"></div>
-<div class="oscuro"></div>
+<div class="oscuro"></div><div class="piso"></div>
 
 <div class="c">
   <img class="logo" src="logo-transparente.png" alt="Sandunga">
@@ -95,19 +102,20 @@ h1{font-family:"Michroma",sans-serif;font-weight:400;font-size:70px;letter-spaci
 </div>
 <div class="legal">El exceso de alcohol es perjudicial para la salud. Prohíbase el expendio de bebidas embriagantes a menores de edad. +18</div>
 <script>
-// botellas grandes de fondo saliendo desde los bordes
-const B=[
- ['buchanans',        {left:-105,top:-60},  620,-12,.95],
- ['old-parr',         {right:-110,top:-50}, 600, 12,.95],
- ['ron-medellin-8',   {left:-230,top:420},  600, 10,.75],
- ['ron-viejo-caldas', {right:-200,top:390}, 650, -9,.75],
- ['antioqueno-caja',  {left:-70,bottom:-170}, 640,-11,1],
- ['licor-ron-medellin',{left:170,bottom:-260},620, 4,.9],
- ['antioqueno-botella',{right:170,bottom:-230},560,-4,.9],
- ['amarillo-manzanares',{right:-60,bottom:-160},650,11,1]];
-B.forEach(([n,pos,h,rot,op])=>{const d=document.createElement('div');d.className='bot';
-  d.style.cssText=Object.entries(pos).map(([k,v])=>`${k}:${v}px`).join(';')+`;height:${h}px;transform:rotate(${rot}deg);opacity:${op}`;
-  d.innerHTML=`<img src="botellas/${n}.png">`;document.getElementById('botellas').appendChild(d);});
+// botellas en tres capas para dar profundidad
+const CAPAS=[
+ // fondo: oscuras y desenfocadas
+ ['lejos',[['licor-ron-medellin',{left:40,top:300},560,-4],['antioqueno-caja',{left:250,top:330},520,3],['ron-viejo-caldas',{left:470,top:280},600,-2],['amarillo-manzanares',{left:690,top:320},540,4],['antioqueno-botella',{left:860,top:350},500,-3]]],
+ // medio: a los lados, un poco más claras
+ ['medio',[['licor-ron-medellin',{left:-90,top:380},740,-7],['ron-viejo-caldas',{right:-100,top:360},760,7]]],
+ // frente: grandes y nítidas
+ ['frente',[['antioqueno-caja',{left:-40,top:880},440,-9],['antioqueno-botella',{left:110,top:900},400,-4],['ron-medellin-8',{left:255,top:850},440,-2],
+            ['buchanans',{left:430,top:770},560,0],['old-parr',{left:640,top:820},500,3],['amarillo-manzanares',{left:850,top:880},450,8]]]];
+const cont=document.getElementById('botellas');
+CAPAS.forEach(([capa,lista])=>{lista.forEach(([n,pos,h,rot])=>{const d=document.createElement('div');d.className='bot '+capa;
+  d.style.cssText=Object.entries(pos).map(([k,v])=>`${k}:${v}px`).join(';')+`;height:${h}px;transform:rotate(${rot}deg)`;
+  d.innerHTML=`<img src="botellas/${n}-n.png">`;cont.appendChild(d);});
+  if(capa!=='frente'){const nb=document.createElement('div');nb.className='niebla '+capa;cont.appendChild(nb);}});
 const f=document.getElementById('f');
 let s=7;const rnd=()=>(s=(s*9301+49297)%233280)/233280;
 const cols=['rgba(243,208,138,.25)','rgba(243,208,138,.18)','rgba(243,208,138,.3)'];
