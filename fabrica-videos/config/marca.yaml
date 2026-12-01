@@ -116,12 +116,19 @@ modelos:
   escalador: "nightmareai/real-esrgan"
 
 # Animación de escenas:
-#  - "video":  cada escena se anima con un modelo imagen→video (más caro, más fluido).
-#  - "imagen": cada escena es una imagen IA con movimiento de cámara hecho por
-#              ffmpeg (muy barato). Útil para probar o si el presupuesto es bajo.
-modo_animacion: "video"
+#  - "vectorial": Claude dibuja y anima cada escena como dibujo animado 2D (SVG + CSS) y se
+#                 graba en video. Solo necesita tu suscripción de Claude. (Predeterminado)
+#  - "video":     imagen IA + animación IA con Replicate (estilo 3D; requiere Replicate).
+#  - "imagen":    imagen IA con movimiento de cámara (Replicate, económico).
+modo_animacion: "vectorial"
 # Máximo de escenas a animar con IA por video (el resto usa movimiento de cámara).
 escenas_animadas_max: 8
+# Cuadros por segundo de la animación vectorial (30 = más fluido; 24 = render más rápido).
+fps_vectorial: 30
+# Escenas que Claude anima al mismo tiempo (más = más rápido, pero gasta tu límite de uso antes).
+paralelo_claude: 3
+# Modelo de Claude Code con tu suscripción: "" (el predeterminado de tu plan), "opus" o "sonnet".
+claude_code_modelo: ""
 # Clips en paralelo hacia Replicate.
 paralelo: 4
 
