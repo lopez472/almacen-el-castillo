@@ -1,3 +1,6 @@
 [build]
   command = "npm run build"
   publish = ".next"
+  # La fábrica de videos vive en este repositorio pero no afecta la tienda: si un cambio
+  # solo toca fabrica-videos/ o .github/, Netlify omite la reconstrucción (código de salida 0).
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)fabrica-videos' ':(exclude).github'"

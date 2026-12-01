@@ -1,0 +1,161 @@
+name: Fábrica de videos IA
+
+# GitHub Actions usa UTC. Colombia es UTC-5 todo el año (sin horario de verano):
+#   10:00 UTC = 5:00 a. m. Colombia → produce el video que se publica a las 7:00 a. m.
+#   20:00 UTC = 3:00 p. m. Colombia → produce el video que se publica a las 5:00 p. m.
+# GitHub puede retrasar las ejecuciones programadas unos minutos; hay 2 horas de margen.
+on:
+  schedule:
+    - cron: "0 10 * * *"
+    - cron: "0 20 * * *"
+  workflow_dispatch:
+    inputs:
+      franja:
+        description: "Video a producir (auto = según la hora de Colombia)"
+        type: choice
+        options: [auto, manana, tarde]
+        default: auto
+      forzar:
+        description: "Producir aunque ya exista un video para esa franja"
+        type: boolean
+        default: false
+      resolucion:
+        description: "Resolución: config (lo de marca.yaml), 4k o 1080p"
+        type: choice
+        options: [config, 4k, 1080p]
+        default: config
+      modo_animacion:
+        description: "Animación: config (lo de marca.yaml), video (IA) o imagen (económico)"
+        type: choice
+        options: [config, video, imagen]
+        default: config
+
+permissions:
+  contents: write   # guardar datos y subir los MP4 a Releases
+  issues: write     # crear el issue de aprobación
+
+concurrency:
+  group: fabrica-produccion
+  cancel-in-progress: false
+
+jobs:
+  producir:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: fabrica-videos
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Elegir franja
+        id: franja
+        run: |
+          case "${{ github.event.schedule }}" in
+            "0 10 * * *") F=manana ;;
+            "0 20 * * *") F=tarde ;;
+            *) F="${{ inputs.franja || 'auto' }}" ;;
+          esac
+          echo "franja=$F" >> "$GITHUB_OUTPUT"
+          echo "Franja: $F · hora Colombia: $(TZ=America/Bogota date '+%F %T')"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: fabrica-videos/requirements.txt
+
+      - name: Instalar ffmpeg y dependencias
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+          ffmpeg -version | head -1
+          pip install -q -r requirements.txt
+
+      - name: Preparar rama de datos
+        run: bash scripts/rama_datos.sh preparar "$GITHUB_WORKSPACE/datos-rama"
+
+      - name: Radar viral (TikTok + Instagram)
+        continue-on-error: true   # si falla, el video se produce igual
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          NOTIFICACION_WEBHOOK_URL: ${{ secrets.NOTIFICACION_WEBHOOK_URL }}
+          FABRICA_DATOS: ${{ github.workspace }}/datos-rama
+        run: |
+          if [ -z "$APIFY_TOKEN" ]; then echo "Sin APIFY_TOKEN: se omite el radar."; exit 0; fi
+          python -m fabrica radar
+
+      - name: Producir video
+        id: produccion
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          REPLICATE_API_TOKEN: ${{ secrets.REPLICATE_API_TOKEN }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          NOTIFICACION_WEBHOOK_URL: ${{ secrets.NOTIFICACION_WEBHOOK_URL }}
+          MARCA_WHATSAPP: ${{ vars.MARCA_WHATSAPP }}
+          MARCA_SITIO_WEB: ${{ vars.MARCA_SITIO_WEB }}
+          MARCA_USUARIO: ${{ vars.MARCA_USUARIO }}
+          FABRICA_URL_PANEL: ${{ vars.FABRICA_URL_PANEL }}
+          MODO_ANIMACION: ${{ (inputs.modo_animacion != 'config' && inputs.modo_animacion) || vars.MODO_ANIMACION || '' }}
+          RESOLUCION: ${{ (inputs.resolucion != 'config' && inputs.resolucion) || vars.RESOLUCION || '' }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FABRICA_DATOS: ${{ github.workspace }}/datos-rama
+          FABRICA_SALIDA: ${{ runner.temp }}/salida
+        run: |
+          ARGS="--franja ${{ steps.franja.outputs.franja }}"
+          if [ "${{ inputs.forzar }}" = "true" ]; then ARGS="$ARGS --forzar"; fi
+          python -m fabrica producir $ARGS
+
+      - name: Comprobar archivos generados
+        if: steps.produccion.outputs.nuevo == 'true'
+        env:
+          FABRICA_DATOS: ${{ github.workspace }}/datos-rama
+          VIDEO_ID: ${{ steps.produccion.outputs.id }}
+        run: |
+          python - <<'EOF'
+          import json, os, sys
+          from fabrica.almacen import Almacen
+          alm = Almacen()
+          v = alm.obtener(os.environ["VIDEO_ID"])
+          if not v:
+              sys.exit("No se encontró el registro del video.")
+          print(json.dumps({k: v.get(k) for k in ("id", "estado", "titulo", "duracion", "video_url")},
+                           ensure_ascii=False, indent=1))
+          carpeta = alm.raiz / v["fecha"] / v["id"]
+          faltan = [f for f in ("registro.json", "guion.json", "idea.json", "descripcion.md",
+                                "miniatura.jpg", "publicacion.json", "subtitulos.ass")
+                    if not (carpeta / f).exists()]
+          if v["estado"] != "pendiente_aprobacion" or faltan or not v.get("video_url"):
+              sys.exit(f"Producción incompleta. Estado={v['estado']} Faltan={faltan}")
+          print("Todos los archivos están completos.")
+          EOF
+
+      - name: Guardar datos (guiones, descripciones, estados)
+        if: always()
+        run: bash scripts/rama_datos.sh guardar "$GITHUB_WORKSPACE/datos-rama" "Video ${{ steps.franja.outputs.franja }} $(TZ=America/Bogota date +%F)"
+
+      - name: Copia de respaldo del video (30 días)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ steps.franja.outputs.franja }}-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/salida/**/*.mp4
+            ${{ runner.temp }}/salida/**/subtitulos.ass
+          retention-days: 30
+          if-no-files-found: ignore
+
+  panel:
+    needs: producir
+    if: always()
+    uses: ./.github/workflows/fabrica-panel.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

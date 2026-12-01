@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Panel de videos · Mundo Online</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--txt:#0b1220;--sub:#5b6577;--borde:#e3e8f0;--azul:#2563eb;
+--amarillo:#facc15;--verde:#16a34a;--rojo:#dc2626;--morado:#7c3aed;--gris:#94a3b8}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1220;--card:#141c2e;--txt:#e8edf6;--sub:#9aa6bb;--borde:#24304a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);
+font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--borde);
+padding:12px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header h1{font-size:18px;margin:0;flex:1;min-width:200px}header h1 b{color:var(--azul)}
+button,select{font:inherit;border-radius:10px;border:1px solid var(--borde);background:var(--card);
+color:var(--txt);padding:7px 12px;cursor:pointer}
+button.prim{background:var(--azul);color:#fff;border-color:var(--azul)}
+button.ok{background:var(--verde);color:#fff;border-color:var(--verde)}
+button.no{background:var(--rojo);color:#fff;border-color:var(--rojo)}
+button.pub{background:var(--morado);color:#fff;border-color:var(--morado)}
+button:disabled{opacity:.5;cursor:default}
+main{max-width:1200px;margin:0 auto;padding:16px}
+.resumen{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.chip{padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--borde);cursor:pointer}
+.chip.activo{outline:2px solid var(--azul)}.chip b{margin-left:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--borde);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.media{background:#000;aspect-ratio:9/16;max-height:520px;display:flex;align-items:center;justify-content:center}
+.media video,.media img{width:100%;height:100%;object-fit:contain}
+.cuerpo{padding:12px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cuerpo h2{font-size:16px;margin:0}.meta{color:var(--sub);font-size:13px}
+.estado{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600;color:#fff}
+.e-pendiente_aprobacion{background:#ca8a04}.e-aprobado{background:var(--verde)}.e-rechazado{background:var(--rojo)}
+.e-publicado{background:var(--morado)}.e-fallido{background:#475569}.e-produciendo{background:var(--azul)}
+.acciones{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+details{border-top:1px solid var(--borde);padding-top:6px}summary{cursor:pointer;font-weight:600}
+pre{white-space:pre-wrap;background:var(--bg);padding:10px;border-radius:10px;font-size:13px;margin:6px 0}
+.linea{margin:2px 0}.linea i{color:var(--sub)}.aviso{color:#b45309;font-size:13px}
+.vacio{text-align:center;color:var(--sub);padding:60px 0}
+dialog{border:1px solid var(--borde);border-radius:16px;background:var(--card);color:var(--txt);max-width:520px;width:calc(100% - 32px)}
+dialog input{width:100%;padding:9px;border-radius:10px;border:1px solid var(--borde);background:var(--bg);color:var(--txt);font:inherit}
+.idea{font-size:13px;margin:4px 0;padding:6px 8px;border-radius:8px;background:var(--bg)}
+.idea.desc{opacity:.6;text-decoration:line-through}
+.radar-cab{background:var(--card);border:1px solid var(--borde);border-radius:16px;padding:14px 16px;margin-bottom:16px}
+.radar-cab h2{margin:0 0 6px;font-size:18px}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:16px}
+.cols ul{margin:6px 0;padding-left:18px}.viral .vistas{font-size:22px;font-weight:800;color:var(--azul)}
+.red{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;color:#fff;background:#111}
+.red.instagram{background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af)}
+.viral dl{margin:6px 0;font-size:13px}.viral dt{font-weight:700;margin-top:6px}.viral dd{margin:0;color:var(--sub)}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:10}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎬 Fábrica de videos · <b>Mundo Online</b></h1>
+  <button id="tabVideos" class="prim">🎬 Videos</button>
+  <button id="tabRadar">📡 Radar viral</button>
+  <select id="orden"><option value="desc">Más recientes</option><option value="asc">Más antiguos</option></select>
+  <button id="btnToken">🔑 Acceso</button>
+  <button id="btnRecargar">↻</button>
+</header>
+<main>
+  <section id="vistaVideos">
+    <div class="resumen" id="resumen"></div>
+    <div class="grid" id="grid"></div>
+    <div class="vacio" id="vacio" hidden>Aún no hay videos en esta vista.</div>
+  </section>
+  <section id="vistaRadar" hidden></section>
+</main>
+
+<dialog id="dlgToken">
+  <h3>Acceso para aprobar desde el panel</h3>
+  <p class="meta">Para aprobar o rechazar desde aquí necesitas un <b>token de GitHub</b>
+  (fine-grained) con permiso <b>Actions: Read and write</b> sobre este repositorio. Se guarda
+  solo en este navegador. También puedes aprobar comentando <code>/aprobar</code> en el issue del video.</p>
+  <input id="token" type="password" placeholder="github_pat_..." autocomplete="off">
+  <p style="display:flex;gap:8px;justify-content:flex-end">
+    <button id="btnBorrar">Borrar</button><button class="prim" id="btnGuardar">Guardar</button></p>
+</dialog>
+<div id="toast"></div>
+<script src="panel.js"></script>
+</body>
+</html>
