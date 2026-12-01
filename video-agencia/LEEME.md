@@ -51,3 +51,11 @@ npm install
 CHROME=/ruta/a/chrome npm run render        # salida/publicidad-paginas-web.mp4
 npm run estudio                              # vista previa interactiva en el navegador
 ```
+
+## Videos Tesauro Créditos (25 s c/u)
+
+- `src/tesauro/comun.jsx` (celular con brillo, pastillas, cierre) y `src/tesauro/Videos.jsx` (composiciones `TesauroEstrena` y `TesauroProximo`).
+- Celulares recoloreados en `public/tesauro/` (Redmi negro y azul marino, Motorola verde oscuro). Si consigues fotos reales, reemplaza los PNG con el mismo nombre.
+- Música: `DUR=25 CORTES=4,9,15,20 SALIDA=public/audio/tesauro-estrena-musica.wav python3 herramientas/musica.py`
+- Voz: `public/audio/tesauro-estrena-voz.mp3` / `tesauro-proximo-voz.mp3` (se agregan solas).
+- Render: `npx remotion render src/index.jsx TesauroEstrena salida/tesauro-estrena-hoy.mp4 --browser-executable=$CHROME --codec=h264 --crf=18`
