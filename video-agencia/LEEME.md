@@ -59,3 +59,7 @@ npm run estudio                              # vista previa interactiva en el na
 - Música: `DUR=25 CORTES=4,9,15,20 SALIDA=public/audio/tesauro-estrena-musica.wav python3 herramientas/musica.py`
 - Voz: `public/audio/tesauro-estrena-voz.mp3` / `tesauro-proximo-voz.mp3` (se agregan solas).
 - Render: `npx remotion render src/index.jsx TesauroEstrena salida/tesauro-estrena-hoy.mp4 --browser-executable=$CHROME --codec=h264 --crf=18`
+
+## Clips reales gratis (Mixkit)
+
+`herramientas/clip.sh <busqueda-en-ingles> <nombre> [n-resultado] [segundos]` baja un clip libre de derechos de mixkit.co y lo deja vertical en `public/clips/<nombre>.mp4`. Úsalo en una escena con `<ClipIA nombre="<nombre>" respaldo={...} oscurecer={0.5} />`. No uses los nombres `escena1`/`escena2`: esos los toma el video de páginas web.
