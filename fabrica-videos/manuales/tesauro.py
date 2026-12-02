@@ -1,8 +1,8 @@
-"""Video en vector plano para Tesauro Créditos."""
+"""Video en vector plano para Tesauro Créditos (créditos para celulares)."""
 from .base import confeti, escena, persona
 
 VERDE, ORO, OSCURO = "#0f5b46", "#f2b705", "#0a2f25"
-MARCA = {"nombre": "Tesauro Créditos", "llamada_accion": "Escríbenos y recibe asesoría sin compromiso",
+MARCA = {"nombre": "Tesauro Créditos", "llamada_accion": "Estrena celular a cuotas. ¡Escríbenos!",
          "whatsapp": "", "sitio_web": "", "usuario_redes": "",
          "colores": {"primario": VERDE, "secundario": ORO, "oscuro": OSCURO}}
 LOGO = False
@@ -11,117 +11,124 @@ VOCES = {"marta": {"edge": "es-CO-SalomeNeural", "edge_rate": "+4%"}}
 
 PERSONAJES = {
     "marta": persona(piel="#e3a983", pelo="#4a2c1d", peinado="mono", camisa="#ef6b57", pantalon="#33415c",
-                     delantal="#2a9d8f", aretes="#f2b705"),
+                     aretes="#f2b705"),
     "asesor": persona(piel="#a8714a", pelo="#1f1a17", peinado="corto", camisa=VERDE, pantalon="#22303f",
                       audifonos="#1f2937"),
 }
 
 GUION = {
-    "titulo": "A Marta se le dañó la nevera en diciembre",
-    "texto_gancho": "¿Y ahora qué hago?",
+    "titulo": "A Marta se le rompió el celular con el que vende",
+    "texto_gancho": "¿Y ahora con qué vendo?",
     "escenas": [
         {"numero": 1, "proposito": "gancho", "texto_pantalla": "",
-         "lineas": [{"hablante": "marta", "voz": "marta", "texto": "¡No puede ser! ¡Se me dañó la nevera justo en diciembre!"}]},
-        {"numero": 2, "proposito": "problema", "texto_pantalla": "MONTAÑAS DE PAPELES",
-         "lineas": [{"hablante": "narrador", "voz": "narrador", "texto": "Marta necesitaba plata para seguir vendiendo, pero en todas partes le pedían montañas de papeles."}]},
+         "lineas": [{"hablante": "marta", "voz": "marta", "texto": "¡Nooo! ¡Se me rompió el celular!"}]},
+        {"numero": 2, "proposito": "problema", "texto_pantalla": "",
+         "lineas": [{"hablante": "narrador", "voz": "narrador", "texto": "Marta vendía todo por WhatsApp, pero no tenía cómo pagar un celular nuevo de contado."}]},
         {"numero": 3, "proposito": "problema", "texto_pantalla": "",
-         "lineas": [{"hablante": "marta", "voz": "marta", "texto": "¡Y encima me tocaba esperar semanas!"}]},
+         "lineas": [{"hablante": "marta", "voz": "marta", "texto": "¡Y sin celular no me llegan los pedidos!"}]},
         {"numero": 4, "proposito": "solucion", "texto_pantalla": "",
-         "lineas": [{"hablante": "narrador", "voz": "narrador", "texto": "Entonces encontró Tesauro Créditos: asesoría personalizada y un trámite sencillo desde el celular."}]},
+         "lineas": [{"hablante": "narrador", "voz": "narrador", "texto": "Entonces descubrió Tesauro Créditos: estrena celular y págalo a cuotas, con asesoría personalizada."}]},
         {"numero": 5, "proposito": "solucion", "texto_pantalla": "",
-         "lineas": [{"hablante": "marta", "voz": "marta", "texto": "¡Nevera nueva y la tienda llena otra vez!"}]},
+         "lineas": [{"hablante": "marta", "voz": "marta", "texto": "¡Celular nuevo y los pedidos llegando otra vez!"}]},
         {"numero": 6, "proposito": "cierre", "texto_pantalla": "",
-         "lineas": [{"hablante": "narrador", "voz": "narrador", "texto": "¿Necesitas un crédito? Escríbele a Tesauro Créditos y recibe asesoría sin compromiso."}]},
+         "lineas": [{"hablante": "narrador", "voz": "narrador", "texto": "¿Quieres estrenar celular? Escríbele a Tesauro Créditos y recibe asesoría sin compromiso."}]},
     ],
 }
 
+WA = ('<svg width="70" height="70" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg>')
 
-def tienda_fondo(con_nevera_rota: bool = True, nevera_nueva: bool = False) -> str:
-    """Interior de tienda de barrio: pared, estantes con productos, mostrador y nevera."""
+
+def celular(ancho: int, pantalla: str = "#60a5fa", roto: bool = False, contenido: str = "") -> str:
+    """Celular plano (alto = 2 x ancho). Con roto=True la pantalla aparece quebrada."""
+    alto = ancho * 2
+    grietas = ('<svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="0 0 100 200" preserveAspectRatio="none">'
+               '<path d="M58 70 L30 20 M58 70 L90 40 M58 70 L20 110 M58 70 L80 150 M58 70 L45 190 M30 20 L10 10 '
+               'M20 110 L4 130 M80 150 L96 180" stroke="#fff" stroke-width="1.6" fill="none"/>'
+               '<circle cx="58" cy="70" r="6" fill="none" stroke="#fff" stroke-width="1.4"/></svg>') if roto else ""
+    fondo = "#1f2937" if roto else pantalla
+    return (f'<div style="width:{ancho}px;height:{alto}px;background:#111827;border-radius:{ancho // 7}px;'
+            f'padding:{ancho // 18}px;position:relative">'
+            f'<div style="width:100%;height:100%;background:{fondo};border-radius:{ancho // 10}px;position:relative;'
+            f'overflow:hidden">{contenido}{grietas}</div>'
+            f'<div style="position:absolute;left:50%;top:{ancho // 30}px;width:{ancho // 4}px;height:{ancho // 25}px;'
+            f'margin-left:-{ancho // 8}px;background:#000;border-radius:9px"></div></div>')
+
+
+def tienda_fondo() -> str:
+    """Local de Marta: pared, estantes con productos y piso."""
     estantes = ""
     colores = ["#ef4444", "#f59e0b", "#3b82f6", "#22c55e", "#a855f7", "#ec4899", "#14b8a6", "#f97316"]
     for fila, y in enumerate((260, 420, 580)):
-        estantes += f'<div class="abs" style="left:60px;top:{y + 110}px;width:520px;height:18px;background:#8a5a3b;border-radius:6px"></div>'
-        for k in range(7):
+        estantes += f'<div class="abs" style="left:60px;top:{y + 110}px;width:960px;height:18px;background:#8a5a3b;border-radius:6px"></div>'
+        for k in range(13):
             c = colores[(k + fila * 3) % len(colores)]
             alto = 70 + (k * 17 + fila * 11) % 40
             estantes += (f'<div class="abs" style="left:{78 + k * 72}px;top:{y + 110 - alto}px;width:56px;height:{alto}px;'
-                         f'background:{c};border-radius:8px 8px 4px 4px"><div style="margin:14px 8px;height:14px;background:rgba(255,255,255,.75);border-radius:4px"></div></div>')
-    nevera = ""
-    if con_nevera_rota or nevera_nueva:
-        cuerpo = "#e8eef3" if nevera_nueva else "#c9d3da"
-        nevera = f'''
-<div class="abs" style="left:660px;top:330px;width:330px;height:760px;background:{cuerpo};border-radius:30px;box-shadow:inset -26px 0 0 rgba(0,0,0,.08)">
-  <div class="abs" style="left:24px;top:24px;width:282px;height:330px;background:{'#bfe6ff' if nevera_nueva else '#9fb3c1'};border-radius:16px"></div>
-  <div class="abs" style="left:24px;top:376px;width:282px;height:360px;background:{'#bfe6ff' if nevera_nueva else '#9fb3c1'};border-radius:16px"></div>
-  <div class="abs" style="left:250px;top:150px;width:20px;height:120px;background:#5b6b77;border-radius:10px"></div>
-  <div class="abs" style="left:250px;top:430px;width:20px;height:120px;background:#5b6b77;border-radius:10px"></div>
-  {''.join(f'<div class="abs" style="left:{50 + j * 62}px;top:{70 if j % 2 else 90}px;width:44px;height:{110 if j % 2 else 90}px;background:{c};border-radius:12px"></div>' for j, c in enumerate(["#ef4444", "#22c55e", "#f59e0b", "#3b82f6"]))}
-</div>'''
+                         f'background:{c};border-radius:8px 8px 4px 4px"><div style="margin:14px 8px;height:14px;'
+                         f'background:rgba(255,255,255,.75);border-radius:4px"></div></div>')
     return f'''
 <div class="abs" style="inset:0;background:#fde7c8"></div>
 <div class="abs" style="left:0;top:0;width:1080px;height:120px;background:repeating-linear-gradient(90deg,#ef6b57 0 90px,#fff 90px 180px)"></div>
 <div class="abs" style="left:0;top:120px;width:1080px;height:26px;background:rgba(0,0,0,.08)"></div>
-{estantes}{nevera}
+{estantes}
 <div class="abs" style="left:0;top:1090px;width:1080px;height:830px;background:#c98d5c"></div>
-<div class="abs" style="left:0;top:1090px;width:1080px;height:30px;background:rgba(0,0,0,.12)"></div>
-<div class="abs" style="left:0;top:1300px;width:1080px;height:4px;background:rgba(0,0,0,.1)"></div>'''
+<div class="abs" style="left:0;top:1090px;width:1080px;height:30px;background:rgba(0,0,0,.12)"></div>'''
 
 
 def e1(d):
     css = """
-.camara{animation:temblor .5s linear 0.25s 2 both}
-[data-personaje="marta"]{left:180px;top:460px;width:520px;height:910px;animation:saltito .7s ease-out .1s both}
-[data-personaje="marta"] .brazo-izq{animation:manoCabezaI .35s ease-out .25s both}
-[data-personaje="marta"] .brazo-der{animation:manoCabezaD .35s ease-out .25s both}
-.humo{left:760px;top:250px;width:120px;height:120px;border-radius:50%;background:#6b7280}
-.chispa{width:70px;height:70px;background:#facc15;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
-.excl{left:640px;top:200px;font:900 220px Inter;color:#ef4444;animation:pop .4s ease-out .3s both;text-shadow:8px 8px 0 #7f1d1d}"""
-    humo = "".join(f'<div class="abs humo" style="left:{720 + k * 70}px;animation:humo 1.4s ease-out {k * .35:.2f}s infinite"></div>' for k in range(3))
-    chispas = "".join(f'<div class="abs chispa" style="left:{700 + k * 90}px;top:{560 + (k % 2) * 140}px;animation:chispa .5s linear {k * .17:.2f}s infinite"></div>' for k in range(3))
-    return escena(css, f'<div class="camara">{tienda_fondo()}{humo}{chispas}<div class="abs excl">!</div><div data-personaje="marta"></div></div>', d)
+.camara{animation:temblor .45s linear .7s 2 both}
+[data-personaje="marta"]{left:60px;top:480px;width:500px;height:875px;animation:saltito .6s ease-out .75s both}
+[data-personaje="marta"] .brazo-izq{animation:manoCabezaI .35s ease-out .8s both}
+[data-personaje="marta"] .brazo-der{animation:manoCabezaD .35s ease-out .8s both}
+.cae{left:600px;top:420px;animation:caerCel .8s cubic-bezier(.5,0,1,.6) both}
+@keyframes caerCel{from{transform:translateY(-900px) rotate(-200deg)}to{transform:translateY(0) rotate(14deg)}}
+.estrella{width:120px;height:120px;background:#fff;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.excl{left:860px;top:180px;font:900 200px Inter;color:#ef4444;text-shadow:8px 8px 0 #7f1d1d;animation:pop .35s ease-out .8s both}"""
+    estrellas = "".join(f'<div class="abs estrella" style="left:{560 + k * 150}px;top:{1000 + (k % 2) * 60}px;'
+                        f'animation:chispa .5s ease-out {.75 + k * .08:.2f}s 2 both"></div>' for k in range(3))
+    return escena(css, f'<div class="camara">{tienda_fondo()}<div class="abs cae">{celular(300, roto=True)}</div>'
+                       f'{estrellas}<div class="abs excl">!</div><div data-personaje="marta"></div></div>', d)
 
 
 def e2(d):
     css = """
 .camara{animation:zoomLento {D}s ease-in-out both}
-.fondo{inset:0;background:linear-gradient(#dfe7ee,#c5d1db)}
-.escritorio{left:90px;top:900px;width:900px;height:70px;background:#6b4f3a;border-radius:14px}
-.pata{top:960px;width:40px;height:260px;background:#55402f}
-.papel{width:300px;height:44px;background:#fff;border-radius:6px;box-shadow:0 6px 0 #d7dde3;animation:caer .45s cubic-bezier(.3,1.4,.6,1) both}
-.papel i{display:block;margin:13px 20px;height:8px;width:62%;background:#cbd5e1;border-radius:4px}
-.torre{left:540px;top:0;animation:negar 1.2s ease-in-out 1.6s infinite}
-.reloj{left:120px;top:250px;width:200px;height:200px;border-radius:50%;background:#fff;border:16px solid #334155}
-.aguja{left:92px;top:30px;width:8px;height:72px;background:#334155;transform-origin:4px 72px;animation:girar 1.2s linear infinite}
-[data-personaje="marta"]{left:110px;top:760px;width:380px;height:665px}
-[data-personaje="marta"] .cabeza{animation:cabeceo 1.4s ease-in-out infinite}
-.gota{left:390px;top:880px;width:26px;height:38px;background:#60a5fa;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;animation:gota 1.1s ease-in infinite}"""
-    papeles = "".join(f'<div class="abs papel" style="left:0;top:{850 - k * 46}px;animation-delay:{k * .16:.2f}s;transform-origin:center"><i></i></div>' for k in range(14))
-    return escena(css, f'''<div class="camara"><div class="abs fondo"></div>
-<div class="abs reloj"><div class="abs aguja"></div></div>
-<div class="abs pata" style="left:150px"></div><div class="abs pata" style="left:890px"></div>
-<div class="abs escritorio"></div>
-<div class="abs torre">{papeles}</div>
+.fondo{inset:0;background:linear-gradient(#e0e7ff,#c7d2fe)}
+.vitrina{left:120px;top:300px;width:840px;height:440px;background:#fff;border-radius:30px;box-shadow:0 18px 0 rgba(0,0,0,.08)}
+.cel{top:340px}
+.etiqueta{left:470px;top:110px;padding:26px 40px 26px 80px;background:#facc15;color:#1f2937;font:900 76px Inter;border-radius:18px;
+  clip-path:polygon(14% 0,100% 0,100% 100%,14% 100%,0 50%);transform-origin:20% 50%;
+  animation:caer .6s cubic-bezier(.3,1.5,.6,1) .5s both,negar 1s ease-in-out 1.3s infinite}
+.cartera{left:600px;top:1010px;width:320px;height:200px;background:#7c4a2d;border-radius:30px;animation:pop .4s ease-out 1.4s both}
+.cartera i{position:absolute;left:30px;top:-34px;width:260px;height:64px;background:#5b3520;border-radius:20px 20px 0 0}
+.vacia{left:610px;top:1240px;width:300px;text-align:center;font:900 40px Inter;color:#1e1b4b;animation:aparecer .3s 1.8s both}
+[data-personaje="marta"]{left:60px;top:780px;width:420px;height:735px}
+[data-personaje="marta"] .cabeza{animation:negar 1.2s ease-in-out .8s infinite}
+.gota{left:350px;top:900px;width:26px;height:38px;background:#60a5fa;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;animation:gota 1.1s ease-in infinite}"""
+    vitrina = "".join(f'<div class="abs cel" style="left:{190 + k * 200}px">{celular(150, c)}</div>'
+                      for k, c in enumerate(["#60a5fa", "#a78bfa", "#34d399", "#f472b6"]))
+    return escena(css, f'''<div class="camara"><div class="abs fondo"></div><div class="abs vitrina"></div>{vitrina}
+<div class="abs etiqueta">$1.200.000</div>
+<div class="abs cartera"><i></i></div>
 <div data-personaje="marta"></div><div class="abs gota"></div></div>''', d)
 
 
 def e3(d):
     css = """
-.fondo{inset:0;background:#fef3c7}
-.calendario{left:300px;top:200px;width:480px;height:520px;background:#fff;border-radius:24px;box-shadow:0 14px 0 #e5d9b5}
-.calendario .tope{height:110px;background:#ef4444;border-radius:24px 24px 0 0}
-.hoja{left:300px;top:310px;width:480px;height:410px;background:#fff;border-radius:0 0 24px 24px;display:flex;align-items:center;justify-content:center;font:900 220px Inter;color:#1f2937;transform-origin:50% 0;animation:volar .6s ease-in both}
-@keyframes volar{to{transform:translate(500px,-400px) rotate(40deg);opacity:0}}
-.caracol{left:0;top:1120px;width:220px;height:140px;animation:cruzar {D}s linear both}
-[data-personaje="marta"]{left:300px;top:640px;width:480px;height:840px}
+.fondo{inset:0;background:#fee2e2}
+.burb{left:560px;padding:22px 28px;background:#fff;border-radius:26px;font:900 34px Inter;color:#111827;box-shadow:0 10px 0 rgba(0,0,0,.08);
+  display:flex;gap:16px;align-items:center;animation:bocadillo .35s ease-out both}
+.burb b{width:52px;height:52px;border-radius:50%;background:#ef4444;color:#fff;display:grid;place-items:center;font-size:34px}
+.cel{left:620px;top:780px;transform:rotate(-8deg)}
+[data-personaje="marta"]{left:60px;top:560px;width:500px;height:875px}
 [data-personaje="marta"] .brazo-izq{animation:manoCabezaI .4s ease-out .2s both}
-[data-personaje="marta"] .brazo-der{transform:rotate(-30deg)}
-.piso{left:0;top:1260px;width:1080px;height:660px;background:#e9c98f}"""
-    hojas = "".join(f'<div class="abs hoja" style="{"animation:none" if k == 0 else f"animation-delay:{(6 - k) * .35:.2f}s"}">{30 - k}</div>' for k in range(7))
-    caracol = '<svg class="abs caracol" viewBox="0 0 220 140"><path d="M10 120h190q10 0 6 10H20q-14 0-10-10z" fill="#a3e635"/><circle cx="120" cy="70" r="56" fill="#f59e0b"/><path d="M120 70m-34 0a34 34 0 1 0 68 0a24 24 0 1 0-48 0a14 14 0 1 0 28 0" fill="none" stroke="#b45309" stroke-width="8"/><path d="M40 120q-10-60 10-70" stroke="#a3e635" stroke-width="12" stroke-linecap="round" fill="none"/><circle cx="50" cy="48" r="9" fill="#1f2937"/></svg>'
-    return escena(css, f'''<div class="abs fondo"></div><div class="abs piso"></div>
-<div class="abs calendario"><div class="tope"></div></div>{hojas}
-<div data-personaje="marta"></div>{caracol}''', d)
+[data-personaje="marta"] .brazo-der{animation:brazoArribaD 1.2s ease-in-out .3s infinite}
+.piso{left:0;top:1300px;width:1080px;height:620px;background:#fecaca}"""
+    burbujas = "".join(f'<div class="abs burb" style="top:{180 + k * 130}px;animation-delay:{.2 + k * .3:.1f}s"><b>✕</b>Pedido perdido</div>'
+                       for k in range(4))
+    return escena(css, f'<div class="abs fondo"></div><div class="abs piso"></div>{burbujas}'
+                       f'<div class="abs cel">{celular(220, roto=True)}</div><div data-personaje="marta"></div>', d)
 
 
 def e4(d):
@@ -129,80 +136,83 @@ def e4(d):
 .camara{animation:zoomOut 1.2s ease-out both}
 .fondo{inset:0;background:radial-gradient(circle at 50% 35%,#1a7a5f,#0a2f25)}
 .rayos{left:-460px;top:-500px;width:2000px;height:2000px;background:repeating-conic-gradient(rgba(242,183,5,.12) 0 8deg,transparent 8deg 22deg);animation:girar 18s linear infinite}
-.cel{left:330px;top:150px;width:520px;height:960px;background:#111827;border-radius:64px;padding:26px;animation:subir .6s cubic-bezier(.2,1.3,.5,1) both}
-.pant{width:100%;height:100%;background:#f1f5f9;border-radius:42px;overflow:hidden;position:relative}
-.cab{height:140px;background:#0f5b46;color:#fff;display:flex;align-items:center;gap:18px;padding:0 28px;font:900 34px Inter}
-.ava{width:76px;height:76px;border-radius:50%;background:#f2b705;display:grid;place-items:center;color:#0a2f25;font:900 40px Inter}
-.burb{margin:22px 26px 0;padding:20px 24px;border-radius:26px;font:700 30px/1.25 Inter;max-width:82%;animation:bocadillo .4s ease-out both}
-.ella{background:#fff;color:#111827;border-top-left-radius:6px}
-.yo{background:#d9fdd3;color:#111827;margin-left:auto;border-top-right-radius:6px}
-.check{display:flex;align-items:center;gap:14px;margin:20px 30px 0;font:900 31px Inter;color:#0a2f25;animation:pop .4s ease-out both}
-.check b{width:52px;height:52px;border-radius:50%;background:#16a34a;color:#fff;display:grid;place-items:center;font-size:32px}
-[data-personaje="asesor"]{left:-30px;top:720px;width:400px;height:700px;animation:entrarIzq .6s ease-out .3s both}
+.grande{left:330px;top:110px;animation:subir .6s cubic-bezier(.2,1.3,.5,1) both}
+.cab{height:120px;background:#0f5b46;color:#fff;display:flex;align-items:center;gap:16px;padding:0 24px;font:900 32px Inter}
+.ava{width:70px;height:70px;border-radius:50%;background:#f2b705;display:grid;place-items:center;color:#0a2f25;font:900 38px Inter}
+.cuota{margin:30px 26px 0;padding:26px;border-radius:26px;background:#fff;text-align:center;animation:pop .4s ease-out .8s both}
+.cuota small{display:block;font:700 26px Inter;color:#6b7280}
+.cuota b{display:block;font:900 60px Inter;color:#0f5b46;margin-top:6px}
+.check{display:flex;align-items:center;gap:14px;margin:24px 30px 0;font:900 30px Inter;color:#0a2f25;animation:pop .4s ease-out both}
+.check b{width:50px;height:50px;border-radius:50%;background:#16a34a;color:#fff;display:grid;place-items:center;font-size:30px;flex:none}
+[data-personaje="asesor"]{left:-30px;top:740px;width:400px;height:700px;animation:entrarIzq .6s ease-out .3s both}
 [data-personaje="asesor"] .brazo-der{animation:saludo .5s ease-in-out .9s infinite}
-.moneda{width:110px;height:110px;border-radius:50%;background:#f2b705;box-shadow:inset -12px -12px 0 #c99500;display:grid;place-items:center;font:900 54px Inter;color:#7a5a00;animation:flotar 1.6s ease-in-out infinite}"""
+.moneda{width:110px;height:110px;border-radius:50%;background:#f2b705;box-shadow:inset -12px -12px 0 #c99500;animation:flotar 1.6s ease-in-out infinite}"""
+    contenido = ('<div class="cab"><div class="ava">T</div>Tesauro Créditos</div>'
+                 '<div class="cuota"><small>Tu celular nuevo</small><b>A CUOTAS</b></div>'
+                 '<div class="check" style="animation-delay:1.6s"><b>✓</b>Estrena celular</div>'
+                 '<div class="check" style="animation-delay:2.3s"><b>✓</b>Págalo a cuotas</div>'
+                 '<div class="check" style="animation-delay:3s"><b>✓</b>Asesoría personalizada</div>')
     return escena(css, f'''<div class="camara"><div class="abs fondo"></div><div class="abs rayos"></div>
-<div class="abs moneda" style="left:880px;top:220px"></div><div class="abs moneda" style="left:90px;top:330px;animation-delay:.5s"></div>
-<div class="abs cel"><div class="pant">
-  <div class="cab"><div class="ava">T</div>Tesauro Créditos</div>
-  <div class="burb ella" style="animation-delay:.7s">¡Hola Marta! ¿En qué te podemos ayudar?</div>
-  <div class="burb yo" style="animation-delay:1.4s">Necesito un crédito para mi tienda</div>
-  <div class="check" style="animation-delay:2.1s"><b>✓</b>Asesoría personalizada</div>
-  <div class="check" style="animation-delay:2.7s"><b>✓</b>Trámite sencillo</div>
-  <div class="check" style="animation-delay:3.3s"><b>✓</b>Desde tu celular</div>
-</div></div>
+<div class="abs moneda" style="left:930px;top:240px"></div><div class="abs moneda" style="left:110px;top:330px;animation-delay:.5s"></div>
+<div class="abs grande">{celular(480, "#f1f5f9", contenido=contenido)}</div>
 <div data-personaje="asesor"></div></div>''', d)
 
 
 def e5(d):
     css = """
 .camara{animation:zoomLento {D}s ease-out both}
-[data-personaje="marta"]{left:120px;top:470px;width:520px;height:910px;animation:saltito .8s ease-in-out .2s 3}
+[data-personaje="marta"]{left:20px;top:470px;width:520px;height:910px;animation:saltito .8s ease-in-out .2s 3}
 [data-personaje="marta"] .brazo-izq{animation:brazoArriba 1.6s ease-in-out .2s infinite}
-[data-personaje="marta"] .brazo-der{animation:brazoArribaD 1.6s ease-in-out .2s infinite}
-.brillo{width:80px;height:80px;background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
-.cliente{width:150px;height:260px;border-radius:75px 75px 20px 20px;animation:entrarDer .7s ease-out both}
-.cliente::before{content:"";position:absolute;left:30px;top:-80px;width:90px;height:90px;border-radius:50%;background:inherit;filter:brightness(1.15)}
-.sello{left:640px;top:180px;padding:16px 26px;background:#16a34a;color:#fff;font:900 46px Inter;border-radius:16px;transform:rotate(-8deg);animation:pop .4s ease-out 1s both}"""
-    brillos = "".join(f'<div class="abs brillo" style="left:{690 + (k * 97) % 260}px;top:{360 + (k * 151) % 640}px;animation:chispa 1s ease-in-out {k * .2:.1f}s infinite"></div>' for k in range(6))
-    clientes = "".join(f'<div class="abs cliente" style="left:{560 + k * 150}px;top:{1000 + (k % 2) * 30}px;background:{c};animation-delay:{.4 + k * .25:.2f}s"></div>' for k, c in enumerate(["#3b82f6", "#a855f7", "#f97316"]))
-    return escena(css, f'<div class="camara">{tienda_fondo(False, True)}{brillos}{clientes}<div class="abs sello">¡VENDIENDO!</div><div data-personaje="marta"></div>{confeti(36, semilla=11)}</div>', d)
+.nuevo{left:570px;top:380px;transform:rotate(6deg);animation:pop .5s ease-out both}
+.noti{margin:14px 16px 0;padding:14px 16px;background:#fff;border-radius:18px;font:900 24px Inter;color:#111827;display:flex;gap:12px;align-items:center;animation:bocadillo .3s ease-out both}
+.noti b{width:38px;height:38px;border-radius:50%;background:#16a34a;display:grid;place-items:center;color:#fff;flex:none}
+.brillo{width:80px;height:80px;background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}"""
+    notis = "".join(f'<div class="noti" style="animation-delay:{.4 + k * .3:.1f}s"><b>✓</b>¡Nuevo pedido!</div>' for k in range(5))
+    brillos = "".join(f'<div class="abs brillo" style="left:{540 + (k * 113) % 440}px;top:{330 + (k * 197) % 800}px;'
+                      f'animation:chispa 1s ease-in-out {k * .2:.1f}s infinite"></div>' for k in range(6))
+    contenido = f'<div style="padding-top:60px">{notis}</div>'
+    return escena(css, f'<div class="camara">{tienda_fondo()}{brillos}<div class="abs nuevo">{celular(380, "#22c55e", contenido=contenido)}</div>'
+                       f'<div data-personaje="marta"></div>{confeti(36, semilla=11)}</div>', d)
 
 
 def e6(d):
     css = """
 .fondo{inset:0;background:linear-gradient(#0f5b46,#0a2f25)}
 .rayos{left:-460px;top:-300px;width:2000px;height:2000px;background:repeating-conic-gradient(rgba(242,183,5,.10) 0 8deg,transparent 8deg 22deg);animation:girar 20s linear infinite}
-.moneda{left:290px;top:170px;width:500px;height:500px;border-radius:50%;background:#f2b705;box-shadow:inset -34px -34px 0 #c99500,0 30px 0 rgba(0,0,0,.25);display:grid;place-items:center;font:900 300px Inter;color:#7a5a00;animation:pop .6s ease-out both,flotar 2s ease-in-out .6s infinite}
-.nombre{left:0;width:1080px;top:740px;text-align:center;font:900 112px/1 Inter;color:#fff;letter-spacing:-2px;animation:subir .5s ease-out .3s both}
+.cel{left:390px;top:110px;animation:pop .6s ease-out both,flotar 2s ease-in-out .6s infinite}
+.moneda{left:610px;top:420px;width:220px;height:220px;border-radius:50%;background:#f2b705;box-shadow:inset -18px -18px 0 #c99500,0 16px 0 rgba(0,0,0,.25);
+  display:grid;place-items:center;font:900 130px Inter;color:#7a5a00;animation:pop .5s ease-out .4s both}
+.nombre{left:0;width:1080px;top:760px;text-align:center;font:900 108px/1 Inter;color:#fff;letter-spacing:-2px;animation:subir .5s ease-out .3s both}
 .nombre span{color:#f2b705;display:block}
-.boton{left:190px;top:1020px;width:700px;height:120px;border-radius:60px;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;gap:20px;font:900 46px Inter;animation:pop .5s ease-out .8s both,latir 1.2s ease-in-out 1.4s infinite}
+.lema{left:0;width:1080px;top:1000px;text-align:center;font:900 48px Inter;color:#d1fae5;animation:aparecer .4s ease-out .6s both}
+.boton{left:190px;top:1100px;width:700px;height:120px;border-radius:60px;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;
+  gap:20px;font:900 46px Inter;animation:pop .5s ease-out .8s both,latir 1.2s ease-in-out 1.4s infinite}
 .legal{left:0;width:1080px;top:1800px;text-align:center;color:#cfe7dd;font:700 30px Inter}"""
-    wa = '<svg width="70" height="70" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg>'
     return escena(css, f'''<div class="abs fondo"></div><div class="abs rayos"></div>
-<div class="abs moneda">T</div>
+<div class="abs cel">{celular(280, "#60a5fa")}</div><div class="abs moneda">T</div>
 <div class="abs nombre">TESAURO<span>CRÉDITOS</span></div>
-<div class="abs boton">{wa}Escríbenos</div>
+<div class="abs lema">Celulares a cuotas</div>
+<div class="abs boton">{WA}Escríbenos</div>
 <div class="abs legal">Crédito sujeto a estudio y aprobación.</div>''', d)
 
 
 ESCENAS = [e1, e2, e3, e4, e5, e6]
 
-PUBLICACION = """# Tesauro Créditos · A Marta se le dañó la nevera en diciembre
+PUBLICACION = """# Tesauro Créditos · A Marta se le rompió el celular con el que vende
 
 ## Instagram / Facebook
-¿Te ha pasado que justo cuando más vendes, algo se daña? 😩❄️
-A Marta le pasó con la nevera de su tienda en plena temporada.
-En Tesauro Créditos te asesoramos paso a paso, con un trámite sencillo desde tu celular. 📲
+Se te cae el celular, se quiebra la pantalla… y con él se van tus pedidos 😩📱
+A Marta le pasó: vendía todo por WhatsApp y no tenía cómo pagar uno nuevo de contado.
+Con Tesauro Créditos estrenas celular y lo pagas a cuotas, con asesoría personalizada. 💚
 
 👉 Escríbenos y recibe asesoría sin compromiso.
-¿Qué harías tú si se te daña algo en tu negocio? Te leemos 👇
+¿Cuántos días aguantarías sin celular? Te leemos 👇
 
 *Crédito sujeto a estudio y aprobación.*
 
 ## TikTok
-Se le dañó la nevera en diciembre 😱 y así lo resolvió #TesauroCreditos #emprendedores
+Se le rompió el celular con el que vende 😱 y así estrenó uno a cuotas #TesauroCreditos #celulares
 
 ## Hashtags
-#TesauroCreditos #creditos #emprendedores #tiendadebarrio #negocios #colombia #emprender #finanzaspersonales #pymes #diciembre
+#TesauroCreditos #celularesacuotas #celulares #creditos #estrenacelular #emprendedores #ventasporwhatsapp #colombia #smartphone #tecnologia
 """
