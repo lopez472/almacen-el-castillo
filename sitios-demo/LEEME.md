@@ -7,26 +7,30 @@ Dos tiendas en línea completas para mostrar a clientes o adaptar:
 | **Alma Urbana** (ropa) | `ropa/` | `publicar/ropa/index.html` |
 | **Torque Moto** (accesorios de moto) | `motos/` | `publicar/motos/index.html` |
 
-## Qué incluye cada una
-- **Venta:** catálogo con búsqueda, filtros y orden; ficha de producto con colores y tallas u opciones, y botón de pregunta por WhatsApp.
-- **Compra:** carrito con barra de envío gratis y pedido completo por WhatsApp (productos, total, datos de entrega y forma de pago).
-- **Confianza:**
-  - medios de pago colombianos (contraentrega, Nequi, Daviplata, PSE, tarjeta);
-  - envíos, cambios y garantía;
-  - preguntas frecuentes, incluido el derecho de retracto de la Ley 1480;
-  - reseñas;
-  - ubicación con botón «Cómo llegar» y horario.
-- **Legal:** política de datos (Ley 1581), términos y enlace a la SIC.
-- **SEO:** título, descripción, Open Graph y datos estructurados para Google (ClothingStore y AutoPartsStore).
-- **Diseño:** adaptado a celular, modo oscuro y botón flotante de WhatsApp. La bolsa o el carrito se recuerdan en el navegador.
-- **Ropa:** guía de tallas, favoritos y suscripción al club con cupón.
-- **Motos:** buscador «¿Qué moto tienes?» por marca, modelo y año, compatibilidad por producto, certificación de cascos, calculadora de talla de casco, taller con servicios e instalación gratis.
+## Cómo están hechas
+Las dos usan **el mismo formato de la tienda de Almacén El Castillo**, en blanco y negro:
+- franja de mensaje arriba;
+- encabezado con me gusta, logo en el centro, buscador y carrito;
+- categorías en botones redondos;
+- recuadro **«¿Cuánto quieres gastar?»** con combo sugerido;
+- tarjetas con botón «Agregar»;
+- detalle con galería por color, tallas y **«Arma tu combo»**;
+- panel de carrito y me gusta;
+- botón flotante **«Pedir ($total)»** que envía el pedido por WhatsApp;
+- pie con reseñas, «Compra fácil y segura», «Visítanos», «Cómo llegar» y «Escríbenos».
+
+Extras:
+- **Ropa:** tallas con agotadas y guía de tallas.
+- **Motos:** recuadro «¿Qué moto tienes?» con compatibilidad por producto y tabla de tallas de casco.
+
+## Archivos
+- `plantilla/tienda.html`: diseño y funciones comunes (un solo lugar para cambiar el estilo de las dos).
+- `plantilla/ropa.js` y `plantilla/motos.js`: datos de cada tienda (productos, precios, contacto, reseñas).
+- `python3 construir.py`: genera `ropa/index.html`, `motos/index.html` y la versión para publicar en `publicar/`.
 
 ## Para adaptarla a un cliente real
-1. Cambia el número de WhatsApp (`const WA = ...` y los enlaces `wa.me`), la dirección, el horario, el NIT y el correo.
-2. Edita la lista de productos `const P = [...]` (nombre, precio, colores, tallas).
-3. Reemplaza las ilustraciones por fotos reales de los productos.
-4. Reemplaza las reseñas de ejemplo por reseñas reales de clientes.
-5. Ejecuta `python3 empaquetar.py` y sube la carpeta `publicar/<tienda>` a Netlify (arrastrar y soltar en app.netlify.com/drop).
+1. En `plantilla/<tienda>.js`, cambia el nombre, la franja, el WhatsApp, la dirección, el horario, los productos y las reseñas.
+2. Reemplaza las ilustraciones por fotos reales de los productos.
+3. Ejecuta `python3 construir.py` y sube `publicar/<tienda>` a Netlify (arrastrar y soltar en app.netlify.com/drop).
 
 Todo el contenido (productos, precios, contactos y reseñas) es de ejemplo.

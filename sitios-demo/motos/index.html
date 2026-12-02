@@ -1,355 +1,237 @@
-<title>Torque Moto Accesorios</title>
+<title>Torque Moto · Cascos, protección y accesorios para tu moto</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Torque Moto: cascos certificados, chaquetas, guantes, intercomunicadores y repuestos para tu moto. Busca por marca y modelo. Envíos a toda Colombia y pago contraentrega.">
-<meta property="og:title" content="Torque Moto · Accesorios y protección para motociclistas">
-<meta property="og:description" content="Cascos DOT y ECE 22.06, protección, luces y accesorios compatibles con tu moto. Instalación en taller y envíos a toda Colombia.">
+<meta name="description" content="Cascos certificados, chaquetas, guantes, intercomunicadores, luces y repuestos. Busca por tu moto, instalación gratis y envíos a toda Colombia.">
+<meta property="og:title" content="Torque Moto · Cascos, protección y accesorios para tu moto">
+<meta property="og:description" content="Cascos certificados, chaquetas, guantes, intercomunicadores, luces y repuestos. Busca por tu moto, instalación gratis y envíos a toda Colombia.">
 <meta property="og:type" content="website">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800&family=Barlow:wght@400;500;700&display=swap" rel="stylesheet">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"AutoPartsStore","name":"Torque Moto Accesorios","description":"Accesorios, protección y repuestos para motociclistas","telephone":"+57 310 555 0145","priceRange":"$$","currenciesAccepted":"COP","paymentAccepted":"Efectivo, Nequi, Daviplata, PSE, Tarjeta de crédito, Addi","address":{"@type":"PostalAddress","streetAddress":"Carrera 30 # 12-40","addressLocality":"Bogotá","addressRegion":"Cundinamarca","addressCountry":"CO"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"18:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"08:00","closes":"16:00"}]}
-</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "AutoPartsStore", "name": "Torque Moto Accesorios", "telephone": "+57 310 555 0145", "priceRange": "$$", "currenciesAccepted": "COP", "address": {"@type": "PostalAddress", "streetAddress": "Carrera 30 # 12-40", "addressLocality": "Bogotá", "addressRegion": "Cundinamarca", "addressCountry": "CO"}}</script>
 <style>
-/* VOICE occasion: taller y pista, directo y con energía
-   IDEA librea de carreras: números de placa, franjas a cuadros y la ficha técnica de un repuesto
-   PICTURE moto naked ilustrada de perfil con casco y luces encendidas sobre asfalto
-   COLOUR blanco, asfalto #16181b, rojo carrera #e10600 dominante, amarillo seguridad #ffd400 acento
-   TYPE Barlow Condensed 800 (titulares, estilo dorsal) + Barlow (texto)
-   LAYOUT laptop: banda roja a sangre con título a la izquierda y moto a la derecha; buscador por moto debajo; teléfono: título, moto, buscador */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1012);--ink:light-dark(#16181b,#f2f3f5);--sub:light-dark(#5a5f68,#a8adb6);--ro:light-dark(#e10600,#ff2a1f);--ro2:light-dark(#fff0ef,#2a1110);--as:#16181b;--am:#ffd400;--panel:light-dark(#f4f5f7,#1a1c20);--borde:light-dark(#e2e4e8,#2c2f35);--ok:#13a05a}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+/* VOICE everyday: tienda de barrio en línea, cercana y fácil de usar desde el celular
+   IDEA la misma tienda de Almacén El Castillo (franja, logo al centro, combos y pedido por WhatsApp), en blanco y negro
+   PICTURE las fotos de producto en tarjetas grandes; cada producto se dibuja en el color que elijas
+   COLOUR fondo blanco #fff, todo lo demás negro #000, grises #f4f4f4 y #6b6b6b de apoyo
+   TYPE letra del sistema, logo en mayúsculas espaciadas
+   LAYOUT franja, encabezado de tres partes, categorías en fila, recuadro de presupuesto, grilla de 2 (celular) o 4 columnas */
+:root{color-scheme:light;--marca:#000;--marca-claro:#f4f4f4;--texto:#000;--gris:#6b6b6b;--gris-claro:#f4f4f4;--borde:#e6e6e6;--blanco:#fff}
+*{box-sizing:border-box;margin:0;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:800;line-height:1;letter-spacing:-.01em;margin:0;text-transform:uppercase}
-h2{font-size:clamp(34px,4.6vw,52px)}
-a{color:inherit}
-button{font:inherit;cursor:pointer}
-.in{max-width:1240px;margin:0 auto}
-.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--as);z-index:30}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--as);color:#fff;padding:10px max(5vw,16px)}
-.barra{display:flex;align-items:center;gap:14px}
-.logo{font:italic 800 28px/1 "Barlow Condensed",sans-serif;text-decoration:none;text-transform:uppercase;white-space:nowrap;display:flex;align-items:center;gap:8px;color:#fff}
-.logo i{display:inline-block;width:26px;height:26px;background:conic-gradient(#fff 0 25%,#16181b 0 50%,#fff 0 75%,#16181b 0) 0 0/13px 13px;border:2px solid #fff;transform:skewX(-12deg)}
-.logo b{color:var(--am)}
-nav.menu{display:flex;gap:20px;margin-left:14px}
-nav.menu a{text-decoration:none;font-weight:500;color:#c9ccd2}
-nav.menu a:hover{color:#fff}
-.buscador{flex:1;display:flex;max-width:330px;margin-left:auto}
-.buscador input{width:100%;font:inherit;font-size:16px;padding:9px 14px;border:0;border-radius:6px;background:#2a2d33;color:#fff}
-.icono{border:0;background:var(--ro);color:#fff;border-radius:6px;height:42px;padding:0 14px;display:flex;align-items:center;gap:8px;font-weight:700}
-.icono .n{background:var(--am);color:#16181b;border-radius:4px;min-width:22px;height:22px;display:grid;place-items:center;font-size:13px}
-.aviso-top{background:var(--am);color:#16181b;text-align:center;font-size:14px;font-weight:700;padding:7px 16px}
-/* héroe */
-.hero{background:var(--ro);color:#fff;position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;right:0;top:0;width:60px;height:100%;background:conic-gradient(#fff 0 25%,transparent 0 50%,#fff 0 75%,transparent 0) 0 0/30px 30px;opacity:.9}
-.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:center;position:relative;z-index:1}
-.hero h1{font-size:clamp(46px,6.6vw,92px)}
-.hero h1 span{display:block;font-style:italic}
-.hero p{font-size:19px;max-width:30em;margin:16px 0 24px}
-.cta{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:6px;padding:14px 24px;font-weight:700;font-size:17px;text-decoration:none;min-height:48px;text-transform:uppercase;letter-spacing:.02em}
-.cta.claro{background:#fff;color:#16181b}
-.cta.oscuro{background:var(--as);color:#fff}
-.cta.ro{background:var(--ro);color:#fff}
-.botones{display:flex;flex-wrap:wrap;gap:12px}
-.datos{display:flex;flex-wrap:wrap;gap:22px;margin-top:26px}
-.datos b{display:block;font:800 34px/1 "Barlow Condensed",sans-serif}
-.datos span{font-size:14px;opacity:.9}
-.moto{position:relative;height:clamp(280px,34vw,450px)}
-.moto svg{position:absolute;inset:0;width:100%;height:100%}
-/* buscador por moto */
-.mimoto{background:var(--as);color:#fff}
-.mimoto .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr);gap:24px;align-items:center}
-.mimoto h2{font-size:clamp(28px,3.4vw,40px)}
-.mimoto p{color:#b9bdc5;margin:6px 0 0}
-.selector{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:10px}
-.selector select{font:inherit;font-size:16px;padding:13px 12px;border-radius:6px;border:0;background:#fff;color:#16181b;min-height:48px}
-.placa{display:inline-flex;align-items:center;gap:10px;margin-top:12px;background:var(--am);color:#16181b;border:3px solid #16181b;border-radius:6px;padding:4px 12px;font:800 20px "Barlow Condensed",sans-serif;text-transform:uppercase}
-.placa button{border:0;background:none;font:700 14px Barlow,sans-serif;text-decoration:underline;color:#16181b;padding:0}
-/* beneficios */
-.beneficios{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.beneficio{display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:8px;background:var(--panel);border-left:5px solid var(--ro)}
-.beneficio svg{flex:none;width:32px;height:32px;color:var(--ro)}
-.beneficio b{display:block}
-.beneficio span{color:var(--sub);font-size:14px}
-/* categorías */
-.cab{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px}
-.cab p{color:var(--sub);margin:6px 0 0}
-.cats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:22px}
-.cat{border:2px solid var(--borde);border-radius:8px;background:var(--bg);color:var(--ink);padding:14px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:700}
-.cat:hover,.cat[aria-pressed=true]{border-color:var(--ro);background:var(--ro2)}
-.cat svg{width:70px;height:70px}
-/* catálogo */
-.filtros{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 18px;align-items:center}
-.chip{border:2px solid var(--borde);background:var(--bg);color:var(--ink);border-radius:6px;padding:7px 14px;font-weight:700;min-height:40px}
-.chip[aria-pressed=true]{background:var(--as);color:#fff;border-color:var(--as)}
-.filtros select{font:inherit;font-size:16px;padding:8px 12px;border-radius:6px;border:2px solid var(--borde);background:var(--bg);color:var(--ink);margin-left:auto;min-height:40px}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.prod{position:relative;display:flex;flex-direction:column;border:2px solid var(--borde);border-radius:10px;overflow:hidden;background:var(--bg)}
-.prod:hover{border-color:var(--ink)}
-.foto{position:relative;aspect-ratio:1;display:grid;place-items:center;border:0;padding:0;width:100%;background:var(--panel);overflow:hidden}
-.foto svg{width:74%;height:auto;transition:transform .35s}
-.prod:hover .foto svg{transform:scale(1.06)}
-.tag{position:absolute;top:10px;left:10px;background:var(--as);color:#fff;font:800 14px "Barlow Condensed",sans-serif;text-transform:uppercase;padding:3px 9px;border-radius:4px}
-.tag.oferta{background:var(--ro)}
-.cert{position:absolute;bottom:10px;left:10px;background:var(--am);color:#16181b;font-weight:700;font-size:12px;padding:2px 8px;border-radius:4px}
-.info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
-.info small{color:var(--sub);font-weight:500}
-.prod h3{font:700 16px/1.3 Barlow,sans-serif;text-transform:none;margin:0}
-.precio{display:flex;gap:8px;align-items:baseline;white-space:nowrap;margin-top:auto}
-.precio b{font:800 24px "Barlow Condensed",sans-serif}
-.precio s{color:var(--sub);font-size:14px}
-.compat{font-size:13px;font-weight:700;color:var(--ok)}
-.compat.no{color:var(--sub)}
-.vacio{grid-column:1/-1;text-align:center;color:var(--sub);padding:50px 0}
-/* taller */
-.taller{background:var(--ro2)}
-.taller .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
-.servicios{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.serv{background:var(--bg);border-radius:8px;padding:16px;border:2px solid var(--borde)}
-.serv b{font:800 22px "Barlow Condensed",sans-serif;text-transform:uppercase;display:block}
-.serv span{color:var(--sub);font-size:15px}
-.serv em{font-style:normal;font-weight:700;color:var(--ro);display:block;margin-top:4px}
-/* tallas casco */
-.casco-guia{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:center}
-.medir{background:var(--panel);border-radius:10px;padding:16px;display:grid;place-items:center}
-.medir svg{width:100%;max-width:320px;height:auto}
-.tabla{overflow-x:auto}
-table{border-collapse:collapse;width:100%}
-th,td{padding:9px 10px;border-bottom:1px solid var(--borde);text-align:left;white-space:nowrap}
-th{font:800 17px "Barlow Condensed",sans-serif;text-transform:uppercase}
-.calc{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
-.calc input{font:inherit;font-size:16px;width:120px;padding:11px 12px;border-radius:6px;border:2px solid var(--borde);background:var(--bg);color:var(--ink)}
-.resultado{font-weight:700}
-/* faq + ubicación */
-.dos{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px}
-details{border-bottom:1px solid var(--borde);padding:14px 0}
-summary{font-weight:700;cursor:pointer;font-size:17px}
-details p{color:var(--sub);margin:8px 0 0}
-.tienda{background:var(--as);color:#fff;border-radius:10px;padding:24px}
-.tienda dl{margin:14px 0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
-.tienda dt{font-weight:700}
-.tienda dd{margin:0;color:#c9ccd2}
-.mapa{height:150px;border-radius:8px;margin-bottom:14px;overflow:hidden}
-.resenas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
-.resena{background:var(--panel);border-radius:10px;padding:20px;border-top:4px solid var(--am)}
-.estrellas{color:#e9a400;letter-spacing:2px;font-size:18px}
-.resena p{margin:8px 0 12px}
-.resena small{color:var(--sub)}
-footer{background:#0b0c0e;color:#c9ccd2;font-size:15px}
-footer .in{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:24px}
-footer h4{color:#fff;margin:0 0 10px;font:800 18px "Barlow Condensed",sans-serif;text-transform:uppercase}
-footer a{display:block;color:#c9ccd2;text-decoration:none;padding:3px 0}
-footer a:hover{color:#fff}
-.pagos{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.pagos span{background:#1d2025;border-radius:4px;padding:4px 8px;font-size:13px}
-.legal{border-top:1px solid #1d2025;margin-top:26px;padding-top:16px;font-size:13px;color:#8e939c;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
-.wa{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:25;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.3)}
-.wa svg{width:32px;height:32px}
-/* paneles */
-.capa{position:fixed;inset:0;background:rgba(5,6,8,.6);z-index:40}
-.panel{position:fixed;z-index:41;background:var(--bg);color:var(--ink);overflow:auto}
-.carrito{top:0;right:0;bottom:0;width:min(440px,100%);padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column}
-.modal{left:50%;top:50%;transform:translate(-50%,-50%);width:min(920px,calc(100% - 24px));max-height:calc(100% - 24px);border-radius:12px;padding:22px}
-.cerrar{border:0;background:var(--panel);color:var(--ink);width:40px;height:40px;border-radius:6px;font-size:20px;margin-left:auto;display:grid;place-items:center}
-.ficha{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
-.ficha .foto{border-radius:10px}
-.opciones{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
-.op{min-width:48px;height:44px;padding:0 12px;border-radius:6px;border:2px solid var(--borde);background:var(--bg);color:var(--ink);font-weight:700}
-.op[aria-pressed=true]{background:var(--as);color:#fff;border-color:var(--as)}
-.color{width:36px;height:36px;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 2px var(--borde)}
-.color[aria-pressed=true]{box-shadow:0 0 0 3px var(--ro)}
-.specs{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:15px;margin:10px 0}
-.specs dt{font-weight:700}
-.specs dd{margin:0;color:var(--sub)}
-.cant{display:inline-flex;align-items:center;border:2px solid var(--borde);border-radius:6px}
-.cant button{border:0;background:none;color:var(--ink);width:40px;height:40px;font-size:18px}
-.item{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--borde)}
-.item .mini{width:64px;height:64px;border-radius:8px;display:grid;place-items:center;background:var(--panel)}
-.item .mini svg{width:76%}
-.item small{color:var(--sub)}
-.quitar{border:0;background:none;color:var(--sub);text-decoration:underline;font-size:13px;padding:0}
-.meta-envio{background:var(--panel);border-radius:8px;padding:12px;margin:14px 0;font-size:14px}
-.meta-envio .bar{height:8px;background:var(--borde);border-radius:9px;margin-top:8px;overflow:hidden}
-.meta-envio .bar i{display:block;height:100%;background:var(--ro)}
-.form label{display:block;font-weight:700;font-size:14px;margin:10px 0 4px}
-.form input,.form select{width:100%;font:inherit;font-size:16px;padding:11px 12px;border-radius:6px;border:2px solid var(--borde);background:var(--bg);color:var(--ink)}
-.chk{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:15px}
-.chk input{width:20px;height:20px}
-.total{display:flex;justify-content:space-between;font-size:18px;margin:6px 0}
-.nota{font-size:13px;color:var(--sub)}
-:focus-visible{outline:3px solid var(--am);outline-offset:2px}
-@media (max-width:1020px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}nav.menu{display:none}.cats{grid-template-columns:repeat(3,minmax(0,1fr))}footer .in{grid-template-columns:1fr 1fr}}
-@media (max-width:780px){.hero .in,.mimoto .in,.taller .in,.casco-guia,.dos,.ficha{grid-template-columns:1fr}.selector{grid-template-columns:1fr 1fr}.beneficios{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.resenas{grid-template-columns:1fr}.buscador{display:none}.moto{height:240px}.filtros select{margin-left:0}.hero::after{width:24px;background-size:12px 12px}}
-@media (max-width:780px){.hero .texto{display:contents}.hero h1{order:1}.hero .moto{order:2;margin:-6px 0 -10px}.hero p{order:3;margin:0}.hero .botones{order:4}.hero .datos{order:5;margin-top:4px}}
-@media (max-width:420px){.icono .txt{display:none}.hero h1{font-size:44px}.hero p{font-size:17px}.servicios{grid-template-columns:1fr}.selector{grid-template-columns:1fr}.datos b{font-size:28px}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--blanco);color:var(--texto);line-height:1.4;font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:var(--marca);color:var(--blanco);padding:.7rem 1rem;border-radius:8px}
+button.sec{background:var(--gris-claro);color:var(--texto)}
+input,select{width:100%;padding:.7rem;border:1px solid #cfcfcf;border-radius:8px;background:var(--blanco);font-size:16px}
+:focus-visible{outline:2px solid var(--marca);outline-offset:2px}
+h2,h3{color:var(--texto)}
+.franja{background:var(--marca);color:var(--blanco);text-align:center;font-size:.85rem;font-weight:600;padding:.5rem max(1rem,env(safe-area-inset-left,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--blanco);z-index:30}
+.encabezado{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--blanco);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:.4rem max(.75rem,env(safe-area-inset-left,0px));border-bottom:2px solid var(--texto)}
+.lado{display:flex;gap:.25rem}
+.derecha{justify-content:flex-end}
+.logo{text-decoration:none;color:var(--texto);text-align:center;line-height:1;padding:.35rem 0}
+.logo b{display:block;font-size:clamp(1.25rem,4vw,1.6rem);font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+.logo small{display:block;font-size:.62rem;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--gris);margin-top:.25rem}
+button.icono{background:transparent;color:var(--texto);padding:.55rem;border-radius:999px;position:relative;display:inline-flex;align-items:center;justify-content:center;line-height:0}
+button.icono:hover,button.icono.on{background:var(--gris-claro)}
+.globo{position:absolute;top:0;right:0;background:var(--marca);color:var(--blanco);font-size:.7rem;font-weight:700;min-width:18px;height:18px;line-height:18px;border-radius:999px;padding:0 4px;border:2px solid var(--blanco)}
+.buscador{position:sticky;top:calc(env(safe-area-inset-top,0px) + 68px);z-index:9;display:flex;align-items:center;gap:.5rem;background:var(--blanco);padding:.5rem max(1rem,env(safe-area-inset-left,0px));border-bottom:1px solid var(--borde)}
+.buscador input{border:2px solid var(--marca)}
+.contenedor{max-width:1100px;margin:0 auto;padding:0 max(1rem,env(safe-area-inset-left,0px)) 2rem}
+.cats{display:flex;gap:.5rem;overflow-x:auto;padding:.9rem 0;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;white-space:nowrap;background:var(--gris-claro);color:var(--texto);border-radius:999px;padding:.5rem .95rem;font-weight:600}
+.cats button.on{background:var(--marca);color:var(--blanco)}
+.suave{color:var(--gris);font-size:.88rem}
+.resultado{margin-bottom:.6rem}
+.vacio{padding:2rem 0;color:var(--gris);text-align:center}
+/* recuadros (presupuesto y mi moto) */
+.presupuesto{background:var(--gris-claro);border-radius:14px;padding:1rem;margin-bottom:1rem;display:flex;flex-direction:column;gap:.6rem}
+.presupuesto h2{font-size:1.2rem}
+.campo-dinero{display:flex;align-items:center;gap:.4rem;background:var(--blanco);border:2px solid var(--marca);border-radius:10px;padding:0 .7rem;font-weight:700;font-size:1.1rem}
+.campo-dinero input{border:0;padding:.7rem 0;font-size:1.1rem;font-weight:700}
+.campo-dinero input:focus{outline:none}
+.campo-dinero .enlace{font-size:.85rem;font-weight:400;color:var(--gris)}
+.selector{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:.5rem}
+.selector select{border:2px solid var(--marca);font-weight:600}
+.placa{display:inline-flex;align-items:center;gap:.6rem;background:var(--marca);color:var(--blanco);border-radius:8px;padding:.45rem .8rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:.9rem;align-self:flex-start}
+.placa button{background:none;padding:0;color:var(--blanco);text-decoration:underline;font-size:.8rem;font-weight:500;text-transform:none}
+.subtitulo{font-size:1rem;margin-top:.3rem}
+.fila-scroll{display:flex;gap:.6rem;overflow-x:auto;padding-bottom:.3rem;scroll-snap-type:x mandatory}
+.fila-scroll>*{scroll-snap-align:start}
+.mini-tarjeta{flex:none;width:130px;background:var(--blanco);color:var(--texto);padding:.4rem;border-radius:10px;display:flex;flex-direction:column;gap:.25rem;text-align:left;font-size:.85rem}
+.mini-tarjeta .dib{aspect-ratio:1;border-radius:8px;background:var(--gris-claro);display:grid;place-items:center}
+.mini-tarjeta .dib svg{width:78%}
+.mini-tarjeta .nombre{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.combo{background:var(--blanco);border:1px solid var(--borde);border-radius:12px;padding:.8rem;display:flex;flex-direction:column;gap:.5rem}
+.combo h3{font-size:1rem}
+.combo-item{display:flex;align-items:center;gap:.6rem;font-size:.9rem}
+.combo-item .dib{width:44px;height:44px;border-radius:8px;flex:none;background:var(--gris-claro);display:grid;place-items:center}
+.combo-item .dib svg{width:80%}
+.combo-item>:nth-child(2){flex:1}
+/* productos */
+.grilla{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+@media(min-width:700px){.grilla{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tarjeta{border:1px solid var(--borde);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;position:relative;background:var(--blanco)}
+.tarjeta .foto{padding:0;background:var(--gris-claro);border-radius:0;position:relative;display:grid;place-items:center;width:100%;aspect-ratio:1}
+.tarjeta .foto svg{width:76%;height:auto;transition:transform .3s}
+.tarjeta:hover .foto svg{transform:scale(1.05)}
+.contador{position:absolute;bottom:.4rem;right:.4rem;background:rgba(0,0,0,.75);color:var(--blanco);font-size:.7rem;padding:.15rem .45rem;border-radius:999px}
+.tarjeta .info{padding:.6rem;display:flex;flex-direction:column;gap:.3rem;flex:1}
+.tarjeta h3{font-size:.95rem;font-weight:600}
+.precio{font-weight:800;color:var(--texto);white-space:nowrap}
+.precio.grande{font-size:1.3rem}
+.tachado{color:var(--gris);text-decoration:line-through;font-weight:400;margin-left:.4rem;font-size:.85rem}
+.etiqueta{position:absolute;top:.5rem;left:.5rem;z-index:1;background:var(--marca);color:var(--blanco);font-size:.75rem;font-weight:700;padding:.2rem .5rem;border-radius:6px}
+.compat{font-size:.8rem;font-weight:700}
+.compat.no{color:var(--gris);font-weight:500}
+.tarjeta .principal{margin-top:auto}
+button.icono.corazon.flotante{position:absolute;top:.4rem;right:.4rem;z-index:1;background:rgba(255,255,255,.92);box-shadow:0 1px 4px rgba(0,0,0,.15)}
+button.enlace{background:none;color:inherit;padding:0;text-align:left;border-radius:0;text-decoration:underline;text-decoration-color:transparent}
+button.enlace:hover{text-decoration-color:currentColor}
+button.enlace.titulo{font-weight:600}
+button.principal{background:var(--marca);color:var(--blanco);font-weight:700}
+button.principal.chico{padding:.45rem .7rem;font-size:.85rem}
+button.secundario{background:var(--blanco);color:var(--texto);border:2px solid var(--marca);font-weight:700;width:100%}
+/* ventanas */
+.fondo{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.5)}
+.panel{position:fixed;inset:0 0 0 auto;width:min(420px,100%);background:var(--blanco);padding:1rem 1rem calc(1rem + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:.6rem;box-shadow:-4px 0 20px rgba(0,0,0,.25);overflow:auto}
+.linea{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.5rem 0;border-bottom:1px solid var(--borde)}
+.linea.sin-borde{border-bottom:0}
+.item{display:flex;gap:.6rem;align-items:center;padding:.5rem 0;border-bottom:1px solid var(--borde)}
+.item .dib{width:56px;height:56px;border-radius:8px;flex:none;background:var(--gris-claro);display:grid;place-items:center}
+.item .dib svg{width:80%}
+.item-texto{flex:1;display:flex;flex-direction:column;gap:.1rem;font-size:.92rem;min-width:0}
+.item-acciones{display:flex;align-items:center;gap:.2rem}
+.cant{display:flex;gap:.4rem;align-items:center;font-weight:700}
+.cant button{padding:.3rem .7rem}
+.resumen{display:flex;flex-direction:column;gap:.6rem;margin-top:.4rem}
+.vaciar{align-self:center;color:var(--gris);font-size:.85rem}
+.btn-wa{display:flex;gap:.5rem;align-items:center;justify-content:center;background:var(--marca);color:var(--blanco);padding:.9rem;border-radius:10px;text-decoration:none;font-weight:700}
+.wa{position:fixed;right:calc(1rem + env(safe-area-inset-right,0px));bottom:calc(1.2rem + env(safe-area-inset-bottom,0px));z-index:15;display:flex;gap:.45rem;align-items:center;background:var(--marca);color:var(--blanco);padding:.8rem 1.1rem;border-radius:999px;text-decoration:none;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.35);border:2px solid var(--blanco)}
+.aviso{position:fixed;left:50%;bottom:calc(5.5rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:30;background:var(--marca);color:var(--blanco);padding:.6rem 1rem;border-radius:999px;font-size:.88rem;max-width:calc(100% - 2rem);text-align:center}
+.detalle{position:fixed;inset:auto 0 0 0;max-height:94vh;overflow:auto;background:var(--blanco);border-radius:18px 18px 0 0;padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(min-width:760px){.detalle{inset:50% auto auto 50%;transform:translate(-50%,-50%);width:min(560px,92vw);max-height:92vh;border-radius:18px}}
+.detalle button.cerrar{position:absolute;top:.6rem;right:.6rem;z-index:3;background:rgba(255,255,255,.92)}
+.galeria{position:relative}
+.carrusel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.carrusel::-webkit-scrollbar{display:none}
+.carrusel .lamina{flex:none;width:100%;aspect-ratio:1.15;background:var(--gris-claro);display:grid;place-items:center;scroll-snap-align:start}
+.carrusel .lamina svg{width:62%;height:auto}
+.galeria button.flecha{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.92)}
+.flecha.izq{left:.5rem}.flecha.der{right:.5rem}
+.puntos{position:absolute;bottom:.6rem;left:0;right:0;display:flex;justify-content:center;gap:.3rem}
+.puntos span{width:7px;height:7px;border-radius:999px;background:rgba(0,0,0,.2)}
+.puntos span.on{background:var(--marca)}
+.detalle-info{padding:1rem;display:flex;flex-direction:column;gap:.7rem}
+.detalle-info h2{font-size:1.2rem}
+.fila{display:flex;gap:.5rem;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:.4rem;background:var(--blanco);color:var(--texto);border:2px solid var(--borde);border-radius:999px;padding:.3rem .8rem .3rem .3rem}
+.chip .punto{width:26px;height:26px;border-radius:999px;border:1px solid #cfcfcf}
+.chip.on{border-color:var(--marca);font-weight:700}
+.chip.op{padding:.45rem .9rem;min-width:48px;justify-content:center;font-weight:700}
+.chip.op.on{background:var(--marca);color:var(--blanco)}
+.chip:disabled{opacity:.35;text-decoration:line-through;cursor:default}
+details{border-top:1px solid var(--borde);padding-top:.6rem}
+summary{cursor:pointer;font-weight:700}
+.tabla{overflow-x:auto;margin-top:.5rem}
+.tabla table{border-collapse:collapse;width:100%;font-size:.88rem}
+.tabla th,.tabla td{padding:.35rem .5rem;border-bottom:1px solid var(--borde);text-align:center;white-space:nowrap}
+.alerta{font-size:.85rem;font-weight:700}
+/* pie */
+.pie{background:var(--gris-claro);padding:1.5rem max(1rem,env(safe-area-inset-left,0px)) 7rem;margin-top:1rem}
+.pie>section{max-width:1100px;margin:0 auto 1.5rem;display:flex;flex-direction:column;gap:.6rem}
+.pie h2{font-size:1.15rem}
+.estrellas{color:var(--texto);letter-spacing:.05em}
+.estrellas .apagadas{color:#cfcfcf}
+.promedio{display:flex;gap:.3rem;align-items:center;white-space:nowrap}
+.resena{flex:none;width:250px;background:var(--blanco);border-radius:12px;padding:.8rem;display:flex;flex-direction:column;gap:.4rem;margin:0}
+.resena blockquote{margin:0;font-size:.92rem}
+.resena figcaption{font-weight:700;font-size:.88rem}
+.direccion{font-weight:600}
+.mapa{width:100%;height:220px;border-radius:12px;background:var(--blanco);overflow:hidden}
+.acciones-pie{display:flex;gap:.6rem;flex-wrap:wrap}
+.btn-marca,.btn-borde{flex:1;min-width:140px;display:flex;gap:.4rem;align-items:center;justify-content:center;padding:.85rem;border-radius:10px;font-weight:700;text-decoration:none}
+.btn-marca{background:var(--marca);color:var(--blanco)}
+.btn-borde{background:var(--blanco);color:var(--texto);border:2px solid var(--marca)}
+.info-pie{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.info-pie div{background:var(--blanco);border-radius:12px;padding:.8rem;font-size:.88rem}
+.info-pie b{display:block;margin-bottom:.15rem}
+.creditos{text-align:center;color:var(--gris);font-size:.8rem;line-height:1.6}
+.creditos a{color:inherit}
+@media(max-width:640px){.selector{grid-template-columns:1fr 1fr}.info-pie{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 
-<div class="aviso-top">Envío gratis desde $250.000 · Instalación sin costo en nuestro taller de Bogotá</div>
-<header>
-  <div class="barra in">
-    <a class="logo" href="#inicio"><i></i>Torque<b>Moto</b></a>
-    <nav class="menu" aria-label="Principal">
-      <a href="#catalogo">Tienda</a><a href="#mi-moto">Mi moto</a><a href="#taller">Taller</a><a href="#tallas">Tallas de casco</a><a href="#ayuda">Ayuda</a>
-    </nav>
-    <form class="buscador" role="search" id="formBuscar"><input id="buscar" type="search" placeholder="Casco, guantes, exploradoras…" aria-label="Buscar productos"></form>
-    <button class="icono" id="abrirCarrito" aria-label="Abrir carrito"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/></svg><span class="txt">Carrito</span><span class="n" id="numCarrito">0</span></button>
+<div class="franja" id="franja"></div>
+<header class="encabezado">
+  <div class="lado">
+    <button class="icono" id="btnFav" aria-label="Me gusta"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg><span class="globo" id="globoFav" hidden></span></button>
+  </div>
+  <a href="#" class="logo" id="logo"></a>
+  <div class="lado derecha">
+    <button class="icono" id="btnBuscar" aria-label="Buscar" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    <button class="icono" id="btnCarrito" aria-label="Carrito"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 7H6"/></svg><span class="globo" id="globoCarrito" hidden></span></button>
   </div>
 </header>
+<div class="buscador" id="buscador" hidden>
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  <input id="q" type="text" enterkeyhint="search" placeholder="¿Qué estás buscando?" aria-label="Buscar productos">
+  <button class="icono" id="cerrarBuscar" aria-label="Cerrar búsqueda"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+</div>
 
-<main id="inicio">
-<section class="hero band">
-  <div class="in">
-    <div class="texto">
-      <h1>Rueda seguro.<span>Rueda con estilo.</span></h1>
-      <p>Cascos certificados, protección, luces y accesorios para tu moto. Te asesoramos por WhatsApp, te lo enviamos a toda Colombia y, si estás en Bogotá, te lo instalamos gratis.</p>
-      <div class="botones">
-        <a class="cta claro" href="#mi-moto">Buscar por mi moto</a>
-        <a class="cta oscuro" href="#catalogo">Ver cascos y equipo</a>
-      </div>
-      <div class="datos"><div><b>+1.200</b><span>productos en bodega</span></div><div><b>24 h</b><span>despacho en Bogotá</span></div><div><b>6 meses</b><span>de garantía</span></div></div>
+<main class="contenedor">
+  <nav class="cats" id="cats" aria-label="Categorías"></nav>
+  <section class="presupuesto" id="miMoto" hidden aria-labelledby="tituloMoto">
+    <h2 id="tituloMoto">¿Qué moto tienes?</h2>
+    <p class="suave">Te mostramos lo que le sirve a tu moto.</p>
+    <div class="selector">
+      <select id="selMarca" aria-label="Marca"><option value="">Marca</option></select>
+      <select id="selModelo" aria-label="Modelo" disabled><option value="">Modelo</option></select>
+      <select id="selAnio" aria-label="Año" disabled><option value="">Año</option></select>
+      <button class="principal" id="btnMoto">Buscar</button>
     </div>
-    <div class="moto" id="moto" role="img" aria-label="Moto naked ilustrada con casco y exploradoras encendidas"></div>
-  </div>
-</section>
-
-<section class="mimoto band" id="mi-moto">
-  <div class="in">
-    <div><h2>¿Qué moto tienes?</h2><p>Te mostramos solo lo que le sirve a tu moto.</p></div>
-    <div>
-      <div class="selector">
-        <select id="selMarca" aria-label="Marca"><option value="">Marca</option></select>
-        <select id="selModelo" aria-label="Modelo" disabled><option value="">Modelo</option></select>
-        <select id="selAnio" aria-label="Año" disabled><option value="">Año</option></select>
-        <button class="cta ro" id="btnMoto">Buscar</button>
-      </div>
-      <div id="miMotoActiva" hidden></div>
-    </div>
-  </div>
-</section>
-
-<section class="band">
-  <div class="in beneficios">
-    <div class="beneficio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div><b>Cascos certificados</b><span>DOT y ECE 22.06, con etiqueta y factura</span></div></div>
-    <div class="beneficio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><div><b>Envíos a toda Colombia</b><span>1 a 4 días hábiles, con guía de rastreo</span></div></div>
-    <div class="beneficio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg><div><b>Instalación gratis</b><span>En nuestro taller, mientras te tomas un tinto</span></div></div>
-    <div class="beneficio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/></svg><div><b>Paga como quieras</b><span>Contraentrega, Nequi, PSE, tarjeta o Addi</span></div></div>
-  </div>
-</section>
-
-<section class="band" id="catalogo" style="padding-top:0">
-  <div class="in">
-    <div class="cab"><div><h2>Equipo y accesorios</h2><p id="conteo">Cargando productos…</p></div></div>
-    <div class="cats" id="cats"></div>
-    <div class="filtros">
-      <button class="chip" aria-pressed="false" data-f="oferta">En oferta</button>
-      <button class="chip" aria-pressed="false" data-f="compatible">Compatibles con mi moto</button>
-      <select id="orden" aria-label="Ordenar"><option value="vendido">Más vendidos</option><option value="menor">Precio: menor a mayor</option><option value="mayor">Precio: mayor a menor</option></select>
-    </div>
-    <div class="grid" id="grid"></div>
-  </div>
-</section>
-
-<section class="taller band" id="taller">
-  <div class="in">
-    <div>
-      <h2>Taller Torque</h2>
-      <p style="font-size:18px;color:var(--sub)">Compra en línea y recoge tu pedido instalado. Mecánicos certificados, repuestos garantizados y tu moto lista el mismo día.</p>
-      <div class="botones"><a class="cta ro" href="https://wa.me/573105550145?text=Hola%20Torque%2C%20quiero%20agendar%20una%20cita%20en%20el%20taller" target="_blank" rel="noopener">Agendar cita por WhatsApp</a></div>
-    </div>
-    <div class="servicios">
-      <div class="serv"><b>Instalación de accesorios</b><span>Exploradoras, sliders, soportes y baúles.</span><em>Gratis con tu compra</em></div>
-      <div class="serv"><b>Kit de arrastre</b><span>Cambio de cadena, piñón y corona.</span><em>Desde $35.000</em></div>
-      <div class="serv"><b>Mantenimiento general</b><span>Aceite, filtros, frenos y revisión de 20 puntos.</span><em>Desde $90.000</em></div>
-      <div class="serv"><b>Revisión pre-viaje</b><span>Llantas, luces, frenos y suspensión antes de la carretera.</span><em>$45.000</em></div>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="tallas">
-  <div class="in casco-guia">
-    <div class="medir" id="medir" role="img" aria-label="Cómo medir la cabeza para elegir la talla del casco"></div>
-    <div>
-      <h2>¿Qué talla de casco soy?</h2>
-      <p style="color:var(--sub)">Mide con una cinta métrica alrededor de la cabeza, un dedo por encima de las cejas y las orejas. El casco debe quedar ajustado sin apretar ni moverse al girar la cabeza.</p>
-      <div class="tabla"><table><thead><tr><th>Talla</th><th>Contorno (cm)</th></tr></thead><tbody id="tablaTallas"></tbody></table></div>
-      <div class="calc"><label for="cm"><b>Mi medida:</b></label><input id="cm" type="number" inputmode="decimal" min="48" max="68" step="0.5" value="57"><span>cm</span><span class="resultado" id="resTalla"></span></div>
-    </div>
-  </div>
-</section>
-
-<section class="band" style="padding-top:0">
-  <div class="in">
-    <h2>Lo que dicen los moteros</h2>
-    <div class="resenas">
-      <div class="resena"><div class="estrellas">★★★★★</div><p>Compré el intercomunicador y me lo dejaron instalado en el casco en 20 minutos. Se escucha muy bien en carretera.</p><small>Camilo T. · Bogotá · Pulsar NS 200</small></div>
-      <div class="resena"><div class="estrellas">★★★★★</div><p>Me ayudaron a elegir la talla del casco por WhatsApp y llegó a Bucaramanga en dos días, con factura y certificación.</p><small>Daniela P. · Bucaramanga · NMAX</small></div>
-      <div class="resena"><div class="estrellas">★★★★☆</div><p>Las exploradoras alumbran bastante. Pagué contraentrega y el kit traía todo para instalarlas.</p><small>Jhon F. · Pereira · XTZ 150</small></div>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="ayuda" style="padding-top:0">
-  <div class="in dos">
-    <div>
-      <h2>Preguntas frecuentes</h2>
-      <details open><summary>¿Los cascos tienen certificación?</summary><p>Sí. Todos nuestros cascos traen certificación DOT o ECE 22.06 con su etiqueta, y te entregamos factura. Te recomendamos revisar siempre la etiqueta antes de comprar cualquier casco.</p></details>
-      <details><summary>¿Cómo sé si un repuesto le sirve a mi moto?</summary><p>Usa el buscador «¿Qué moto tienes?». Cada producto indica si es universal o compatible con tu marca y modelo. Si dudas, envíanos foto de la moto por WhatsApp.</p></details>
-      <details><summary>¿Cuánto cuesta el envío?</summary><p>$14.900 a cualquier ciudad; gratis en compras desde $250.000. Despachamos el mismo día si pides antes de las 2:00 p. m.</p></details>
-      <details><summary>¿Qué garantía tienen los productos?</summary><p>6 meses por defectos de fabricación en accesorios y electrónicos; cascos y chaquetas según la garantía del fabricante.</p></details>
-      <details><summary>¿Puedo cambiar la talla o retractarme?</summary><p>Cambios de talla durante 30 días con el producto sin uso y en su empaque. Además, tienes derecho de retracto de 5 días hábiles en compras a distancia (Ley 1480 de 2011).</p></details>
-    </div>
-    <aside class="tienda">
-      <h3 style="font-size:32px">Tienda y taller</h3>
-      <div class="mapa" id="mapa" role="img" aria-label="Mapa ilustrado de la ubicación"></div>
-      <dl>
-        <dt>Dirección</dt><dd>Carrera 30 # 12-40, Bogotá (zona de La Paloquemao)</dd>
-        <dt>Horario</dt><dd>Lunes a viernes 8:00 a. m. – 6:30 p. m.<br>Sábados 8:00 a. m. – 4:00 p. m.</dd>
-        <dt>WhatsApp</dt><dd>310 555 0145</dd>
-        <dt>Correo</dt><dd>ventas@torquemoto.co</dd>
-      </dl>
-      <div class="botones"><a class="cta ro" href="https://www.google.com/maps/search/?api=1&query=Carrera+30+12-40+Bogota" target="_blank" rel="noopener">Cómo llegar</a></div>
-    </aside>
-  </div>
-</section>
+    <div id="placa" hidden></div>
+  </section>
+  <section class="presupuesto" id="presupuesto" aria-labelledby="tituloPresupuesto">
+    <h2 id="tituloPresupuesto">¿Cuánto quieres gastar?</h2>
+    <p class="suave">Escribe tu presupuesto y te mostramos lo que puedes llevar.</p>
+    <label class="campo-dinero"><span>$</span><input id="presu" inputmode="numeric" placeholder="Ej: 200.000" aria-label="Tu presupuesto en pesos"><button type="button" class="enlace" id="borrarPresu" hidden>Borrar</button></label>
+    <div id="resPresu"></div>
+  </section>
+  <p class="suave resultado" id="resultado" hidden></p>
+  <div class="grilla" id="grilla"></div>
 </main>
 
-<footer class="band">
-  <div class="in">
-    <div>
-      <a class="logo" href="#inicio"><i></i>Torque<b>Moto</b></a>
-      <p>Accesorios, protección y taller para motociclistas que ruedan todos los días.</p>
-      <div class="pagos"><span>Contraentrega</span><span>Nequi</span><span>Daviplata</span><span>PSE</span><span>Visa</span><span>Mastercard</span><span>Addi</span></div>
+<footer class="pie">
+  <section aria-labelledby="tituloResenas">
+    <div class="linea sin-borde"><h2 id="tituloResenas">Lo que dicen nuestros clientes</h2><span class="promedio" id="promedio"></span></div>
+    <div class="fila-scroll" id="resenas"></div>
+  </section>
+  <section aria-labelledby="tituloInfo">
+    <h2 id="tituloInfo">Compra fácil y segura</h2>
+    <div class="info-pie" id="infoPie"></div>
+  </section>
+  <section aria-labelledby="tituloUbicacion">
+    <h2 id="tituloUbicacion">Visítanos</h2>
+    <p class="direccion" id="direccion"></p>
+    <p id="horario"></p>
+    <div class="mapa" id="mapa" role="img"></div>
+    <div class="acciones-pie">
+      <a class="btn-marca" id="comoLlegar" target="_blank" rel="noopener">Cómo llegar</a>
+      <a class="btn-borde" id="escribenos" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg> Escríbenos</a>
     </div>
-    <div><h4>Tienda</h4><a href="#catalogo">Cascos</a><a href="#catalogo">Protección</a><a href="#catalogo">Luces</a><a href="#catalogo">Repuestos</a></div>
-    <div><h4>Ayuda</h4><a href="#ayuda">Envíos</a><a href="#ayuda">Garantías</a><a href="#tallas">Tallas de casco</a><a href="#ayuda">Derecho de retracto</a></div>
-    <div><h4>Síguenos</h4><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a><a href="https://tiktok.com" target="_blank" rel="noopener">TikTok</a><a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a><a href="https://wa.me/573105550145" target="_blank" rel="noopener">WhatsApp</a></div>
-  </div>
-  <div class="in legal">
-    <span>© 2026 Torque Moto S.A.S. · NIT 901.555.678-9</span>
-    <span><a href="#ayuda" style="display:inline">Términos</a> · <a href="#ayuda" style="display:inline">Tratamiento de datos (Ley 1581)</a> · <a href="https://www.sic.gov.co" target="_blank" rel="noopener" style="display:inline">SIC</a></span>
-    <span>Tienda de demostración: productos, precios, datos de contacto y reseñas son de ejemplo.</span>
-  </div>
+  </section>
+  <p class="creditos" id="creditos"></p>
 </footer>
 
-<a class="wa" href="https://wa.me/573105550145?text=Hola%20Torque%20Moto%2C%20necesito%20asesor%C3%ADa" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 32 32" fill="#fff"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7c0 1.6 1.2 3.2 1.3 3.4s2.3 3.5 5.6 4.9c2.1.9 2.9 1 4 .8.6-.1 1.9-.8 2.2-1.5s.3-1.3.2-1.5-.3-.2-.6-.3z"/></svg></a>
-
-<div class="capa" id="capa" hidden></div>
-<aside class="panel carrito" id="carrito" hidden aria-label="Carrito de compras"></aside>
-<div class="panel modal" id="modal" hidden role="dialog" aria-modal="true" aria-label="Detalle del producto"></div>
+<a class="wa" id="wa" target="_blank" rel="noopener"></a>
+<div class="aviso" id="aviso" role="status" hidden></div>
+<div class="fondo" id="fondoDetalle" hidden><section class="detalle" id="detalle" role="dialog" aria-modal="true"></section></div>
+<div class="fondo" id="fondoPanel" hidden><aside class="panel" id="panel"></aside></div>
 
 <script>
 {
-const WA = "573105550145";
-const ENVIO = 14900, GRATIS = 250000;
-const $ = s => document.querySelector(s);
-const cop = n => "$" + Math.round(n).toLocaleString("es-CO");
-const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let uid = 0;
-
-/* ── Ilustraciones de producto ── */
 function pieza(tipo, color = "#e10600") {
   const g = "m" + (++uid);
   const L = `stroke="#16181b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"`;
@@ -371,269 +253,303 @@ function pieza(tipo, color = "#e10600") {
   };
   return `<svg viewBox="0 0 220 220" aria-hidden="true">${brillo}${f[tipo] || f.casco}</svg>`;
 }
-
-/* ── Motos y catálogo de ejemplo ── */
-const MOTOS = {
-  "Yamaha": ["FZ 2.0","FZ25","MT-03","NMAX","XTZ 150","YBR 125"],
-  "Honda": ["CB 190R","XR 150L","Navi 110","CB 125F","XRE 300"],
-  "Suzuki": ["Gixxer 150","GN 125","DR 150","Best 125"],
-  "AKT": ["NKD 125","TT 200","CR4 125","Dynamic 125"],
-  "Bajaj": ["Pulsar NS 200","Pulsar NS 160","Boxer CT 100","Dominar 400"],
-  "TVS": ["Apache RTR 160","Raider 125","Sport 100"],
-  "Kawasaki": ["Z400","Versys 300","Ninja 400"]
+const C = {Rojo:"#e10600",Negro:"#2a2d33",Blanco:"#eef0f2",Amarillo:"#ffd400",Azul:"#1f5fbf",Gris:"#8a9099"};
+const col = (...n) => n.map(x => [x, C[x]]);
+const TIENDA = {
+  clave: "torque", nombre: "Torque Moto", lema: "Accesorios", lemaPie: "Rueda seguro",
+  franja: "¡Instalación gratis en nuestro taller! Pide por WhatsApp al 310 555 0145",
+  whatsapp: "573105550145",
+  direccion: "Carrera 30 # 12-40, Bogotá",
+  horario: "Lunes a viernes 8:00 a. m. – 6:30 p. m. · Sábados 8:00 a. m. – 4:00 p. m.",
+  notaPedido: "Te confirmamos disponibilidad y compatibilidad con tu moto antes de cobrar.",
+  categorias: ["Cascos", "Protección", "Comunicación", "Luces", "Equipaje", "Repuestos"],
+  info: [["Cascos certificados", "Todos con certificación DOT o ECE 22.06, etiqueta y factura."], ["Envíos a toda Colombia", "1 a 4 días hábiles. Gratis desde $250.000. Contraentrega disponible."], ["Instalación gratis", "En nuestro taller de Bogotá, con tu compra de accesorios."]],
+  motos: {
+    "Yamaha": ["FZ 2.0","FZ25","MT-03","NMAX","XTZ 150","YBR 125"],
+    "Honda": ["CB 190R","XR 150L","Navi 110","CB 125F","XRE 300"],
+    "Suzuki": ["Gixxer 150","GN 125","DR 150","Best 125"],
+    "AKT": ["NKD 125","TT 200","CR4 125","Dynamic 125"],
+    "Bajaj": ["Pulsar NS 200","Pulsar NS 160","Boxer CT 100","Dominar 400"],
+    "TVS": ["Apache RTR 160","Raider 125","Sport 100"],
+    "Kawasaki": ["Z400","Versys 300","Ninja 400"]
+  },
+  dibujo: (t, c) => pieza(t, c),
+  productos: [
+    {id:1,nombre:"Casco integral Viper Racing",cat:"Cascos",tipo:"casco",precio:459900,oferta:389900,colores:col("Rojo","Negro","Blanco"),opciones:{titulo:"Talla",valores:["S","M","L","XL"]},universal:true,desc:"Certificación DOT + ECE 22.06. Calota en policarbonato, visor antiempañante con pinlock y cierre micrométrico. Peso: 1.450 g.",extra:"casco",combo:[4,5]},
+    {id:2,nombre:"Casco abatible Touring Pro",cat:"Cascos",tipo:"abatible",precio:529900,colores:col("Negro","Gris","Blanco"),opciones:{titulo:"Talla",valores:["M","L","XL","XXL"]},universal:true,desc:"Certificación DOT + ECE 22.06. Doble visor con gafa solar interna y espacio para intercomunicador. Peso: 1.650 g.",extra:"casco",combo:[5,4]},
+    {id:3,nombre:"Chaqueta Cordura con protecciones",cat:"Protección",tipo:"chaqueta",precio:399900,oferta:349900,colores:col("Rojo","Amarillo","Azul"),opciones:{titulo:"Talla",valores:["S","M","L","XL"]},universal:true,desc:"Cordura 600D impermeable, protecciones CE en hombros, codos y espalda, reflectivos 360° y forro térmico desmontable.",combo:[4,8]},
+    {id:4,nombre:"Guantes táctiles con nudillera",cat:"Protección",tipo:"guantes",precio:89900,colores:col("Rojo","Negro"),opciones:{titulo:"Talla",valores:["S","M","L","XL"]},universal:true,desc:"Cuero sintético y malla, nudillos rígidos, pulgar e índice táctiles para usar el celular.",combo:[1]},
+    {id:5,nombre:"Intercomunicador Bluetooth X2",cat:"Comunicación",tipo:"intercom",precio:299900,oferta:259900,colores:col("Rojo","Negro"),universal:true,desc:"Alcance hasta 1.000 m entre motos, batería de hasta 12 horas, radio FM y resistencia al agua IP67.",combo:[10]},
+    {id:6,nombre:"Exploradoras LED 60 W (par)",cat:"Luces",tipo:"luces",precio:169900,colores:col("Negro"),opciones:{titulo:"Luz",valores:["Blanca","Ámbar"]},universal:true,desc:"60 W por par a 12 V. Incluye relé, interruptor y soportes. Instalación gratis en el taller.",combo:[10]},
+    {id:7,nombre:"Baúl trasero 45 L con base",cat:"Equipaje",tipo:"baul",precio:219900,colores:col("Negro"),universal:true,desc:"Capacidad para dos cascos abatibles, cerradura con llave, base universal y respaldo para el parrillero.",combo:[8]},
+    {id:8,nombre:"Impermeable dos piezas reflectivo",cat:"Protección",tipo:"impermeable",precio:119900,colores:col("Amarillo","Azul","Negro"),opciones:{titulo:"Talla",valores:["M","L","XL","XXL"]},universal:true,desc:"PVC reforzado, franjas reflectivas en pecho y espalda. Incluye chaqueta, pantalón y bolsa.",combo:[4,9]},
+    {id:9,nombre:"Botas Adventure impermeables",cat:"Protección",tipo:"botas",precio:299900,colores:col("Negro"),opciones:{titulo:"Talla",valores:["39","40","41","42","43","44"]},universal:true,desc:"Cuero con membrana impermeable, protección de tobillo y espinilla, suela antideslizante.",combo:[8]},
+    {id:10,nombre:"Soporte de celular antivibración",cat:"Comunicación",tipo:"soporte",precio:99900,oferta:79900,colores:col("Negro"),opciones:{titulo:"Montaje",valores:["Manubrio","Espejo"]},universal:true,desc:"Para celulares de 4,7 a 6,9 pulgadas. Aluminio con amortiguador de vibración.",combo:[5]},
+    {id:11,nombre:"Sliders anticaída",cat:"Repuestos",tipo:"slider",precio:149900,colores:col("Rojo","Negro","Azul"),motos:["Pulsar NS 200","Pulsar NS 160","FZ25","MT-03","Gixxer 150","Apache RTR 160","Z400"],desc:"Nylon de alta resistencia con tornillería en acero inoxidable. Se instalan sin cortes.",combo:[12]},
+    {id:12,nombre:"Kit de arrastre reforzado",cat:"Repuestos",tipo:"arrastre",precio:189900,colores:col("Rojo"),motos:["Pulsar NS 200","Pulsar NS 160","FZ 2.0","XTZ 150","CB 190R","XR 150L","NKD 125","TT 200","Boxer CT 100","Apache RTR 160","Gixxer 150","GN 125"],desc:"Cadena 428H con O-ring, piñón y corona. Hasta 25.000 km con buen mantenimiento.",combo:[11]}
+  ],
+  extras: {
+    casco: `<details><summary>¿Qué talla de casco soy?</summary><p class="suave" style="margin-top:.4rem">Mide alrededor de la cabeza, un dedo por encima de las cejas y las orejas.</p><div class="tabla"><table><thead><tr><th>Talla</th><th>XS</th><th>S</th><th>M</th><th>L</th><th>XL</th><th>XXL</th></tr></thead><tbody><tr><td>cm</td><td>53–54</td><td>55–56</td><td>57–58</td><td>59–60</td><td>61–62</td><td>63–64</td></tr></tbody></table></div></details>`
+  },
+  resenas: [
+    {nombre:"Camilo T. · Pulsar NS 200",estrellas:5,texto:"Compré el intercomunicador y me lo dejaron instalado en el casco en 20 minutos. Se escucha muy bien."},
+    {nombre:"Daniela P. · NMAX",estrellas:5,texto:"Me ayudaron a elegir la talla del casco por WhatsApp y llegó a Bucaramanga en dos días, con factura."},
+    {nombre:"Jhon F. · XTZ 150",estrellas:4,texto:"Las exploradoras alumbran bastante. Pagué contraentrega y el kit traía todo para instalarlas."},
+    {nombre:"Sergio L. · FZ25",estrellas:5,texto:"Los sliders quedaron perfectos y la instalación fue gratis. Muy buena atención."}
+  ]
 };
-const COL = {rojo:"#e10600",negro:"#2a2d33",blanco:"#eef0f2",amarillo:"#ffd400",azul:"#1f5fbf",gris:"#8a9099",verde:"#2f9e44"};
-const CATS = [["cascos","Cascos","casco"],["proteccion","Protección","chaqueta"],["comunicacion","Comunicación","intercom"],["luces","Luces","luces"],["equipaje","Equipaje","baul"],["repuestos","Repuestos","arrastre"]];
-const P = [
-  {id:1,n:"Casco integral Viper Racing",cat:"cascos",t:"casco",p:389900,a:459900,col:["rojo","negro","blanco"],op:["S","M","L","XL"],cert:"DOT + ECE 22.06",u:true,v:98,
-   specs:{"Calota":"Policarbonato","Visor":"Antiempañante con pinlock","Peso":"1.450 g","Cierre":"Micrométrico"}},
-  {id:2,n:"Casco abatible Touring Pro",cat:"cascos",t:"abatible",p:529900,col:["negro","gris","blanco"],op:["M","L","XL","XXL"],cert:"DOT + ECE 22.06",u:true,v:72,
-   specs:{"Calota":"Policarbonato ABS","Visor":"Doble, con gafa solar interna","Peso":"1.650 g","Extra":"Espacio para intercomunicador"}},
-  {id:3,n:"Chaqueta Cordura con protecciones",cat:"proteccion",t:"chaqueta",p:349900,a:399900,col:["rojo","amarillo","azul"],op:["S","M","L","XL"],u:true,v:65,
-   specs:{"Material":"Cordura 600D impermeable","Protecciones":"Hombros, codos y espalda CE","Reflectivos":"360°","Forro":"Térmico desmontable"}},
-  {id:4,n:"Guantes táctiles con nudillera",cat:"proteccion",t:"guantes",p:89900,col:["rojo","negro"],op:["S","M","L","XL"],u:true,v:120,
-   specs:{"Material":"Cuero sintético y malla","Protección":"Nudillos rígidos","Táctil":"Pulgar e índice","Cierre":"Velcro"}},
-  {id:5,n:"Intercomunicador Bluetooth X2",cat:"comunicacion",t:"intercom",p:259900,a:299900,col:["rojo","negro"],op:["Unidad","Par"],u:true,v:88,precioOp:{"Par":479900},
-   specs:{"Alcance":"Hasta 1.000 m entre motos","Batería":"Hasta 12 horas","Radio":"FM integrada","Resistencia":"IP67"}},
-  {id:6,n:"Exploradoras LED 60 W (par)",cat:"luces",t:"luces",p:169900,col:["negro"],op:["Luz blanca","Luz ámbar"],u:true,v:104,
-   specs:{"Potencia":"60 W por par","Voltaje":"12 V","Incluye":"Relé, interruptor y soportes","Uso":"Recomendado en carretera"}},
-  {id:7,n:"Baúl trasero 45 L con base",cat:"equipaje",t:"baul",p:219900,col:["negro"],op:["45 L"],u:true,v:58,
-   specs:{"Capacidad":"45 L (dos cascos abatibles)","Cierre":"Llave de seguridad","Incluye":"Base universal","Extra":"Respaldo para parrillero"}},
-  {id:8,n:"Impermeable dos piezas reflectivo",cat:"proteccion",t:"impermeable",p:119900,col:["amarillo","azul","negro"],op:["M","L","XL","XXL"],u:true,v:140,
-   specs:{"Material":"PVC reforzado","Reflectivos":"Franjas en pecho y espalda","Incluye":"Chaqueta y pantalón","Extra":"Bolsa de transporte"}},
-  {id:9,n:"Botas Adventure impermeables",cat:"proteccion",t:"botas",p:299900,col:["negro"],op:["39","40","41","42","43","44"],u:true,v:30,
-   specs:{"Material":"Cuero y membrana impermeable","Protección":"Tobillo y espinilla","Suela":"Antideslizante","Cierre":"Hebillas"}},
-  {id:10,n:"Soporte de celular antivibración",cat:"comunicacion",t:"soporte",p:79900,a:99900,col:["negro"],op:["Manubrio","Espejo"],u:true,v:150,
-   specs:{"Compatibilidad":"Celulares de 4,7 a 6,9 pulgadas","Montaje":"Aluminio","Extra":"Amortiguador de vibración","Carga":"Puerto USB opcional"}},
-  {id:11,n:"Sliders anticaída",cat:"repuestos",t:"slider",p:149900,col:["rojo","negro","azul"],op:["Par"],u:false,v:44,
-   motos:["Pulsar NS 200","Pulsar NS 160","FZ25","MT-03","Gixxer 150","Apache RTR 160","Z400"],
-   specs:{"Material":"Nylon de alta resistencia","Tornillería":"Acero inoxidable","Instalación":"Sin cortes, gratis en taller"}},
-  {id:12,n:"Kit de arrastre reforzado",cat:"repuestos",t:"arrastre",p:189900,col:["rojo"],op:["Estándar"],u:false,v:91,
-   motos:["Pulsar NS 200","Pulsar NS 160","FZ 2.0","XTZ 150","CB 190R","XR 150L","NKD 125","TT 200","Boxer CT 100","Apache RTR 160","Gixxer 150","GN 125"],
-   specs:{"Incluye":"Cadena con retenes, piñón y corona","Cadena":"428H con O-ring","Duración":"Hasta 25.000 km con buen mantenimiento"}}
-];
-const TALLAS = [["XS","53 – 54"],["S","55 – 56"],["M","57 – 58"],["L","59 – 60"],["XL","61 – 62"],["XXL","63 – 64"]];
 
-/* ── Estado ── */
+const T = TIENDA;
+const $ = s => document.querySelector(s);
+const cop = n => "$" + Number(n || 0).toLocaleString("es-CO", {maximumFractionDigits: 0});
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const precioDe = p => p.oferta || p.precio;
 const leer = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const guardar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
-let carro = leer("torque_carro", []);
-let miMoto = leer("torque_moto", null);
-let cat = "", soloOferta = false, soloCompat = false, texto = "";
-const sirve = x => x.u || (miMoto && x.motos?.includes(miMoto.modelo));
-const precioDe = (x, op) => x.precioOp?.[op] ?? x.p;
+const ICO_WA = `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg>`;
+const corazon = lleno => `<svg width="22" height="22" viewBox="0 0 24 24" fill="${lleno ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>`;
+const flecha = izq => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="${izq ? "m15 18-6-6 6-6" : "m9 18 6-6-6-6"}"/></svg>`;
+const X = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>`;
+const linkWA = t => `https://wa.me/${T.whatsapp}${t ? "?text=" + encodeURIComponent(t) : ""}`;
+const dib = (p, color) => T.dibujo(p.tipo, color || p.colores[0][1]);
+const K = T.clave;
 
-/* ── Héroe: moto ilustrada ── */
-function dibujarMoto() {
-  const el = $("#moto"), W = el.clientWidth, H = el.clientHeight;
-  const k = Math.min(W / 560, H / 380), ox = (W - 560 * k) / 2, oy = H - 380 * k;
-  const rueda = (cx) => `<circle cx="${cx}" cy="290" r="66" fill="#16181b"/><circle cx="${cx}" cy="290" r="44" fill="#3b3f46"/><circle cx="${cx}" cy="290" r="40" fill="none" stroke="#9aa0a8" stroke-width="5" stroke-dasharray="16 9"/><circle cx="${cx}" cy="290" r="13" fill="#d7dade" stroke="#16181b" stroke-width="4"/>`;
-  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}"><defs><linearGradient id="tanque" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9ccd2"/></linearGradient></defs>
-  <rect x="0" y="${H - 34}" width="${W}" height="34" fill="#16181b" opacity=".35"/>
-  <path d="M0 ${H - 17}H${W}" stroke="#fff" stroke-width="5" stroke-dasharray="40 30" opacity=".7"/>
-  <g transform="translate(${ox} ${oy}) scale(${k})">
-    <path d="M492 196 L560 150 L560 260 Z" fill="#ffd400" opacity=".5"/>
-    <ellipse cx="290" cy="358" rx="240" ry="14" fill="#000" opacity=".25"/>
-    ${rueda(120)}${rueda(450)}
-    <path d="M120 290 L230 200 L300 210" fill="none" stroke="#16181b" stroke-width="16" stroke-linecap="round"/>
-    <path d="M450 290 L410 160" stroke="#9aa0a8" stroke-width="14" stroke-linecap="round"/>
-    <path d="M210 220 h120 l20 60 h-150 z" fill="#3b3f46" stroke="#16181b" stroke-width="6" stroke-linejoin="round"/>
-    <path d="M236 232 h80 M236 252 h90" stroke="#9aa0a8" stroke-width="6"/>
-    <path d="M150 270 q40 -10 80 6 l40 30 h-110 z" fill="#5a5f68" stroke="#16181b" stroke-width="6"/>
-    <path d="M70 190 q60 -30 150 -20 l20 30 h-150 q-20 0 -20 -10z" fill="#16181b"/>
-    <path d="M230 160 q60 -50 150 -30 q30 10 30 40 l-40 30 h-140 z" fill="url(#tanque)" stroke="#16181b" stroke-width="7" stroke-linejoin="round"/>
-    <path d="M250 168 q60 -36 130 -18" stroke="#e10600" stroke-width="14" fill="none" stroke-linecap="round"/>
-    <text x="312" y="196" text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-style="italic" font-size="34" fill="#16181b">27</text>
-    <path d="M380 128 l40 -30 h40" stroke="#16181b" stroke-width="10" stroke-linecap="round" fill="none"/>
-    <path d="M420 150 q40 -10 60 20 q-10 30 -50 30 z" fill="#16181b"/>
-    <circle cx="478" cy="182" r="20" fill="#fff8c4" stroke="#16181b" stroke-width="6"/>
-    <g transform="translate(96 96) scale(.5) rotate(-6)">${pieza("casco", "#ffd400").replace(/^<svg[^>]*>|<\/svg>$/g, "").replace(/url\(#m\d+\)/g, "none")}</g>
-  </g></svg>`;
+let carrito = leer(K + "_carrito", []);
+let favoritos = leer(K + "_favoritos", []);
+let miMoto = leer(K + "_moto", null);
+let cat = "Todas", q = "";
+const sirve = p => !T.motos || p.universal || (miMoto && (p.motos || []).includes(miMoto.modelo));
+
+/* ── Encabezado, franja, pie ── */
+$("#franja").textContent = T.franja;
+$("#logo").innerHTML = `<b>${esc(T.nombre)}</b><small>${esc(T.lema)}</small>`;
+$("#logo").setAttribute("aria-label", T.nombre);
+$("#direccion").textContent = "📍 " + T.direccion;
+$("#horario").textContent = "🕒 " + T.horario;
+$("#mapa").setAttribute("aria-label", "Mapa ilustrado de " + T.nombre);
+$("#comoLlegar").href = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(T.direccion + ", Colombia")}`;
+$("#escribenos").href = linkWA(`Hola 👋, quiero información sobre ${T.nombre}.`);
+$("#infoPie").innerHTML = T.info.map(([t, d]) => `<div><b>${esc(t)}</b>${esc(d)}</div>`).join("");
+$("#creditos").innerHTML = `© 2026 ${esc(T.nombre)} · ${esc(T.lemaPie)}<br>Política de tratamiento de datos (Ley 1581 de 2012) · Derecho de retracto de 5 días hábiles (Ley 1480 de 2011) · <a href="https://www.sic.gov.co" target="_blank" rel="noopener">SIC</a><br>Tienda de demostración: productos, precios, contacto y reseñas son de ejemplo.`;
+const prom = T.resenas.reduce((s, r) => s + r.estrellas, 0) / T.resenas.length;
+const estrellas = n => { const v = Math.round(n); return `<span class="estrellas" aria-label="${v} de 5 estrellas">${"★".repeat(v)}<span class="apagadas">${"★".repeat(5 - v)}</span></span>`; };
+$("#promedio").innerHTML = `<strong>${prom.toFixed(1)}</strong> ${estrellas(prom)}`;
+$("#resenas").innerHTML = T.resenas.map(r => `<figure class="resena">${estrellas(r.estrellas)}<blockquote>“${esc(r.texto)}”</blockquote><figcaption>${esc(r.nombre)}</figcaption></figure>`).join("");
+
+/* ── Avisos ── */
+let tAviso;
+function aviso(t) { const a = $("#aviso"); a.textContent = t; a.hidden = false; clearTimeout(tAviso); tAviso = setTimeout(() => a.hidden = true, 2200); }
+
+/* ── Buscador ── */
+$("#btnBuscar").onclick = () => { const b = $("#buscador"); b.hidden = !b.hidden; $("#btnBuscar").classList.toggle("on", !b.hidden); $("#btnBuscar").setAttribute("aria-expanded", !b.hidden); if (!b.hidden) $("#q").focus(); };
+$("#cerrarBuscar").onclick = () => { q = ""; $("#q").value = ""; $("#buscador").hidden = true; $("#btnBuscar").classList.remove("on"); pintar(); };
+$("#q").oninput = e => { q = e.target.value.trim().toLowerCase(); pintar(); };
+
+/* ── Categorías ── */
+function pintarCats() {
+  $("#cats").innerHTML = ["Todas", ...T.categorias].map(c => `<button class="${c === cat ? "on" : ""}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+  document.querySelectorAll("#cats button").forEach(b => b.onclick = () => { cat = b.dataset.c; pintarCats(); pintar(); });
 }
-const roMoto = new ResizeObserver(dibujarMoto); roMoto.observe($("#moto"));
 
-/* ── Selector "¿Qué moto tienes?" ── */
-const sMarca = $("#selMarca"), sModelo = $("#selModelo"), sAnio = $("#selAnio");
-sMarca.innerHTML += Object.keys(MOTOS).map(m => `<option>${m}</option>`).join("");
-sMarca.onchange = () => {
-  sModelo.innerHTML = `<option value="">Modelo</option>` + (MOTOS[sMarca.value] || []).map(m => `<option>${m}</option>`).join("");
-  sModelo.disabled = !sMarca.value; sAnio.disabled = true; sAnio.value = "";
-};
-sModelo.onchange = () => {
-  sAnio.innerHTML = `<option value="">Año</option>` + Array.from({length: 12}, (_, i) => 2026 - i).map(a => `<option>${a}</option>`).join("");
-  sAnio.disabled = !sModelo.value;
-};
-function mostrarMoto() {
-  const d = $("#miMotoActiva");
+/* ── Mi moto (solo tiendas de motos) ── */
+if (T.motos) {
+  $("#miMoto").hidden = false;
+  const sM = $("#selMarca"), sMo = $("#selModelo"), sA = $("#selAnio");
+  sM.innerHTML += Object.keys(T.motos).map(m => `<option>${esc(m)}</option>`).join("");
+  sM.onchange = () => { sMo.innerHTML = `<option value="">Modelo</option>` + (T.motos[sM.value] || []).map(m => `<option>${esc(m)}</option>`).join(""); sMo.disabled = !sM.value; sA.disabled = true; };
+  sMo.onchange = () => { sA.innerHTML = `<option value="">Año</option>` + Array.from({length: 12}, (_, i) => `<option>${2026 - i}</option>`).join(""); sA.disabled = !sMo.value; };
+  $("#btnMoto").onclick = () => {
+    if (!sM.value || !sMo.value) { sM.focus(); aviso("Elige la marca y el modelo de tu moto"); return; }
+    miMoto = {marca: sM.value, modelo: sMo.value, anio: sA.value}; guardar(K + "_moto", miMoto); pintarPlaca(); pintar();
+    aviso(`Listo: te mostramos lo que le sirve a tu ${miMoto.modelo}`);
+  };
+}
+function pintarPlaca() {
+  const d = $("#placa");
   if (!miMoto) { d.hidden = true; return; }
   d.hidden = false;
-  d.innerHTML = `<span class="placa">${esc(miMoto.marca)} ${esc(miMoto.modelo)}${miMoto.anio ? " · " + esc(miMoto.anio) : ""} <button id="quitarMoto">cambiar</button></span>`;
-  $("#quitarMoto").onclick = () => { miMoto = null; guardar("torque_moto", null); soloCompat = false; marcarChips(); mostrarMoto(); pintar(); };
+  d.innerHTML = `<span class="placa">🏍️ ${esc(miMoto.marca)} ${esc(miMoto.modelo)}${miMoto.anio ? " " + esc(miMoto.anio) : ""} <button id="cambiarMoto">cambiar</button></span>`;
+  $("#cambiarMoto").onclick = () => { miMoto = null; guardar(K + "_moto", null); pintarPlaca(); pintar(); };
 }
-$("#btnMoto").onclick = () => {
-  if (!sMarca.value || !sModelo.value) { sMarca.focus(); return; }
-  miMoto = {marca: sMarca.value, modelo: sModelo.value, anio: sAnio.value};
-  guardar("torque_moto", miMoto); soloCompat = true; marcarChips(); mostrarMoto(); pintar();
-  $("#catalogo").scrollIntoView({behavior: "smooth"});
-};
 
-/* ── Categorías y catálogo ── */
-$("#cats").innerHTML = CATS.map(([c, n, t]) => `<button class="cat" data-cat="${c}" aria-pressed="false">${pieza(t)}${n}</button>`).join("");
-document.querySelectorAll(".cat").forEach(b => b.onclick = () => { cat = cat === b.dataset.cat ? "" : b.dataset.cat; marcarChips(); pintar(); });
-function marcarChips() {
-  document.querySelectorAll(".cat").forEach(b => b.setAttribute("aria-pressed", b.dataset.cat === cat));
-  document.querySelector('[data-f="oferta"]').setAttribute("aria-pressed", soloOferta);
-  document.querySelector('[data-f="compatible"]').setAttribute("aria-pressed", soloCompat);
+/* ── Presupuesto y combo (como en El Castillo) ── */
+function armarCombo(lista, presupuesto) {
+  const orden = [...lista].sort((a, b) => precioDe(b) - precioDe(a));
+  const combo = []; let resto = presupuesto; const cats = new Set();
+  for (const pasada of [true, false]) for (const p of orden) {
+    if (combo.length >= 5) break;
+    if (combo.includes(p) || precioDe(p) > resto) continue;
+    if (pasada && cats.has(p.cat)) continue;
+    combo.push(p); cats.add(p.cat); resto -= precioDe(p);
+  }
+  return combo;
 }
-document.querySelector('[data-f="oferta"]').onclick = () => { soloOferta = !soloOferta; marcarChips(); pintar(); };
-document.querySelector('[data-f="compatible"]').onclick = () => {
-  if (!miMoto) { $("#mi-moto").scrollIntoView({behavior: "smooth"}); sMarca.focus(); return; }
-  soloCompat = !soloCompat; marcarChips(); pintar();
-};
-$("#orden").onchange = () => pintar();
-$("#buscar").oninput = e => { texto = e.target.value.trim().toLowerCase(); pintar(); };
-$("#formBuscar").onsubmit = e => { e.preventDefault(); $("#catalogo").scrollIntoView({behavior: "smooth"}); };
+function pintarPresupuesto() {
+  const valor = Number($("#presu").value.replace(/\D/g, "")) || 0;
+  $("#borrarPresu").hidden = !valor;
+  const alcanza = T.productos.filter(p => precioDe(p) <= valor && sirve(p)).sort((a, b) => precioDe(b) - precioDe(a));
+  const combo = armarCombo(alcanza, valor);
+  const totalCombo = combo.reduce((s, p) => s + precioDe(p), 0);
+  let h = "";
+  if (valor && !alcanza.length) h += `<p class="suave">Con ${cop(valor)} todavía no alcanza para ningún producto. Prueba con un valor un poco más alto.</p>`;
+  if (combo.length > 1) h += `<div class="combo"><h3>Combo para tu presupuesto</h3>${combo.map(p => `<div class="combo-item"><span class="dib">${dib(p)}</span><button class="enlace" data-abrir="${p.id}">${esc(p.nombre)}</button><strong>${cop(precioDe(p))}</strong></div>`).join("")}<div class="linea sin-borde"><span>Total ${cop(totalCombo)}</span><span class="suave">Te sobran ${cop(valor - totalCombo)}</span></div><button class="secundario" id="agregarCombo">Agregar combo al carrito</button></div>`;
+  if (alcanza.length) h += `<h3 class="subtitulo">Puedes comprar (${alcanza.length})</h3><div class="fila-scroll">${alcanza.slice(0, 12).map(p => `<button class="mini-tarjeta" data-abrir="${p.id}"><span class="dib">${dib(p)}</span><span class="nombre">${esc(p.nombre)}</span><strong>${cop(precioDe(p))}</strong></button>`).join("")}</div>`;
+  $("#resPresu").innerHTML = h;
+  $("#resPresu").querySelectorAll("[data-abrir]").forEach(b => b.onclick = () => abrirDetalle(+b.dataset.abrir));
+  const ac = $("#agregarCombo");
+  if (ac) ac.onclick = () => { combo.forEach(p => agregar(p, p.colores[0][0], p.opciones ? null : "", true)); aviso(`Agregaste ${combo.length} productos del combo`); };
+}
+$("#presu").oninput = e => { const v = Number(e.target.value.replace(/\D/g, "")) || 0; e.target.value = v ? v.toLocaleString("es-CO") : ""; pintarPresupuesto(); };
+$("#borrarPresu").onclick = () => { $("#presu").value = ""; pintarPresupuesto(); };
 
+/* ── Productos ── */
 function pintar() {
-  let r = P.filter(x => (!cat || x.cat === cat) && (!soloOferta || x.a) && (!soloCompat || sirve(x)));
-  if (texto) r = r.filter(x => (x.n + " " + x.cat).toLowerCase().includes(texto));
-  const o = $("#orden").value;
-  r.sort((a, b) => o === "menor" ? a.p - b.p : o === "mayor" ? b.p - a.p : b.v - a.v);
-  $("#conteo").textContent = `${r.length} ${r.length === 1 ? "producto" : "productos"}${miMoto && soloCompat ? ` compatibles con tu ${miMoto.modelo}` : ""} · Envío gratis desde ${cop(GRATIS)}`;
-  $("#grid").innerHTML = r.length ? r.map(x => `
-    <article class="prod">
-      <button class="foto" data-ver="${x.id}" aria-label="Ver ${esc(x.n)}">${pieza(x.t, COL[x.col[0]])}${x.cert ? `<span class="cert">${x.cert}</span>` : ""}</button>
-      ${x.a ? `<span class="tag oferta">-${Math.round((1 - x.p / x.a) * 100)}%</span>` : x.v > 100 ? `<span class="tag">Top ventas</span>` : ""}
+  const lista = T.productos.filter(p => (cat === "Todas" || p.cat === cat) && (!q || (p.nombre + " " + p.desc + " " + p.cat).toLowerCase().includes(q)));
+  $("#presupuesto").hidden = !!q || cat !== "Todas";
+  $("#resultado").hidden = !q;
+  $("#resultado").textContent = `${lista.length} resultado(s) para “${q}”`;
+  $("#grilla").innerHTML = lista.length ? lista.map(p => {
+    const fav = favoritos.includes(p.id);
+    const pide = p.colores.length > 1 || p.opciones;
+    return `<article class="tarjeta">
+      ${p.oferta ? `<span class="etiqueta">Oferta</span>` : ""}
+      <button class="icono corazon flotante" data-fav="${p.id}" aria-pressed="${fav}" aria-label="${fav ? "Quitar de me gusta" : "Me gusta"} ${esc(p.nombre)}">${corazon(fav)}</button>
+      <button class="foto" data-abrir="${p.id}" aria-label="Ver ${esc(p.nombre)}">${dib(p)}${p.colores.length > 1 ? `<span class="contador">${p.colores.length} fotos</span>` : ""}</button>
       <div class="info">
-        <small>${CATS.find(c => c[0] === x.cat)[1]}</small>
-        <h3>${esc(x.n)}</h3>
-        <span class="compat ${!x.u && !sirve(x) ? "no" : ""}">${x.u ? "✓ Universal" : sirve(x) ? `✓ Le sirve a tu ${esc(miMoto.modelo)}` : "Verifica compatibilidad"}</span>
-        <div class="precio"><b>${cop(x.p)}</b>${x.a ? `<s>${cop(x.a)}</s>` : ""}</div>
+        <h3><button class="enlace titulo" data-abrir="${p.id}">${esc(p.nombre)}</button></h3>
+        ${p.colores.length > 1 ? `<p class="suave">${p.colores.length} colores</p>` : ""}
+        ${T.motos ? `<p class="compat ${sirve(p) ? "" : "no"}">${p.universal ? "✓ Universal" : sirve(p) ? `✓ Le sirve a tu ${esc(miMoto.modelo)}` : "Para modelos específicos"}</p>` : ""}
+        <p class="precio">${cop(precioDe(p))}${p.oferta ? `<span class="tachado">${cop(p.precio)}</span>` : ""}</p>
+        <button class="principal" data-${pide ? "abrir" : "agregar"}="${p.id}">${pide ? (p.opciones ? "Elegir " + p.opciones.titulo.toLowerCase() : "Elegir color") : "Agregar"}</button>
       </div>
-    </article>`).join("") : `<div class="vacio">No hay productos con estos filtros. Escríbenos por WhatsApp y te lo conseguimos.</div>`;
-  document.querySelectorAll("[data-ver]").forEach(b => b.onclick = () => abrirFicha(+b.dataset.ver));
+    </article>`;
+  }).join("") : `<p class="vacio" style="grid-column:1/-1">${q ? "No encontramos productos con esa búsqueda." : "No hay productos en esta categoría todavía."}</p>`;
+  $("#grilla").querySelectorAll("[data-abrir]").forEach(b => b.onclick = () => abrirDetalle(+b.dataset.abrir));
+  $("#grilla").querySelectorAll("[data-agregar]").forEach(b => b.onclick = () => { const p = T.productos.find(x => x.id === +b.dataset.agregar); agregar(p, p.colores[0][0], ""); });
+  $("#grilla").querySelectorAll("[data-fav]").forEach(b => b.onclick = () => alternarFav(+b.dataset.fav));
+  pintarPresupuesto();
 }
 
-/* ── Paneles ── */
-function abrir(el) { $("#capa").hidden = false; el.hidden = false; document.body.style.overflow = "hidden"; }
-function cerrarTodo() { $("#capa").hidden = true; $("#modal").hidden = true; $("#carrito").hidden = true; document.body.style.overflow = ""; }
-$("#capa").onclick = cerrarTodo;
-addEventListener("keydown", e => { if (e.key === "Escape") cerrarTodo(); });
-
-function abrirFicha(id) {
-  const x = P.find(p => p.id === id);
-  let color = x.col[0], op = x.op.length === 1 ? x.op[0] : null, cant = 1, instalar = false;
-  const m = $("#modal");
+/* ── Carrito y favoritos ── */
+function agregar(p, color, op, silencio) {
+  const clave = `${p.id}|${color}|${op || ""}`;
+  const ya = carrito.find(i => i.clave === clave);
+  ya ? ya.cant++ : carrito.push({clave, id: p.id, nombre: p.nombre, color: p.colores.length > 1 ? color : "", op: op || "", opTitulo: p.opciones ? p.opciones.titulo : "", precio: precioDe(p), cant: 1});
+  guardar(K + "_carrito", carrito); contar();
+  if (!silencio) aviso(`Agregado: ${p.nombre}${color && p.colores.length > 1 ? " (" + color + ")" : ""}${op ? " · " + op : ""}`);
+}
+function alternarFav(id) { favoritos = favoritos.includes(id) ? favoritos.filter(x => x !== id) : [...favoritos, id]; guardar(K + "_favoritos", favoritos); contar(); pintar(); }
+function contar() {
+  const u = carrito.reduce((s, i) => s + i.cant, 0), total = carrito.reduce((s, i) => s + i.precio * i.cant, 0);
+  const gc = $("#globoCarrito"); gc.hidden = !u; gc.textContent = u;
+  const gf = $("#globoFav"); gf.hidden = !favoritos.length; gf.textContent = favoritos.length;
+  $("#btnCarrito").setAttribute("aria-label", `Carrito (${u})`);
+  const wa = $("#wa");
+  wa.href = carrito.length ? linkWA(mensajePedido()) : linkWA(`Hola 👋, quiero información sobre los productos de ${T.nombre}.`);
+  wa.innerHTML = ICO_WA + (carrito.length ? `Pedir (${cop(total)})` : "WhatsApp");
+  wa.setAttribute("aria-label", carrito.length ? "Enviar mi pedido por WhatsApp" : "Escríbenos por WhatsApp");
+}
+function mensajePedido() {
+  const u = carrito.reduce((s, i) => s + i.cant, 0), total = carrito.reduce((s, i) => s + i.precio * i.cant, 0);
+  return `Hola 👋, quiero confirmar este pedido en ${T.nombre}:\n\n` +
+    carrito.map((i, n) => `${n + 1}. ${i.nombre}${i.color || i.op ? ` (${[i.color && "color: " + i.color, i.op && (i.opTitulo || "opción").toLowerCase() + ": " + i.op].filter(Boolean).join(", ")})` : ""}\n   ${i.cant} x ${cop(i.precio)} = ${cop(i.precio * i.cant)}`).join("\n") +
+    `\n\n*Total (${u} ${u === 1 ? "artículo" : "artículos"}): ${cop(total)}*` +
+    (miMoto && T.motos ? `\nMi moto: ${miMoto.marca} ${miMoto.modelo} ${miMoto.anio || ""}` : "") +
+    `\n\n¿Me confirman disponibilidad y entrega?`;
+}
+function abrirPanel(tipo) {
+  const el = $("#panel");
   const render = () => {
-    const precio = precioDe(x, op);
-    m.innerHTML = `<div style="display:flex"><button class="cerrar" id="cerrarModal" aria-label="Cerrar">×</button></div>
-    <div class="ficha">
-      <div class="foto">${pieza(x.t, COL[color])}${x.cert ? `<span class="cert">${x.cert}</span>` : ""}</div>
-      <div>
-        <h2 style="font-size:36px">${esc(x.n)}</h2>
-        <div class="precio" style="margin:10px 0"><b style="font-size:32px">${cop(precio)}</b>${x.a && !x.precioOp?.[op] ? `<s>${cop(x.a)}</s>` : ""}</div>
-        <p class="nota">Págalo en cuotas con tarjeta de crédito o Addi.</p>
-        <p class="compat ${!x.u && !sirve(x) ? "no" : ""}" style="margin:6px 0">${x.u ? "✓ Universal: sirve para cualquier moto" : sirve(x) ? `✓ Compatible con tu ${esc(miMoto.modelo)}` : "Compatible con: " + esc(x.motos.join(", "))}</p>
-        ${x.col.length > 1 ? `<b>Color: ${color}</b><div class="opciones">${x.col.map(c => `<button class="color" data-c="${c}" aria-pressed="${c === color}" aria-label="${c}" style="background:${COL[c]}"></button>`).join("")}</div>` : ""}
-        <b>${x.cat === "cascos" || x.cat === "proteccion" ? "Talla" : "Opción"}</b>
-        <div class="opciones">${x.op.map(o => `<button class="op" data-o="${o}" aria-pressed="${o === op}">${o}</button>`).join("")}</div>
-        <label class="chk"><input type="checkbox" id="instalar" ${instalar ? "checked" : ""}> Quiero instalación gratis en el taller (Bogotá)</label>
-        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:14px">
-          <div class="cant"><button id="menos" aria-label="Menos">−</button><b style="min-width:26px;text-align:center">${cant}</b><button id="mas" aria-label="Más">+</button></div>
-          <button class="cta ro" id="agregar" style="flex:1;justify-content:center">Agregar al carrito</button>
-        </div>
-        <p class="nota" id="msgOp" style="color:var(--ro)" hidden>Elige una talla u opción para continuar.</p>
-        <dl class="specs">${Object.entries(x.specs).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
-        ${x.cat === "cascos" ? `<p><a href="#tallas" id="irTallas">¿No sabes tu talla? Calcúlala aquí</a></p>` : ""}
-        <p><a href="https://wa.me/${WA}?text=${encodeURIComponent(`Hola, quiero información de: ${x.n}${miMoto ? ` para mi ${miMoto.marca} ${miMoto.modelo}` : ""}`)}" target="_blank" rel="noopener">Preguntar por WhatsApp</a></p>
-      </div>
-    </div>`;
-    $("#cerrarModal").onclick = cerrarTodo;
-    const it = $("#irTallas"); if (it) it.onclick = cerrarTodo;
-    m.querySelectorAll("[data-c]").forEach(b => b.onclick = () => { color = b.dataset.c; render(); });
-    m.querySelectorAll("[data-o]").forEach(b => b.onclick = () => { op = b.dataset.o; render(); });
-    $("#instalar").onchange = e => { instalar = e.target.checked; };
-    $("#menos").onclick = () => { cant = Math.max(1, cant - 1); render(); };
-    $("#mas").onclick = () => { cant = Math.min(10, cant + 1); render(); };
-    $("#agregar").onclick = () => {
-      if (!op) { $("#msgOp").hidden = false; return; }
-      const l = carro.find(c => c.id === id && c.color === color && c.op === op && c.instalar === instalar);
-      l ? l.cant += cant : carro.push({id, color, op, cant, instalar});
-      guardar("torque_carro", carro); contar(); abrirCarrito();
-    };
+    let h = `<div class="linea"><strong>${tipo === "carrito" ? "Tu pedido" : "Tus me gusta"}</strong><button class="icono" id="cerrarPanel" aria-label="Cerrar">${X}</button></div>`;
+    if (tipo === "favoritos") {
+      const lista = T.productos.filter(p => favoritos.includes(p.id));
+      h += lista.length ? lista.map(p => `<div class="item"><span class="dib">${dib(p)}</span><div class="item-texto"><button class="enlace" data-abrir="${p.id}">${esc(p.nombre)}</button><span class="precio">${cop(precioDe(p))}</span></div><div class="item-acciones"><button class="principal chico" data-abrir="${p.id}">Agregar</button><button class="icono" data-fav="${p.id}" aria-label="Quitar ${esc(p.nombre)}">${corazon(true)}</button></div></div>`).join("")
+        : `<p class="vacio">Toca el corazón de los productos que te gusten y aparecerán aquí.</p>`;
+    } else {
+      const u = carrito.reduce((s, i) => s + i.cant, 0), total = carrito.reduce((s, i) => s + i.precio * i.cant, 0);
+      h += carrito.length ? carrito.map((i, n) => { const p = T.productos.find(x => x.id === i.id); const col = p.colores.find(c => c[0] === i.color) || p.colores[0];
+        return `<div class="item"><span class="dib">${dib(p, col[1])}</span><div class="item-texto"><span>${esc(i.nombre)}</span>${i.color ? `<span class="suave">Color: ${esc(i.color)}</span>` : ""}${i.op ? `<span class="suave">${esc(p.opciones.titulo)}: ${esc(i.op)}</span>` : ""}<span class="suave">${i.cant} x ${cop(i.precio)} = <strong class="precio">${cop(i.precio * i.cant)}</strong></span></div><span class="cant"><button class="sec" data-menos="${n}" aria-label="Quitar uno">−</button>${i.cant}<button class="sec" data-mas="${n}" aria-label="Agregar uno">+</button></span></div>`; }).join("") +
+        `<div class="resumen"><div class="linea sin-borde"><span>${u} ${u === 1 ? "artículo" : "artículos"}</span><strong class="precio grande">Total ${cop(total)}</strong></div><a class="btn-wa" href="${linkWA(mensajePedido())}" target="_blank" rel="noopener">${ICO_WA} Confirmar pedido por WhatsApp</a><p class="suave" style="text-align:center">${esc(T.notaPedido)}</p><button class="enlace vaciar" id="vaciar">Vaciar carrito</button></div>`
+        : `<p class="vacio">Tu carrito está vacío. Agrega productos para armar el pedido.</p>`;
+    }
+    el.innerHTML = h;
+    $("#cerrarPanel").onclick = cerrarPanel;
+    el.querySelectorAll("[data-abrir]").forEach(b => b.onclick = () => { cerrarPanel(); abrirDetalle(+b.dataset.abrir); });
+    el.querySelectorAll("[data-fav]").forEach(b => b.onclick = () => { alternarFav(+b.dataset.fav); render(); });
+    el.querySelectorAll("[data-menos]").forEach(b => b.onclick = () => { const i = carrito[+b.dataset.menos]; i.cant > 1 ? i.cant-- : carrito.splice(+b.dataset.menos, 1); guardar(K + "_carrito", carrito); contar(); render(); });
+    el.querySelectorAll("[data-mas]").forEach(b => b.onclick = () => { carrito[+b.dataset.mas].cant++; guardar(K + "_carrito", carrito); contar(); render(); });
+    const v = $("#vaciar");
+    if (v) v.onclick = () => { if (v.dataset.ok) { carrito = []; guardar(K + "_carrito", carrito); contar(); render(); } else { v.dataset.ok = 1; v.textContent = "¿Seguro? Toca otra vez para vaciar"; } };
   };
-  render(); $("#carrito").hidden = true; abrir(m);
+  render(); $("#fondoPanel").hidden = false;
 }
+function cerrarPanel() { $("#fondoPanel").hidden = true; }
+$("#fondoPanel").onclick = e => { if (e.target.id === "fondoPanel") cerrarPanel(); };
+$("#btnCarrito").onclick = () => abrirPanel("carrito");
+$("#btnFav").onclick = () => abrirPanel("favoritos");
 
-function contar() { $("#numCarrito").textContent = carro.reduce((s, c) => s + c.cant, 0); }
-function abrirCarrito() {
-  $("#modal").hidden = true;
-  const el = $("#carrito");
-  const sub = carro.reduce((s, c) => s + precioDe(P.find(p => p.id === c.id), c.op) * c.cant, 0);
-  const envio = !sub || sub >= GRATIS ? 0 : ENVIO;
-  const falta = Math.max(0, GRATIS - sub);
-  el.innerHTML = `<div style="display:flex;align-items:center"><h2 style="font-size:34px">Tu carrito</h2><button class="cerrar" id="cerrarCarrito" aria-label="Cerrar">×</button></div>
-  ${carro.length ? `
-    <div class="meta-envio">${falta ? `Te faltan <b>${cop(falta)}</b> para el envío gratis` : `<b>¡Tienes envío gratis!</b>`}<div class="bar"><i style="width:${Math.min(100, sub / GRATIS * 100)}%"></i></div></div>
-    ${carro.map((c, i) => { const x = P.find(p => p.id === c.id); return `<div class="item"><div class="mini">${pieza(x.t, COL[c.color])}</div><div><b>${esc(x.n)}</b><br><small>${c.op}${x.col.length > 1 ? " · " + c.color : ""}${c.instalar ? " · con instalación" : ""}</small><br><div class="cant" style="margin-top:6px"><button data-menos="${i}" aria-label="Menos">−</button><b style="min-width:22px;text-align:center">${c.cant}</b><button data-mas="${i}" aria-label="Más">+</button></div></div><div style="text-align:right;white-space:nowrap"><b>${cop(precioDe(x, c.op) * c.cant)}</b><br><button class="quitar" data-quitar="${i}">Quitar</button></div></div>`; }).join("")}
-    <div style="margin:16px 0 4px"><div class="total"><span>Subtotal</span><b>${cop(sub)}</b></div><div class="total" style="font-size:16px"><span>Envío</span><span>${envio ? cop(envio) : "Gratis"}</span></div><div class="total" style="font-size:22px"><span>Total</span><b>${cop(sub + envio)}</b></div></div>
-    <form class="form" id="formPedido">
-      <label for="pNombre">Nombre completo</label><input id="pNombre" required autocomplete="name">
-      <label for="pCiudad">Ciudad</label><input id="pCiudad" required autocomplete="address-level2">
-      <label for="pEntrega">Entrega</label><select id="pEntrega"><option>Envío a domicilio</option><option>Recoger en la tienda (Bogotá)</option><option>Instalar en el taller (Bogotá)</option></select>
-      <label for="pDir">Dirección (si es a domicilio)</label><input id="pDir" autocomplete="street-address">
-      <label for="pPago">Forma de pago</label><select id="pPago"><option>Contraentrega (efectivo)</option><option>Nequi</option><option>Daviplata</option><option>PSE / transferencia</option><option>Tarjeta de crédito</option><option>Addi (cuotas)</option></select>
-      <button class="cta" type="submit" style="background:#25d366;color:#fff;width:100%;justify-content:center;margin-top:16px">Enviar pedido por WhatsApp</button>
-      <p class="nota">Un asesor confirma disponibilidad, compatibilidad y el total por WhatsApp antes de cobrar.</p>
-    </form>
-    <div id="enlacePedido"></div>` : `<p class="vacio" style="padding:40px 0">Tu carrito está vacío.<br><a href="#catalogo" id="irTienda">Ver productos</a></p>`}`;
-  $("#cerrarCarrito").onclick = cerrarTodo;
-  const it = $("#irTienda"); if (it) it.onclick = cerrarTodo;
-  const cambiar = () => { guardar("torque_carro", carro); contar(); abrirCarrito(); };
-  el.querySelectorAll("[data-menos]").forEach(b => b.onclick = () => { const l = carro[+b.dataset.menos]; l.cant > 1 ? l.cant-- : carro.splice(+b.dataset.menos, 1); cambiar(); });
-  el.querySelectorAll("[data-mas]").forEach(b => b.onclick = () => { carro[+b.dataset.mas].cant++; cambiar(); });
-  el.querySelectorAll("[data-quitar]").forEach(b => b.onclick = () => { carro.splice(+b.dataset.quitar, 1); cambiar(); });
-  const f = $("#formPedido");
-  if (f) f.onsubmit = e => {
-    e.preventDefault();
-    const lineas = carro.map(c => { const x = P.find(p => p.id === c.id); return `• ${c.cant} x ${x.n} (${c.op}${x.col.length > 1 ? ", " + c.color : ""}${c.instalar ? ", con instalación" : ""}) – ${cop(precioDe(x, c.op) * c.cant)}`; }).join("\n");
-    const msg = `¡Hola Torque Moto! Quiero hacer este pedido:\n\n${lineas}\n\nSubtotal: ${cop(sub)}\nEnvío: ${envio ? cop(envio) : "Gratis"}\nTotal: ${cop(sub + envio)}\n\nNombre: ${$("#pNombre").value}\nCiudad: ${$("#pCiudad").value}\nEntrega: ${$("#pEntrega").value}${$("#pDir").value ? "\nDirección: " + $("#pDir").value : ""}\nPago: ${$("#pPago").value}${miMoto ? `\nMi moto: ${miMoto.marca} ${miMoto.modelo} ${miMoto.anio}` : ""}`;
-    $("#enlacePedido").innerHTML = `<p class="meta-envio">Tu pedido está listo. Toca el botón para abrir WhatsApp y enviarlo:<br><a class="cta" style="background:#25d366;color:#fff;margin-top:8px" href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Abrir WhatsApp</a></p>`;
+/* ── Detalle del producto ── */
+function abrirDetalle(id) {
+  const p = T.productos.find(x => x.id === id);
+  let color = p.colores[0][0], op = p.opciones && p.opciones.valores.length === 1 ? p.opciones.valores[0] : null, idx = 0;
+  const combo = (p.combo || []).map(i => T.productos.find(x => x.id === i)).filter(Boolean).slice(0, 3);
+  const el = $("#detalle");
+  const render = () => {
+    const fav = favoritos.includes(p.id);
+    const totalCombo = precioDe(p) + combo.reduce((s, x) => s + precioDe(x), 0);
+    el.setAttribute("aria-label", p.nombre);
+    el.innerHTML = `<button class="icono cerrar" id="cerrarDetalle" aria-label="Cerrar">${X}</button>
+      <div class="galeria"><div class="carrusel" id="carrusel">${p.colores.map(c => `<div class="lamina">${T.dibujo(p.tipo, c[1])}</div>`).join("")}</div>
+      ${p.colores.length > 1 ? `<button class="icono flecha izq" id="ant" aria-label="Foto anterior">${flecha(true)}</button><button class="icono flecha der" id="sig" aria-label="Foto siguiente">${flecha(false)}</button><div class="puntos">${p.colores.map((c, i) => `<span class="${i === idx ? "on" : ""}"></span>`).join("")}</div>` : ""}</div>
+      <div class="detalle-info">
+        <div class="linea sin-borde"><h2>${esc(p.nombre)}</h2><button class="icono" id="favDetalle" aria-pressed="${fav}" aria-label="${fav ? "Quitar de me gusta" : "Me gusta"}">${corazon(fav)}</button></div>
+        <p class="precio grande">${cop(precioDe(p))}${p.oferta ? `<span class="tachado">${cop(p.precio)}</span>` : ""}</p>
+        ${T.motos ? `<p class="compat ${sirve(p) ? "" : "no"}">${p.universal ? "✓ Universal: sirve para cualquier moto" : sirve(p) ? `✓ Compatible con tu ${esc(miMoto.modelo)}` : "Compatible con: " + esc((p.motos || []).join(", "))}</p>` : ""}
+        <p>${esc(p.desc)}</p>
+        ${p.colores.length > 1 ? `<div><p><strong>Color:</strong> ${esc(color)}</p><div class="fila" style="margin-top:.4rem">${p.colores.map((c, i) => `<button class="chip ${c[0] === color ? "on" : ""}" data-color="${i}"><span class="punto" style="background:${c[1]}"></span>${esc(c[0])}</button>`).join("")}</div></div>` : ""}
+        ${p.opciones ? `<div><p><strong>${esc(p.opciones.titulo)}:</strong> ${op ? esc(op) : "elige una"}</p><div class="fila" style="margin-top:.4rem">${p.opciones.valores.map(v => `<button class="chip op ${v === op ? "on" : ""}" data-op="${esc(v)}" ${(p.opciones.agotadas || []).includes(v) ? "disabled title='Agotada'" : ""}>${esc(v)}</button>`).join("")}</div></div>` : ""}
+        <p class="alerta" id="faltaOp" hidden>Elige ${p.opciones ? esc(p.opciones.titulo.toLowerCase()) : ""} para continuar.</p>
+        <button class="principal" id="agregarDetalle">Agregar al carrito</button>
+        ${p.extra ? T.extras[p.extra] || "" : ""}
+        ${combo.length ? `<div class="combo"><h3>Arma tu combo</h3><p class="suave">Lleva este producto junto con:</p>${[p, ...combo].map(x => `<div class="combo-item"><span class="dib">${dib(x)}</span>${x.id === p.id ? `<span>${esc(x.nombre)}</span>` : `<button class="enlace" data-abrir="${x.id}">${esc(x.nombre)}</button>`}<strong>${cop(precioDe(x))}</strong></div>`).join("")}<div class="linea sin-borde"><span>Total del combo</span><strong class="precio">${cop(totalCombo)}</strong></div><button class="secundario" id="comboDetalle">Agregar combo al carrito</button></div>` : ""}
+      </div>`;
+    const car = $("#carrusel");
+    const irA = i => { idx = (i + p.colores.length) % p.colores.length; color = p.colores[idx][0]; render(); };
+    car.scrollLeft = idx * car.clientWidth;
+    let tm;
+    car.onscroll = () => { clearTimeout(tm); tm = setTimeout(() => { const n = Math.round(car.scrollLeft / car.clientWidth); if (n !== idx && p.colores[n]) { idx = n; color = p.colores[n][0]; render(); } }, 140); };
+    const a = $("#ant"), s = $("#sig");
+    if (a) a.onclick = () => irA(idx - 1);
+    if (s) s.onclick = () => irA(idx + 1);
+    el.onkeydown = e => { if (e.key === "ArrowLeft" && a) irA(idx - 1); if (e.key === "ArrowRight" && s) irA(idx + 1); };
+    $("#cerrarDetalle").onclick = cerrarDetalle;
+    $("#favDetalle").onclick = () => { alternarFav(p.id); render(); };
+    el.querySelectorAll("[data-color]").forEach(b => b.onclick = () => irA(+b.dataset.color));
+    el.querySelectorAll("[data-op]").forEach(b => b.onclick = () => { op = b.dataset.op; render(); });
+    el.querySelectorAll("[data-abrir]").forEach(b => b.onclick = () => abrirDetalle(+b.dataset.abrir));
+    const necesitaOp = () => { if (p.opciones && !op) { $("#faltaOp").hidden = false; return true; } return false; };
+    $("#agregarDetalle").onclick = () => { if (necesitaOp()) return; agregar(p, color, op); cerrarDetalle(); };
+    const cd = $("#comboDetalle");
+    if (cd) cd.onclick = () => { if (necesitaOp()) return; agregar(p, color, op, true); combo.forEach(x => agregar(x, x.colores[0][0], x.opciones ? x.opciones.valores[0] : "", true)); aviso(`Agregaste el combo de ${combo.length + 1} productos`); cerrarDetalle(); };
   };
-  abrir(el);
+  $("#fondoDetalle").hidden = false; render();
 }
-$("#abrirCarrito").onclick = abrirCarrito;
+function cerrarDetalle() { $("#fondoDetalle").hidden = true; }
+$("#fondoDetalle").onclick = e => { if (e.target.id === "fondoDetalle") cerrarDetalle(); };
+addEventListener("keydown", e => { if (e.key === "Escape") { cerrarDetalle(); cerrarPanel(); } });
 
-/* ── Guía de tallas de casco ── */
-$("#tablaTallas").innerHTML = TALLAS.map(([t, c]) => `<tr data-t="${t}"><td><b>${t}</b></td><td>${c}</td></tr>`).join("");
-function calcular() {
-  const v = parseFloat($("#cm").value);
-  const r = $("#resTalla");
-  document.querySelectorAll("#tablaTallas tr").forEach(tr => tr.style.background = "");
-  if (!(v >= 53 && v <= 64)) { r.textContent = v ? "Fuera de la tabla: escríbenos y te asesoramos." : ""; return; }
-  const i = Math.min(5, Math.floor((v - 53) / 2));
-  r.textContent = `→ Tu talla es ${TALLAS[i][0]}`;
-  document.querySelector(`#tablaTallas tr[data-t="${TALLAS[i][0]}"]`).style.background = "var(--ro2)";
-}
-$("#cm").oninput = calcular; calcular();
-$("#medir").innerHTML = `<svg viewBox="0 0 320 260"><ellipse cx="160" cy="240" rx="90" ry="10" fill="#000" opacity=".12"/>
-<path d="M90 230q-6-50 10-70-30-30-24-80 10-60 84-64 74 4 84 64 6 50-24 80 16 20 10 70z" fill="#d9a77c" stroke="#16181b" stroke-width="5"/>
-<path d="M76 90q6-74 84-74t84 74q-30-30-84-30T76 90z" fill="#2a2d33"/>
-<ellipse cx="160" cy="100" rx="96" ry="22" fill="none" stroke="#e10600" stroke-width="7" stroke-dasharray="14 8"/>
-<circle cx="128" cy="128" r="6" fill="#16181b"/><circle cx="192" cy="128" r="6" fill="#16181b"/><path d="M140 176q20 12 40 0" fill="none" stroke="#16181b" stroke-width="5" stroke-linecap="round"/>
-<rect x="232" y="60" width="78" height="36" rx="6" fill="#ffd400" stroke="#16181b" stroke-width="4"/><text x="271" y="85" text-anchor="middle" font-family="Barlow Condensed" font-weight="800" font-size="22" fill="#16181b">57 cm</text></svg>`;
-
-/* ── Mapa ── */
+/* ── Mapa ilustrado ── */
 function dibujarMapa() {
   const el = $("#mapa"), W = el.clientWidth, H = el.clientHeight;
-  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="100%"><rect width="${W}" height="${H}" fill="#24272d"/>
-  <path d="M0 ${H*.3}H${W}M0 ${H*.72}H${W}M${W*.25} 0V${H}M${W*.66} 0V${H}" stroke="#3a3e46" stroke-width="14"/>
-  <path d="M0 ${H*.95}L${W} ${H*.1}" stroke="#4a4f58" stroke-width="22"/>
-  <g transform="translate(${W*.46} ${H*.56})"><path d="M0 0c-14-18-20-26-20-36a20 20 0 0 1 40 0c0 10-6 18-20 36z" fill="#e10600" stroke="#fff" stroke-width="3"/><circle cx="0" cy="-36" r="7" fill="#fff"/></g>
-  <text x="${W*.46 + 26}" y="${H*.56 - 30}" font-weight="700" font-size="14" fill="#fff" style="paint-order:stroke;stroke:#24272d;stroke-width:4px">Torque Moto</text></svg>`;
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="100%"><rect width="${W}" height="${H}" fill="#fff"/>
+  <path d="M0 ${H * .3}H${W}M0 ${H * .74}H${W}M${W * .24} 0V${H}M${W * .7} 0V${H}" stroke="#ececec" stroke-width="16"/>
+  <path d="M0 ${H * .95}L${W} ${H * .12}" stroke="#e0e0e0" stroke-width="24"/>
+  <rect x="${W * .3}" y="${H * .38}" width="${W * .3}" height="${H * .28}" rx="6" fill="#f4f4f4"/>
+  <g transform="translate(${W * .45} ${H * .54})"><path d="M0 0c-15-19-22-28-22-38a22 22 0 0 1 44 0c0 10-7 19-22 38z" fill="#000"/><circle cx="0" cy="-38" r="8" fill="#fff"/></g>
+  <text x="${W * .45 + 30}" y="${H * .54 - 36}" font-weight="800" font-size="14" fill="#000" style="paint-order:stroke;stroke:#fff;stroke-width:4px">${esc(T.nombre)}</text></svg>`;
 }
 const roMapa = new ResizeObserver(dibujarMapa); roMapa.observe($("#mapa"));
 
-mostrarMoto(); marcarChips(); contar(); pintar();
+pintarCats(); pintarPlaca(); contar(); pintar();
 }
 </script>
