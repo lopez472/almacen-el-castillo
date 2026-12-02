@@ -1,0 +1,521 @@
+<title>Alma Urbana Tienda</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Alma Urbana: ropa urbana para mujer y hombre en Colombia. Envíos a todo el país, pago contraentrega, Nequi y PSE. Cambios gratis por 30 días.">
+<meta property="og:title" content="Alma Urbana · Ropa urbana con envío a toda Colombia">
+<meta property="og:description" content="Camisetas, jeans, vestidos, buzos y accesorios. Pide por WhatsApp y paga contraentrega.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ClothingStore","name":"Alma Urbana","description":"Tienda de ropa urbana para mujer y hombre","telephone":"+57 300 555 0123","priceRange":"$$","currenciesAccepted":"COP","paymentAccepted":"Efectivo, Nequi, Daviplata, PSE, Tarjeta de crédito","address":{"@type":"PostalAddress","streetAddress":"Calle 10 # 43-25, local 104","addressLocality":"Medellín","addressRegion":"Antioquia","addressCountry":"CO"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"10:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"11:00","closes":"18:00"}]}
+</script>
+<style>
+/* VOICE occasion: boutique de barrio con actitud, segura y alegre
+   IDEA etiqueta de precio colgada de un hilo: todas las tarjetas y el héroe se comportan como tags de ropa
+   PICTURE perchero ilustrado con las prendas del catálogo en sus colores reales
+   COLOUR blanco puro, tinta #1b1720, fucsia #e0336f dominante, ciruela #2a1631 de apoyo, girasol #ffc531 acento
+   TYPE Syne 800 (titulares) + DM Sans (texto)
+   LAYOUT laptop: título y oferta a la izquierda, perchero a la derecha a sangre; teléfono: título, perchero, botones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141016);--ink:light-dark(#1b1720,#f4eef6);--sub:light-dark(#5d5563,#b9aec0);--fu:light-dark(#e0336f,#ff5c8f);--fu2:light-dark(#fde6ee,#3a1426);--ci:light-dark(#2a1631,#24132b);--gi:#ffc531;--panel:light-dark(#f7f3f8,#1e1822);--borde:light-dark(#e8e1ea,#33293a);--ok:#14995a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Syne,"DM Sans",sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(30px,4vw,44px)}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.in{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--borde);padding:10px max(5vw,16px)}
+.barra{display:flex;align-items:center;gap:14px}
+.logo{font:800 22px/1 Syne,sans-serif;text-decoration:none;letter-spacing:-.03em;white-space:nowrap}
+.logo b{color:var(--fu)}
+nav.menu{display:flex;gap:18px;margin-left:12px}
+nav.menu a{text-decoration:none;font-weight:500;color:var(--sub)}
+nav.menu a:hover{color:var(--ink)}
+.buscador{flex:1;display:flex;max-width:340px;margin-left:auto}
+.buscador input{width:100%;font:inherit;font-size:16px;padding:9px 14px;border:1.5px solid var(--borde);border-radius:999px;background:var(--panel);color:var(--ink)}
+.icono{position:relative;border:0;background:var(--ci);color:#fff;border-radius:999px;height:42px;padding:0 16px;display:flex;align-items:center;gap:8px;font-weight:700}
+.icono .n{background:var(--gi);color:#1b1720;border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:13px}
+.aviso-top{background:var(--ci);color:#fff;text-align:center;font-size:14px;padding:8px 16px}
+.aviso-top b{color:var(--gi)}
+/* héroe */
+.hero{background:var(--fu);color:#fff;position:relative;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center}
+.hero h1{font-size:clamp(34px,4.6vw,62px);font-weight:800}
+.hero p{font-size:19px;max-width:30em;margin:18px 0 26px}
+.cta{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:15px 26px;font-weight:700;font-size:17px;text-decoration:none;min-height:48px}
+.cta.claro{background:#fff;color:#1b1720}
+.cta.borde{background:transparent;color:#fff;border:2px solid #fff}
+.cta.fu{background:var(--fu);color:#fff}
+.botones{display:flex;flex-wrap:wrap;gap:12px}
+.cupon{display:inline-flex;align-items:center;gap:10px;margin-top:22px;background:var(--gi);color:#1b1720;border-radius:10px;padding:8px 14px;font-weight:700}
+.cupon code{font:800 16px Syne,sans-serif;letter-spacing:.04em;white-space:nowrap}
+.perchero{position:relative;height:clamp(300px,34vw,460px)}
+.perchero svg{position:absolute;inset:0;width:100%;height:100%}
+/* beneficios */
+.beneficios{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.beneficio{display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:14px;background:var(--panel)}
+.beneficio svg{flex:none;width:34px;height:34px;color:var(--fu)}
+.beneficio b{display:block}
+.beneficio span{color:var(--sub);font-size:14px}
+/* categorías */
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.cat{border:0;border-radius:18px;padding:18px 16px 0;text-align:left;color:#fff;position:relative;overflow:hidden;min-height:210px;display:flex;flex-direction:column}
+.cat h3{font-size:26px}
+.cat span{opacity:.85;font-size:14px}
+.cat svg{margin-top:auto;align-self:center;width:62%;height:auto}
+.cab{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px}
+.cab p{color:var(--sub);margin:6px 0 0}
+/* catálogo */
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 18px;align-items:center}
+.chip{border:1.5px solid var(--borde);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:500;min-height:40px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filtros select{font:inherit;font-size:16px;padding:8px 12px;border-radius:999px;border:1.5px solid var(--borde);background:var(--bg);color:var(--ink);margin-left:auto;min-height:40px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.prod{position:relative;display:flex;flex-direction:column;background:var(--bg);border-radius:18px}
+.foto{position:relative;aspect-ratio:4/5;border-radius:18px;display:grid;place-items:center;overflow:hidden;border:0;padding:0;width:100%}
+.foto svg{width:78%;height:auto;transition:transform .35s}
+.prod:hover .foto svg{transform:scale(1.05) rotate(-2deg)}
+.tag{position:absolute;top:12px;left:12px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px}
+.tag.oferta{background:var(--gi);color:#1b1720}
+.fav{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:color-mix(in srgb,#fff 85%,transparent);display:grid;place-items:center;color:#1b1720}
+.fav[aria-pressed=true]{color:var(--fu)}
+.prod h3{font:700 16px/1.3 "DM Sans",sans-serif;letter-spacing:0;margin:12px 2px 2px}
+.precio{display:flex;gap:8px;align-items:baseline;margin:0 2px;white-space:nowrap}
+.precio b{font-size:18px}
+.precio s{color:var(--sub);font-size:14px}
+.swatches{display:flex;gap:6px;margin:8px 2px 0}
+.sw{width:18px;height:18px;border-radius:50%;border:2px solid var(--bg);box-shadow:0 0 0 1px var(--borde)}
+.vacio{grid-column:1/-1;text-align:center;color:var(--sub);padding:50px 0}
+/* lookbook / club */
+.club{background:var(--ci);color:#fff}
+.club .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
+.club p{color:#e4d6ea;font-size:18px}
+.club form{display:flex;gap:10px;flex-wrap:wrap}
+.club input{flex:1;min-width:200px;font:inherit;font-size:16px;padding:14px 16px;border-radius:999px;border:0}
+.ok-msg{color:var(--gi);font-weight:700;margin-top:10px}
+/* pasos y reseñas */
+.pasos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
+.paso{border-top:3px solid var(--fu);padding-top:14px}
+.paso b{font:800 20px Syne,sans-serif;display:block;margin-bottom:4px}
+.paso p{margin:0;color:var(--sub)}
+.resenas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.resena{background:var(--panel);border-radius:18px;padding:20px}
+.estrellas{color:var(--gi);letter-spacing:2px;font-size:18px}
+.resena p{margin:8px 0 12px}
+.resena small{color:var(--sub)}
+/* faq + ubicación */
+.dos{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px}
+details{border-bottom:1px solid var(--borde);padding:14px 0}
+summary{font-weight:700;cursor:pointer;font-size:17px}
+details p{color:var(--sub);margin:8px 0 0}
+.tienda{background:var(--fu2);border-radius:20px;padding:24px}
+.tienda dl{margin:14px 0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
+.tienda dt{font-weight:700}
+.tienda dd{margin:0;color:var(--sub)}
+.mapa{height:150px;border-radius:14px;margin-bottom:14px;background:var(--bg);overflow:hidden}
+footer{background:#120c15;color:#d9cfe0;font-size:15px}
+footer .in{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:24px}
+footer h4{color:#fff;margin:0 0 10px;font-size:16px}
+footer a{display:block;color:#d9cfe0;text-decoration:none;padding:3px 0}
+footer a:hover{color:#fff}
+.pagos{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pagos span{background:#2a2030;border-radius:6px;padding:4px 8px;font-size:13px}
+.legal{border-top:1px solid #2a2030;margin-top:26px;padding-top:16px;font-size:13px;color:#a99db0;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+.wa{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:25;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.wa svg{width:32px;height:32px}
+/* paneles */
+.capa{position:fixed;inset:0;background:rgba(10,6,12,.55);z-index:40}
+.panel{position:fixed;z-index:41;background:var(--bg);color:var(--ink);overflow:auto}
+.carrito{top:0;right:0;bottom:0;width:min(440px,100%);padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column}
+.modal{left:50%;top:50%;transform:translate(-50%,-50%);width:min(920px,calc(100% - 24px));max-height:calc(100% - 24px);border-radius:22px;padding:22px}
+.cerrar{border:0;background:var(--panel);color:var(--ink);width:40px;height:40px;border-radius:50%;font-size:20px;margin-left:auto;display:grid;place-items:center}
+.ficha{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.ficha .foto{aspect-ratio:1}
+.tallas,.colores{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.talla{min-width:48px;height:44px;border-radius:10px;border:1.5px solid var(--borde);background:var(--bg);color:var(--ink);font-weight:700}
+.talla[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.talla:disabled{opacity:.35;text-decoration:line-through}
+.color{width:36px;height:36px;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 1.5px var(--borde)}
+.color[aria-pressed=true]{box-shadow:0 0 0 2.5px var(--ink)}
+.cant{display:inline-flex;align-items:center;border:1.5px solid var(--borde);border-radius:999px}
+.cant button{border:0;background:none;color:var(--ink);width:40px;height:40px;font-size:18px}
+.guia{overflow-x:auto}
+.guia table{border-collapse:collapse;width:100%;font-size:14px}
+.guia th,.guia td{padding:6px 8px;border-bottom:1px solid var(--borde);text-align:center;white-space:nowrap}
+.item{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--borde)}
+.item .mini{width:64px;height:64px;border-radius:12px;display:grid;place-items:center}
+.item .mini svg{width:76%}
+.item small{color:var(--sub)}
+.quitar{border:0;background:none;color:var(--sub);text-decoration:underline;font-size:13px;padding:0}
+.meta-envio{background:var(--panel);border-radius:12px;padding:12px;margin:14px 0;font-size:14px}
+.meta-envio .bar{height:8px;background:var(--borde);border-radius:9px;margin-top:8px;overflow:hidden}
+.meta-envio .bar i{display:block;height:100%;background:var(--fu);border-radius:9px}
+.form label{display:block;font-weight:700;font-size:14px;margin:10px 0 4px}
+.form input,.form select,.form textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;border-radius:10px;border:1.5px solid var(--borde);background:var(--bg);color:var(--ink)}
+.total{display:flex;justify-content:space-between;font-size:18px;margin:6px 0}
+.nota{font-size:13px;color:var(--sub)}
+:focus-visible{outline:3px solid var(--gi);outline-offset:2px}
+@media (max-width:980px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}nav.menu{display:none}footer .in{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.hero .in,.club .in,.dos,.ficha{grid-template-columns:1fr}.beneficios,.cats,.pasos{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.resenas{grid-template-columns:1fr}.buscador{display:none}.perchero{height:300px}.filtros select{margin-left:0}}
+@media (max-width:760px){.hero .texto{display:contents}.hero h1{order:1}.hero .perchero{order:2}.hero p{order:3;margin:0}.hero .botones{order:4}.hero .cupon{order:5;margin-top:0}}
+@media (max-width:420px){.icono .txt{display:none}.hero h1{font-size:32px}.hero p{font-size:17px;margin:12px 0 18px}.perchero{height:240px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="aviso-top">Envío <b>gratis</b> desde $199.900 · Paga al recibir en todo Colombia</div>
+<header>
+  <div class="barra in">
+    <a class="logo" href="#inicio">alma<b>urbana</b></a>
+    <nav class="menu" aria-label="Principal">
+      <a href="#catalogo">Tienda</a><a href="#categorias">Categorías</a><a href="#como-comprar">Cómo comprar</a><a href="#preguntas">Ayuda</a><a href="#tienda">Tienda física</a>
+    </nav>
+    <form class="buscador" role="search" id="formBuscar"><input id="buscar" type="search" placeholder="Busca jeans, vestidos, buzos…" aria-label="Buscar productos"></form>
+    <button class="icono" id="abrirCarrito" aria-label="Abrir carrito"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="txt">Bolsa</span><span class="n" id="numCarrito">0</span></button>
+  </div>
+</header>
+
+<main id="inicio">
+<section class="hero band">
+  <div class="in">
+    <div class="texto">
+      <h1>Viste como eres, no como te dicen.</h1>
+      <p>Ropa urbana para mujer y hombre, diseñada y confeccionada en Medellín. Pide hoy y recíbela en 1 a 4 días hábiles en cualquier ciudad de Colombia.</p>
+      <div class="botones">
+        <a class="cta claro" href="#catalogo">Ver colección</a>
+        <a class="cta borde" href="#categorias">Explorar categorías</a>
+      </div>
+      <div class="cupon">10% en tu primera compra con <code>ALMA10</code></div>
+    </div>
+    <div class="perchero" id="perchero" aria-label="Perchero con prendas de la nueva colección" role="img"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in beneficios">
+    <div class="beneficio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><div><b>Envíos a toda Colombia</b><span>1 a 4 días hábiles con guía de rastreo</span></div></div>
+    <div class="beneficio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/></svg><div><b>Paga como quieras</b><span>Contraentrega, Nequi, Daviplata, PSE y tarjeta</span></div></div>
+    <div class="beneficio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg><div><b>Cambios gratis 30 días</b><span>Si no te queda, te la cambiamos sin costo</span></div></div>
+    <div class="beneficio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><div><b>Compra segura</b><span>Asesoría real por WhatsApp antes de pagar</span></div></div>
+  </div>
+</section>
+
+<section class="band" id="categorias" style="padding-top:0">
+  <div class="in">
+    <div class="cab"><div><h2>Compra por categoría</h2><p>Lo que más se llevan esta temporada.</p></div></div>
+    <div class="cats" id="cats"></div>
+  </div>
+</section>
+
+<section class="band" id="catalogo" style="padding-top:0">
+  <div class="in">
+    <div class="cab"><div><h2>Nueva colección</h2><p id="conteo">Cargando productos…</p></div></div>
+    <div class="filtros" id="filtros">
+      <button class="chip" aria-pressed="true" data-f="todo">Todo</button>
+      <button class="chip" aria-pressed="false" data-f="mujer">Mujer</button>
+      <button class="chip" aria-pressed="false" data-f="hombre">Hombre</button>
+      <button class="chip" aria-pressed="false" data-f="accesorios">Accesorios</button>
+      <button class="chip" aria-pressed="false" data-f="oferta">En oferta</button>
+      <button class="chip" aria-pressed="false" data-f="favoritos">♥ Favoritos</button>
+      <select id="orden" aria-label="Ordenar"><option value="nuevo">Más nuevos</option><option value="menor">Precio: menor a mayor</option><option value="mayor">Precio: mayor a menor</option><option value="vendido">Más vendidos</option></select>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="club band">
+  <div class="in">
+    <div><h2>Únete al Club Alma</h2><p>Lanzamientos antes que nadie, ventas privadas y un cupón de bienvenida. Un correo a la semana, nada de spam.</p></div>
+    <div>
+      <form id="formClub"><input id="correoClub" type="email" required placeholder="tu correo electrónico" aria-label="Correo electrónico"><button class="cta fu" type="submit">Quiero unirme</button></form>
+      <div class="ok-msg" id="okClub" hidden></div>
+      <p class="nota" style="color:#cbb9d4;margin-top:10px">Al suscribirte aceptas nuestra política de tratamiento de datos (Ley 1581 de 2012).</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="como-comprar">
+  <div class="in">
+    <h2>Comprar es así de fácil</h2>
+    <div class="pasos">
+      <div class="paso"><b>1. Elige</b><p>Agrega tus prendas a la bolsa con talla y color.</p></div>
+      <div class="paso"><b>2. Confirma</b><p>Escribe tus datos y envía el pedido por WhatsApp.</p></div>
+      <div class="paso"><b>3. Paga</b><p>Al recibir, o antes por Nequi, Daviplata, PSE o tarjeta.</p></div>
+      <div class="paso"><b>4. Recibe</b><p>Te enviamos la guía para que sigas tu paquete.</p></div>
+    </div>
+    <div class="resenas">
+      <div class="resena"><div class="estrellas">★★★★★</div><p>El jean mom fit me quedó perfecto y me ayudaron por WhatsApp con la talla. Llegó a Cali en dos días.</p><small>Valentina R. · Cali</small></div>
+      <div class="resena"><div class="estrellas">★★★★★</div><p>Pedí un buzo oversize, lo cambié por otra talla sin costo y en una semana ya tenía el nuevo.</p><small>Andrés M. · Bogotá</small></div>
+      <div class="resena"><div class="estrellas">★★★★☆</div><p>Buena tela y buen precio. Pagué contraentrega y todo llegó como en las fotos.</p><small>Laura G. · Barranquilla</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="preguntas" style="padding-top:0">
+  <div class="in dos">
+    <div>
+      <h2>Preguntas frecuentes</h2>
+      <details open><summary>¿Cuánto cuesta el envío y cuánto tarda?</summary><p>El envío cuesta $12.900 a cualquier ciudad y es gratis en compras desde $199.900. Ciudades principales: 1 a 2 días hábiles; resto del país: 2 a 4 días hábiles.</p></details>
+      <details><summary>¿Puedo pagar contraentrega?</summary><p>Sí. Pagas en efectivo al recibir. También aceptamos Nequi, Daviplata, transferencia, PSE y tarjetas de crédito.</p></details>
+      <details><summary>¿Cómo funcionan los cambios?</summary><p>Tienes 30 días para cambiar talla o color. La prenda debe estar sin uso y con etiquetas. El primer cambio es gratis.</p></details>
+      <details><summary>¿Cómo sé mi talla?</summary><p>Cada producto tiene su guía de medidas. Si dudas, escríbenos por WhatsApp con tu estatura y peso y te recomendamos la talla.</p></details>
+      <details><summary>¿Puedo retractarme de mi compra?</summary><p>Sí. Según el Estatuto del Consumidor (Ley 1480 de 2011) tienes 5 días hábiles desde la entrega para ejercer el derecho de retracto en compras a distancia.</p></details>
+    </div>
+    <aside class="tienda" id="tienda">
+      <h3 style="font-size:26px">Visítanos</h3>
+      <div class="mapa" id="mapa" role="img" aria-label="Mapa ilustrado de la ubicación"></div>
+      <dl>
+        <dt>Dirección</dt><dd>Calle 10 # 43-25, local 104, El Poblado, Medellín</dd>
+        <dt>Horario</dt><dd>Lunes a sábado 10:00 a. m. – 8:00 p. m.<br>Domingos y festivos 11:00 a. m. – 6:00 p. m.</dd>
+        <dt>WhatsApp</dt><dd>300 555 0123</dd>
+        <dt>Correo</dt><dd>hola@almaurbana.co</dd>
+      </dl>
+      <div class="botones">
+        <a class="cta fu" href="https://www.google.com/maps/search/?api=1&query=Calle+10+43-25+El+Poblado+Medellin" target="_blank" rel="noopener">Cómo llegar</a>
+        <a class="cta" style="background:var(--ink);color:var(--bg)" href="https://wa.me/573005550123?text=Hola%20Alma%20Urbana" target="_blank" rel="noopener">Escribir</a>
+      </div>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="in">
+    <div>
+      <a class="logo" href="#inicio" style="color:#fff">alma<b>urbana</b></a>
+      <p>Ropa urbana hecha en Colombia para gente que se viste con intención.</p>
+      <div class="pagos"><span>Contraentrega</span><span>Nequi</span><span>Daviplata</span><span>PSE</span><span>Visa</span><span>Mastercard</span></div>
+    </div>
+    <div><h4>Tienda</h4><a href="#catalogo">Mujer</a><a href="#catalogo">Hombre</a><a href="#catalogo">Accesorios</a><a href="#catalogo">Ofertas</a></div>
+    <div><h4>Ayuda</h4><a href="#preguntas">Envíos y entregas</a><a href="#preguntas">Cambios y devoluciones</a><a href="#preguntas">Guía de tallas</a><a href="#preguntas">Derecho de retracto</a></div>
+    <div><h4>Síguenos</h4><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a><a href="https://tiktok.com" target="_blank" rel="noopener">TikTok</a><a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a><a href="https://wa.me/573005550123" target="_blank" rel="noopener">WhatsApp</a></div>
+  </div>
+  <div class="in legal">
+    <span>© 2026 Alma Urbana S.A.S. · NIT 900.555.123-4</span>
+    <span><a href="#preguntas" style="display:inline">Términos y condiciones</a> · <a href="#preguntas" style="display:inline">Política de tratamiento de datos</a> · <a href="https://www.sic.gov.co" target="_blank" rel="noopener" style="display:inline">SIC</a></span>
+    <span>Tienda de demostración: productos, precios, datos de contacto y reseñas son de ejemplo.</span>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/573005550123?text=Hola%20Alma%20Urbana%2C%20quiero%20asesor%C3%ADa" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 32 32" fill="#fff"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7c0 1.6 1.2 3.2 1.3 3.4s2.3 3.5 5.6 4.9c2.1.9 2.9 1 4 .8.6-.1 1.9-.8 2.2-1.5s.3-1.3.2-1.5-.3-.2-.6-.3z"/></svg></a>
+
+<div class="capa" id="capa" hidden></div>
+<aside class="panel carrito" id="carrito" hidden aria-label="Bolsa de compras"></aside>
+<div class="panel modal" id="modal" hidden role="dialog" aria-modal="true" aria-label="Detalle del producto"></div>
+
+<script>
+{
+const WA = "573005550123";
+const ENVIO = 12900, GRATIS = 199900;
+const $ = s => document.querySelector(s);
+const cop = n => "$" + Math.round(n).toLocaleString("es-CO");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let uid = 0;
+
+/* ── Ilustraciones de prendas (cambian de color con la variante) ── */
+function prenda(tipo, color, extra = "#1b1720") {
+  const g = "g" + (++uid);
+  const sombra = `<defs><linearGradient id="${g}" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient></defs>`;
+  const L = `stroke="#1b1720" stroke-width="4" stroke-linejoin="round"`;
+  const S = `fill="url(#${g})"`;
+  const formas = {
+    camiseta: p => `<path d="M62 42 88 30q12 14 24 0l26 12 30 30-20 20-12-9v117H64V83l-12 9-20-20z" fill="${p}" ${L}/><path d="M62 42 88 30q12 14 24 0l26 12 30 30-20 20-12-9v117H64V83l-12 9-20-20z" ${S}/><path d="M88 30q12 18 24 0" fill="none" ${L}/>`,
+    buzo: p => `<path d="M60 48 84 34h32l24 14 22 70-18 6-14-50v126H70V74l-14 50-18-6z" fill="${p}" ${L}/><path d="M60 48 84 34h32l24 14 22 70-18 6-14-50v126H70V74l-14 50-18-6z" ${S}/><path d="M80 36q20 34 40 0" fill="${p}" ${L}/><path d="M80 150h40v28H80z" fill="none" ${L}/><path d="M94 60v22M106 60v22" stroke="${extra}" stroke-width="3"/>`,
+    jean: p => `<path d="M64 30h72l12 182h-38l-10-112-10 112H52z" fill="${p}" ${L}/><path d="M64 30h72l12 182h-38l-10-112-10 112H52z" ${S}/><path d="M64 46h72M100 46v54M72 46q2 20 18 22M128 46q-2 20-18 22" fill="none" stroke="#1b1720" stroke-width="3" stroke-dasharray="6 5"/>`,
+    vestido: p => `<path d="M84 30h32l4 46q36 70 44 138H36q8-68 44-138z" fill="${p}" ${L}/><path d="M84 30h32l4 46q36 70 44 138H36q8-68 44-138z" ${S}/><path d="M80 78q20 12 40 0" fill="none" stroke="${extra}" stroke-width="7"/><path d="M84 30v-14M116 30v-14" ${L}/>`,
+    chaqueta: p => `<path d="M58 44 82 30l18 16 18-16 24 14 22 78-18 6-12-46v124H66V82l-12 46-18-6z" fill="${p}" ${L}/><path d="M58 44 82 30l18 16 18-16 24 14 22 78-18 6-12-46v124H66V82l-12 46-18-6z" ${S}/><path d="M100 46v160M82 30l8 40 10-24 10 24 8-40" fill="none" ${L}/><circle cx="88" cy="120" r="3" fill="#1b1720"/><circle cx="112" cy="120" r="3" fill="#1b1720"/>`,
+    falda: p => `<path d="M70 50h60l30 140H40z" fill="${p}" ${L}/><path d="M70 50h60l30 140H40z" ${S}/><path d="M70 50h60v14H70zM86 64l-14 126M114 64l14 126" fill="none" ${L}/>`,
+    tenis: p => `<path d="M28 150q2-40 30-44l40-30q14 22 40 26l32 6q14 4 14 22v20H28z" fill="${p}" ${L}/><path d="M28 150q2-40 30-44l40-30q14 22 40 26l32 6q14 4 14 22v20H28z" ${S}/><path d="M28 150h156v20H28z" fill="#fff" ${L}/><path d="M86 94l12 8M76 102l12 8M66 110l12 8" stroke="${extra}" stroke-width="4"/>`,
+    gorra: p => `<path d="M44 140q0-70 60-70t58 64z" fill="${p}" ${L}/><path d="M44 140q0-70 60-70t58 64z" ${S}/><path d="M150 132q40 2 46 18-40 8-76-6z" fill="${p}" ${L}/><circle cx="104" cy="70" r="6" fill="${extra}" ${L}/>`,
+    bolso: p => `<path d="M70 86q0-46 30-46t30 46" fill="none" stroke="#1b1720" stroke-width="9"/><path d="M42 84h116l-10 120H52z" fill="${p}" ${L}/><path d="M42 84h116l-10 120H52z" ${S}/><path d="M60 112h80" stroke="${extra}" stroke-width="5"/>`
+  };
+  return `<svg viewBox="0 0 200 240" aria-hidden="true">${sombra}${(formas[tipo] || formas.camiseta)(color)}</svg>`;
+}
+
+/* ── Catálogo de ejemplo ── */
+const C = {negro:"#23202a",blanco:"#f3f1ee",azul:"#3f5fa8",indigo:"#2c3e6b",fucsia:"#e0336f",verde:"#4f7a5a",arena:"#d8c3a0",lila:"#b39ddb",rojo:"#c8323b",gris:"#9a98a0",mostaza:"#d9a521",celeste:"#8fbbe0"};
+const P = [
+  {id:1,n:"Jean mom fit tiro alto",t:"jean",g:"mujer",p:139900,a:169900,col:["azul","celeste","negro"],ta:["6","8","10","12","14"],ag:[],v:95,nuevo:3},
+  {id:2,n:"Camiseta oversize Alma",t:"camiseta",g:"hombre",p:59900,col:["negro","blanco","verde"],ta:["S","M","L","XL"],ag:[],v:120,nuevo:5},
+  {id:3,n:"Vestido midi satinado",t:"vestido",g:"mujer",p:149900,col:["fucsia","negro","verde"],ta:["XS","S","M","L"],ag:["L"],v:60,nuevo:1},
+  {id:4,n:"Buzo hoodie urbano",t:"buzo",g:"hombre",p:119900,a:149900,col:["gris","negro","mostaza"],ta:["S","M","L","XL"],ag:[],v:88,nuevo:6},
+  {id:5,n:"Chaqueta denim clásica",t:"chaqueta",g:"mujer",p:179900,col:["azul","negro"],ta:["S","M","L"],ag:["S"],v:40,nuevo:2},
+  {id:6,n:"Falda plisada corta",t:"falda",g:"mujer",p:89900,col:["negro","lila","arena"],ta:["XS","S","M","L"],ag:[],v:52,nuevo:4},
+  {id:7,n:"Tenis blancos Street",t:"tenis",g:"accesorios",p:189900,a:219900,col:["blanco","negro"],ta:["36","37","38","39","40","41","42"],ag:["36"],v:70,nuevo:7},
+  {id:8,n:"Gorra bordada Alma",t:"gorra",g:"accesorios",p:49900,col:["negro","arena","rojo"],ta:["Única"],ag:[],v:110,nuevo:8},
+  {id:9,n:"Jean recto hombre",t:"jean",g:"hombre",p:149900,col:["indigo","negro"],ta:["28","30","32","34","36"],ag:[],v:77,nuevo:9},
+  {id:10,n:"Bolso tote en lona",t:"bolso",g:"accesorios",p:69900,col:["arena","negro","fucsia"],ta:["Única"],ag:[],v:45,nuevo:10},
+  {id:11,n:"Camiseta crop básica",t:"camiseta",g:"mujer",p:45900,a:54900,col:["blanco","lila","rojo"],ta:["XS","S","M"],ag:[],v:130,nuevo:11},
+  {id:12,n:"Chaqueta bomber",t:"chaqueta",g:"hombre",p:209900,col:["verde","negro"],ta:["M","L","XL"],ag:[],v:35,nuevo:12}
+];
+const fondos = ["#fde6ee","#e7ecfb","#fff1cc","#e5f3ea","#efe7fb","#f6ece2"];
+const fondo = i => fondos[i % fondos.length];
+
+/* ── Estado (bolsa y favoritos se recuerdan en este navegador) ── */
+const leer = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const guardar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+let bolsa = leer("alma_bolsa", []);
+let favs = leer("alma_favs", []);
+let filtro = "todo", texto = "";
+
+/* ── Héroe: perchero ── */
+function dibujarPerchero() {
+  const el = $("#perchero");
+  const W = el.clientWidth, H = el.clientHeight;
+  const items = [["chaqueta",C.azul],["vestido","#ffc531"],["buzo","#2a1631"],["camiseta","#fff"],["falda",C.negro]];
+  const paso = W / (items.length + .4);
+  const tam = Math.min(paso * 1.7, H * .66);
+  let s = `<svg viewBox="0 0 ${W} ${H}"><rect x="${W*.04}" y="${H*.12}" width="${W*.92}" height="10" rx="5" fill="#1b1720"/><rect x="${W*.06}" y="${H*.12}" width="10" height="${H*.84}" fill="#1b1720"/><rect x="${W*.94-10}" y="${H*.12}" width="10" height="${H*.84}" fill="#1b1720"/><ellipse cx="${W/2}" cy="${H*.97}" rx="${W*.46}" ry="10" fill="#000" opacity=".15"/>`;
+  items.forEach(([t, c], i) => {
+    const x = W * .08 + (W * .84) * (i + .5) / items.length - tam / 2, y = H * .12 + 22;
+    const giro = (i % 2 ? 3 : -3);
+    s += `<g transform="rotate(${giro} ${x + tam/2} ${H*.12})"><path d="M${x+tam/2} ${H*.12} v22" stroke="#1b1720" stroke-width="3"/><path d="M${x+tam*.3} ${y+10} q${tam*.2} -18 ${tam*.4} 0" fill="none" stroke="#1b1720" stroke-width="3"/><svg x="${x}" y="${y}" width="${tam}" height="${tam*1.2}" viewBox="0 0 200 240">${prenda(t, c).replace(/^<svg[^>]*>|<\/svg>$/g, "")}</svg></g>`;
+  });
+  s += `<g transform="translate(${W*.62} ${H*.78}) rotate(-10)"><path d="M0 0h96l18 22-18 22H0z" fill="#ffc531" stroke="#1b1720" stroke-width="4"/><circle cx="102" cy="22" r="5" fill="#fff" stroke="#1b1720" stroke-width="3"/><text x="46" y="30" text-anchor="middle" font-family="Syne" font-weight="800" font-size="20" fill="#1b1720">-30%</text></g></svg>`;
+  el.innerHTML = s;
+}
+const roP = new ResizeObserver(dibujarPerchero); roP.observe($("#perchero"));
+
+/* ── Categorías ── */
+const CATS = [["mujer","Mujer","Jeans, vestidos y básicos","vestido","#e0336f"],["hombre","Hombre","Buzos, camisetas y jeans","buzo","#2a1631"],["accesorios","Accesorios","Tenis, gorras y bolsos","tenis","#3f5fa8"],["oferta","Ofertas","Hasta 30% menos","camiseta","#d9a521"]];
+$("#cats").innerHTML = CATS.map(([f, n, d, t, c]) => `<button class="cat" data-f="${f}" style="background:${c}"><h3>${n}</h3><span>${d}</span>${prenda(t, "#ffffff", c)}</button>`).join("");
+document.querySelectorAll(".cat").forEach(b => b.onclick = () => { ponerFiltro(b.dataset.f); $("#catalogo").scrollIntoView({behavior:"smooth"}); });
+
+/* ── Catálogo ── */
+function lista() {
+  let r = P.filter(x => filtro === "todo" || (filtro === "oferta" ? x.a : filtro === "favoritos" ? favs.includes(x.id) : x.g === filtro));
+  if (texto) r = r.filter(x => (x.n + " " + x.t + " " + x.g).toLowerCase().includes(texto));
+  const o = $("#orden").value;
+  r.sort((a, b) => o === "menor" ? a.p - b.p : o === "mayor" ? b.p - a.p : o === "vendido" ? b.v - a.v : a.nuevo - b.nuevo);
+  return r;
+}
+function pintar() {
+  const r = lista();
+  $("#conteo").textContent = `${r.length} ${r.length === 1 ? "producto" : "productos"} · Envío gratis desde ${cop(GRATIS)}`;
+  $("#grid").innerHTML = r.length ? r.map((x, i) => `
+    <article class="prod">
+      <button class="foto" data-ver="${x.id}" style="background:${fondo(x.id)}" aria-label="Ver ${esc(x.n)}">${prenda(x.t, C[x.col[0]])}</button>
+      ${x.a ? `<span class="tag oferta">-${Math.round((1 - x.p / x.a) * 100)}%</span>` : x.nuevo <= 3 ? `<span class="tag">Nuevo</span>` : ""}
+      <button class="fav" data-fav="${x.id}" aria-pressed="${favs.includes(x.id)}" aria-label="Guardar en favoritos"><svg width="20" height="20" viewBox="0 0 24 24" fill="${favs.includes(x.id) ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></button>
+      <h3>${esc(x.n)}</h3>
+      <div class="precio"><b>${cop(x.p)}</b>${x.a ? `<s>${cop(x.a)}</s>` : ""}</div>
+      <div class="swatches">${x.col.map(c => `<span class="sw" style="background:${C[c]}" title="${c}"></span>`).join("")}</div>
+    </article>`).join("") : `<div class="vacio">No encontramos productos con ese filtro. Prueba con otra búsqueda o escríbenos por WhatsApp.</div>`;
+  document.querySelectorAll("[data-ver]").forEach(b => b.onclick = () => abrirFicha(+b.dataset.ver));
+  document.querySelectorAll("[data-fav]").forEach(b => b.onclick = () => { const id = +b.dataset.fav; favs = favs.includes(id) ? favs.filter(f => f !== id) : [...favs, id]; guardar("alma_favs", favs); pintar(); });
+}
+function ponerFiltro(f) { filtro = f; document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.f === f)); pintar(); }
+document.querySelectorAll(".chip").forEach(c => c.onclick = () => ponerFiltro(c.dataset.f));
+$("#orden").onchange = pintar;
+$("#buscar").oninput = e => { texto = e.target.value.trim().toLowerCase(); pintar(); };
+$("#formBuscar").onsubmit = e => { e.preventDefault(); $("#catalogo").scrollIntoView({behavior:"smooth"}); };
+
+/* ── Paneles ── */
+function abrir(el) { $("#capa").hidden = false; el.hidden = false; document.body.style.overflow = "hidden"; }
+function cerrarTodo() { $("#capa").hidden = true; $("#modal").hidden = true; $("#carrito").hidden = true; document.body.style.overflow = ""; }
+$("#capa").onclick = cerrarTodo;
+addEventListener("keydown", e => { if (e.key === "Escape") cerrarTodo(); });
+
+const GUIA = `<div class="guia"><table><thead><tr><th>Talla</th><th>Busto/pecho</th><th>Cintura</th><th>Cadera</th></tr></thead><tbody>
+<tr><td>XS</td><td>80–84</td><td>62–66</td><td>88–92</td></tr><tr><td>S</td><td>85–89</td><td>67–71</td><td>93–97</td></tr><tr><td>M</td><td>90–95</td><td>72–77</td><td>98–103</td></tr><tr><td>L</td><td>96–102</td><td>78–84</td><td>104–110</td></tr><tr><td>XL</td><td>103–110</td><td>85–92</td><td>111–118</td></tr></tbody></table><p class="nota">Medidas en centímetros. Jeans: talla 8 ≈ S, 10 ≈ M, 12 ≈ L.</p></div>`;
+
+function abrirFicha(id) {
+  const x = P.find(p => p.id === id);
+  let color = x.col[0], talla = null, cant = 1;
+  const m = $("#modal");
+  const render = () => {
+    m.innerHTML = `<div style="display:flex"><button class="cerrar" id="cerrarModal" aria-label="Cerrar">×</button></div>
+    <div class="ficha">
+      <div class="foto" style="background:${fondo(x.id)}">${prenda(x.t, C[color])}</div>
+      <div>
+        <h2 style="font-size:32px">${esc(x.n)}</h2>
+        <div class="precio" style="margin:10px 0"><b style="font-size:24px">${cop(x.p)}</b>${x.a ? `<s>${cop(x.a)}</s>` : ""}</div>
+        <p class="nota">O 3 cuotas de ${cop(x.p / 3)} con tarjeta de crédito.</p>
+        <b>Color: ${color}</b>
+        <div class="colores">${x.col.map(c => `<button class="color" data-c="${c}" aria-pressed="${c === color}" aria-label="${c}" style="background:${C[c]}"></button>`).join("")}</div>
+        <b>Talla</b>
+        <div class="tallas">${x.ta.map(t => `<button class="talla" data-t="${t}" aria-pressed="${t === talla}" ${x.ag.includes(t) ? "disabled title='Agotada'" : ""}>${t}</button>`).join("")}</div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+          <div class="cant"><button id="menos" aria-label="Menos">−</button><b style="min-width:26px;text-align:center">${cant}</b><button id="mas" aria-label="Más">+</button></div>
+          <button class="cta fu" id="agregar" style="flex:1;justify-content:center">Agregar a la bolsa</button>
+        </div>
+        <p class="nota" id="msgTalla" style="color:var(--fu)" hidden>Elige una talla para continuar.</p>
+        <p style="margin:14px 0 0"><a href="https://wa.me/${WA}?text=${encodeURIComponent(`Hola, tengo una pregunta sobre: ${x.n} (${color})`)}" target="_blank" rel="noopener">¿Dudas con la talla? Pregúntanos por WhatsApp</a></p>
+        <details><summary>Guía de tallas</summary>${GUIA}</details>
+        <details><summary>Envío y cambios</summary><p>Envío ${cop(ENVIO)} (gratis desde ${cop(GRATIS)}). Cambios gratis durante 30 días.</p></details>
+      </div>
+    </div>`;
+    $("#cerrarModal").onclick = cerrarTodo;
+    m.querySelectorAll("[data-c]").forEach(b => b.onclick = () => { color = b.dataset.c; render(); });
+    m.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { talla = b.dataset.t; render(); });
+    $("#menos").onclick = () => { cant = Math.max(1, cant - 1); render(); };
+    $("#mas").onclick = () => { cant = Math.min(10, cant + 1); render(); };
+    $("#agregar").onclick = () => {
+      if (!talla) { $("#msgTalla").hidden = false; return; }
+      const linea = bolsa.find(b => b.id === id && b.color === color && b.talla === talla);
+      linea ? linea.cant += cant : bolsa.push({id, color, talla, cant});
+      guardar("alma_bolsa", bolsa); contar(); abrirCarrito();
+    };
+  };
+  render(); abrir(m); $("#modal").hidden = false; $("#carrito").hidden = true;
+}
+
+/* ── Bolsa y pedido por WhatsApp ── */
+function contar() { $("#numCarrito").textContent = bolsa.reduce((s, b) => s + b.cant, 0); }
+function abrirCarrito() {
+  $("#modal").hidden = true;
+  const c = $("#carrito");
+  const sub = bolsa.reduce((s, b) => s + P.find(p => p.id === b.id).p * b.cant, 0);
+  const envio = sub >= GRATIS || !sub ? 0 : ENVIO;
+  const falta = Math.max(0, GRATIS - sub);
+  c.innerHTML = `<div style="display:flex;align-items:center"><h2 style="font-size:28px">Tu bolsa</h2><button class="cerrar" id="cerrarCarrito" aria-label="Cerrar">×</button></div>
+  ${bolsa.length ? `
+    <div class="meta-envio">${falta ? `Te faltan <b>${cop(falta)}</b> para el envío gratis` : `<b>¡Tienes envío gratis!</b>`}<div class="bar"><i style="width:${Math.min(100, sub / GRATIS * 100)}%"></i></div></div>
+    <div>${bolsa.map((b, i) => { const x = P.find(p => p.id === b.id); return `<div class="item"><div class="mini" style="background:${fondo(x.id)}">${prenda(x.t, C[b.color])}</div><div><b>${esc(x.n)}</b><br><small>${b.color} · talla ${b.talla}</small><br><div class="cant" style="margin-top:6px"><button data-menos="${i}" aria-label="Menos">−</button><b style="min-width:22px;text-align:center">${b.cant}</b><button data-mas="${i}" aria-label="Más">+</button></div></div><div style="text-align:right;white-space:nowrap"><b>${cop(x.p * b.cant)}</b><br><button class="quitar" data-quitar="${i}">Quitar</button></div></div>`; }).join("")}</div>
+    <div style="margin:16px 0 4px"><div class="total"><span>Subtotal</span><b>${cop(sub)}</b></div><div class="total" style="font-size:16px"><span>Envío</span><span>${envio ? cop(envio) : "Gratis"}</span></div><div class="total" style="font-size:22px"><span>Total</span><b>${cop(sub + envio)}</b></div></div>
+    <form class="form" id="formPedido">
+      <label for="pNombre">Nombre completo</label><input id="pNombre" required autocomplete="name">
+      <label for="pCiudad">Ciudad</label><input id="pCiudad" required autocomplete="address-level2">
+      <label for="pDir">Dirección de entrega</label><input id="pDir" required autocomplete="street-address">
+      <label for="pPago">Forma de pago</label><select id="pPago"><option>Contraentrega (efectivo)</option><option>Nequi</option><option>Daviplata</option><option>PSE / transferencia</option><option>Tarjeta de crédito</option></select>
+      <label for="pCupon">Cupón (opcional)</label><input id="pCupon" placeholder="ALMA10">
+      <button class="cta" type="submit" style="background:#25d366;color:#fff;width:100%;justify-content:center;margin-top:16px">Enviar pedido por WhatsApp</button>
+      <p class="nota">Confirmamos disponibilidad y te enviamos el total final por WhatsApp. No se cobra nada hasta que confirmes.</p>
+    </form>
+    <div id="enlacePedido"></div>` : `<p class="vacio" style="padding:40px 0">Tu bolsa está vacía.<br><a href="#catalogo" id="irTienda">Ver la colección</a></p>`}`;
+  $("#cerrarCarrito").onclick = cerrarTodo;
+  const it = $("#irTienda"); if (it) it.onclick = cerrarTodo;
+  c.querySelectorAll("[data-menos]").forEach(b => b.onclick = () => { const l = bolsa[+b.dataset.menos]; l.cant > 1 ? l.cant-- : bolsa.splice(+b.dataset.menos, 1); guardar("alma_bolsa", bolsa); contar(); abrirCarrito(); });
+  c.querySelectorAll("[data-mas]").forEach(b => b.onclick = () => { bolsa[+b.dataset.mas].cant++; guardar("alma_bolsa", bolsa); contar(); abrirCarrito(); });
+  c.querySelectorAll("[data-quitar]").forEach(b => b.onclick = () => { bolsa.splice(+b.dataset.quitar, 1); guardar("alma_bolsa", bolsa); contar(); abrirCarrito(); });
+  const f = $("#formPedido");
+  if (f) f.onsubmit = e => {
+    e.preventDefault();
+    const lineas = bolsa.map(b => { const x = P.find(p => p.id === b.id); return `• ${b.cant} x ${x.n} (${b.color}, talla ${b.talla}) – ${cop(x.p * b.cant)}`; }).join("\n");
+    const msg = `¡Hola Alma Urbana! Quiero hacer este pedido:\n\n${lineas}\n\nSubtotal: ${cop(sub)}\nEnvío: ${envio ? cop(envio) : "Gratis"}\nTotal: ${cop(sub + envio)}\n\nNombre: ${$("#pNombre").value}\nCiudad: ${$("#pCiudad").value}\nDirección: ${$("#pDir").value}\nPago: ${$("#pPago").value}${$("#pCupon").value ? "\nCupón: " + $("#pCupon").value : ""}`;
+    const url = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+    $("#enlacePedido").innerHTML = `<p class="meta-envio">Tu pedido está listo. Toca el botón para abrir WhatsApp y enviarlo:<br><a class="cta" style="background:#25d366;color:#fff;margin-top:8px" href="${url}" target="_blank" rel="noopener">Abrir WhatsApp</a></p>`;
+  };
+  abrir(c); c.hidden = false;
+}
+$("#abrirCarrito").onclick = abrirCarrito;
+
+/* ── Club y mapa ── */
+$("#formClub").onsubmit = e => { e.preventDefault(); const ok = $("#okClub"); ok.hidden = false; ok.textContent = `¡Listo! Tu cupón ALMA10 queda reservado para ${$("#correoClub").value}.`; e.target.reset(); };
+function dibujarMapa() {
+  const el = $("#mapa"), W = el.clientWidth, H = el.clientHeight;
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="100%"><rect width="${W}" height="${H}" fill="var(--panel)"/>
+  <path d="M0 ${H*.35}H${W}M0 ${H*.75}H${W}M${W*.3} 0V${H}M${W*.72} 0V${H}" stroke="var(--borde)" stroke-width="14"/>
+  <path d="M0 ${H*.9}L${W} ${H*.15}" stroke="var(--borde)" stroke-width="20"/>
+  <circle cx="${W*.18}" cy="${H*.18}" r="18" fill="#7bc79a" opacity=".6"/><circle cx="${W*.86}" cy="${H*.86}" r="22" fill="#7bc79a" opacity=".6"/>
+  <g transform="translate(${W*.52} ${H*.52})"><path d="M0 0c-14-18-20-26-20-36a20 20 0 0 1 40 0c0 10-6 18-20 36z" fill="var(--fu)" stroke="#1b1720" stroke-width="3"/><circle cx="0" cy="-36" r="7" fill="#fff"/></g>
+  <text x="${W*.52 + 26}" y="${H*.52 - 30}" font-weight="700" font-size="14" fill="var(--ink)" style="paint-order:stroke;stroke:var(--panel);stroke-width:4px">Alma Urbana</text></svg>`;
+}
+const roM = new ResizeObserver(dibujarMapa); roM.observe($("#mapa"));
+
+contar(); pintar();
+}
+</script>
