@@ -97,7 +97,7 @@ def e2(d):
 .fondo{inset:0;background:linear-gradient(#e0e7ff,#c7d2fe)}
 .vitrina{left:120px;top:300px;width:840px;height:440px;background:#fff;border-radius:30px;box-shadow:0 18px 0 rgba(0,0,0,.08)}
 .cel{top:340px}
-.etiqueta{left:470px;top:110px;padding:26px 40px 26px 80px;background:#facc15;color:#1f2937;font:900 76px Inter;border-radius:18px;
+.etiqueta{left:400px;top:120px;padding:24px 36px 24px 76px;background:#facc15;color:#1f2937;font:900 62px Inter;white-space:nowrap;border-radius:18px;
   clip-path:polygon(14% 0,100% 0,100% 100%,14% 100%,0 50%);transform-origin:20% 50%;
   animation:caer .6s cubic-bezier(.3,1.5,.6,1) .5s both,negar 1s ease-in-out 1.3s infinite}
 .cartera{left:600px;top:1010px;width:320px;height:200px;background:#7c4a2d;border-radius:30px;animation:pop .4s ease-out 1.4s both}
@@ -109,7 +109,7 @@ def e2(d):
     vitrina = "".join(f'<div class="abs cel" style="left:{190 + k * 200}px">{celular(150, c)}</div>'
                       for k, c in enumerate(["#60a5fa", "#a78bfa", "#34d399", "#f472b6"]))
     return escena(css, f'''<div class="camara"><div class="abs fondo"></div><div class="abs vitrina"></div>{vitrina}
-<div class="abs etiqueta">$1.200.000</div>
+<div class="abs etiqueta">¿DE CONTADO?</div>
 <div class="abs cartera"><i></i></div>
 <div data-personaje="marta"></div><div class="abs gota"></div></div>''', d)
 
