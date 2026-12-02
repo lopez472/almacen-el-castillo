@@ -16,7 +16,7 @@ from fabrica import montaje
 from fabrica.animador import preparar_html, renderizar_html
 from fabrica.config import RAIZ, cargar_config, configurar_logs
 from fabrica.medios import fijar_resolucion
-from fabrica.montaje import DURACION_TARJETA, crear_miniatura, crear_vista_previa, montar
+from fabrica.montaje import DURACION_TARJETA, crear_miniatura, crear_vista_previa, montar, pixelar
 from fabrica.subtitulos import generar_ass
 from fabrica.verificar import verificar_video
 from fabrica.voz import Narrador
@@ -30,14 +30,21 @@ def main(nombre: str) -> None:
     cfg["voces"].update(getattr(mod, "VOCES", {}))
     cfg["personajes"] = {k: {"nombre": v} for k, v in mod.NOMBRES.items()}
     cfg["marca_de_agua"] = getattr(mod, "LOGO", False)
-    fijar_resolucion(os.environ.get("RESOLUCION", "4k"))
+    pixel = os.environ.get("ESTILO") == "pixel"
+    if pixel:
+        cfg["estilo_subtitulos"] = "pixel"
+        nombre_salida = nombre + "_pixel"
+    else:
+        nombre_salida = nombre
+    # En pixel art las escenas se arman en 1080p y al final se pixelan y amplían a 4K.
+    fijar_resolucion("1080p" if pixel else os.environ.get("RESOLUCION", "4k"))
     if not getattr(mod, "LOGO", False):
         montaje.LOGO_CLARO = montaje.LOGO_AGUA = Path("/no-existe.png")
     musica = os.environ.get("FABRICA_MUSICA_DIR")
     if musica:
         montaje.CARPETA_MUSICA = Path(musica)
 
-    salida = Path(os.environ.get("FABRICA_SALIDA", RAIZ / "salida")) / "manuales" / nombre
+    salida = Path(os.environ.get("FABRICA_SALIDA", RAIZ / "salida")) / "manuales" / nombre_salida
     salida.mkdir(parents=True, exist_ok=True)
     guion = mod.GUION
     (salida / "guion.json").write_text(json.dumps(guion, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -61,12 +68,16 @@ def main(nombre: str) -> None:
     total = sum(duraciones) + DURACION_TARJETA
     ass = salida / "subtitulos.ass"
     ass.write_text(generar_ass(escenas_audio, guion, cfg, total, inicios), encoding="utf-8")
-    final = salida / f"{nombre}.mp4"
-    info = montar(clips, duraciones, narracion, ass, cfg, final, salida / "montaje", semilla=nombre,
+    final = salida / f"{nombre_salida}.mp4"
+    base = salida / "base_1080p.mp4" if pixel else final
+    info = montar(clips, duraciones, narracion, ass, cfg, base, salida / "montaje", semilla=nombre,
                   frase_cierre=mod.MARCA["llamada_accion"])
+    if pixel:
+        fijar_resolucion(os.environ.get("RESOLUCION", "4k"))
+        pixelar(base, final)
     chequeo = verificar_video(final, 15, 50)
     crear_miniatura(final, inicios[1] + 1 if len(inicios) > 1 else 1, salida / "miniatura.jpg")
-    crear_vista_previa(final, salida / f"{nombre}-1080p.mp4")
+    crear_vista_previa(final, salida / f"{nombre_salida}-1080p.mp4")
     (salida / "descripcion.md").write_text(mod.PUBLICACION, encoding="utf-8")
     print(json.dumps({"video": str(final), "montaje": info, "verificacion": chequeo}, ensure_ascii=False, indent=1))
     if not chequeo["ok"]:

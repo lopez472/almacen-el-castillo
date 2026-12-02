@@ -42,6 +42,9 @@ def agrupar(palabras: list[Palabra], max_palabras=3, max_letras=16) -> list[list
     return grupos
 
 
+SIN_TILDE = str.maketrans("ÁÉÍÓÚÜ", "AEIOUU")
+
+
 def generar_ass(escenas_audio: list[AudioEscena], guion: dict, cfg: dict,
                 duracion_total: float, inicios_escena: list[float]) -> str:
     colores = cfg["marca"]["colores"]
@@ -49,6 +52,12 @@ def generar_ass(escenas_audio: list[AudioEscena], guion: dict, cfg: dict,
     blanco = "&H00FFFFFF"
     negro = "&H00000000"
 
+    # Estilo "pixel": letra de píxeles (Press Start 2P), más pequeña porque es muy ancha.
+    pixel = cfg.get("estilo_subtitulos") == "pixel"
+    fuente = "Press Start 2P" if pixel else "Inter Black"
+    # A 1/6 de resolución (180 px de ancho), 96 px = 16 px = el doble exacto de la cuadrícula de 8 px.
+    t_sub, t_gancho, t_rot = (96, 96, 96) if pixel else (96, 104, 72)
+    borde, borde_g, sombra = (12, 12, 0) if pixel else (7, 8, 3)
     cab = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
@@ -58,9 +67,9 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Sub,Inter Black,96,{blanco},{amarillo},{negro},&H96000000,0,0,0,0,100,100,0,0,1,7,3,2,70,70,560,1
-Style: Gancho,Inter Black,104,{blanco},{blanco},{negro},&H64000000,0,0,0,0,100,100,0,0,1,8,4,8,60,60,300,1
-Style: Rotulo,Inter Black,72,{negro},{negro},{amarillo},{amarillo},0,0,0,0,100,100,0,0,3,18,0,8,80,80,330,1
+Style: Sub,{fuente},{t_sub},{blanco},{amarillo},{negro},&H96000000,0,0,0,0,100,100,0,0,1,{borde},{sombra},2,70,70,560,1
+Style: Gancho,{fuente},{t_gancho},{blanco},{blanco},{negro},&H64000000,0,0,0,0,100,100,0,0,1,{borde_g},{sombra},8,60,60,300,1
+Style: Rotulo,{fuente},{t_rot},{negro},{negro},{amarillo},{amarillo},0,0,0,0,100,100,0,0,3,18,0,8,80,80,330,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -88,7 +97,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     # Subtítulos palabra por palabra: el grupo entra con un "pop" y la palabra que suena
     # se pinta de amarillo. Ningún grupo se superpone con el siguiente.
     todas = [p for e in escenas_audio for p in e.palabras]
-    grupos = agrupar(todas)
+    grupos = agrupar(todas, 2, 9) if pixel else agrupar(todas)
     for gi, grupo in enumerate(grupos):
         textos = [_limpiar(p.texto).upper() for p in grupo]
         limite = grupos[gi + 1][0].inicio if gi + 1 < len(grupos) else duracion_total
@@ -102,4 +111,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             entrada = (r"{\fscx82\fscy82\t(0,110,\fscx106\fscy106)\t(110,190,\fscx100\fscy100)}"
                        if k == 0 else "")
             ev.append(f"Dialogue: 0,{_t(ini)},{_t(fin)},Sub,,0,0,0,,{entrada}" + " ".join(partes))
-    return cab + "\n".join(ev) + "\n"
+    texto = cab + "\n".join(ev) + "\n"
+    if pixel:  # la letra de píxeles dibuja Á, É, Í, Ó, Ú como minúsculas: se escriben sin tilde
+        cuerpo = texto.split("[Events]", 1)
+        texto = cuerpo[0] + "[Events]" + cuerpo[1].translate(SIN_TILDE)
+    return texto
