@@ -334,8 +334,8 @@ def ejecutar_radar(cfg: dict, raiz_datos: Path, claude=None, apify: Apify | None
     analisis = None
     if virales:
         if claude is None:
-            from .llm import Claude
-            claude = Claude(cfg["modelos"]["claude"])
+            from .llm import crear_claude
+            claude = crear_claude(cfg)
         analisis = analizar(claude, virales, cfg)
         for a in analisis["videos"]:
             if 0 <= a["indice"] < len(virales):
