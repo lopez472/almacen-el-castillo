@@ -27,8 +27,8 @@ export const metadata = {
     title: 'Almacén El Castillo',
     description: DESCRIPCION
   },
-  // Pega aquí el código que te da Google Search Console (método "Etiqueta HTML"):
-  verification: { google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICACION || undefined }
+  // Código de Google Search Console (método "Etiqueta HTML"). No lo borres: Google lo revisa siempre.
+  verification: { google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICACION || 'NVlly7qEug0G1EaDs-rRL_3W_8xtbvV0Za5gjj0Hu5M' }
 }
 
 const datosNegocio = {
