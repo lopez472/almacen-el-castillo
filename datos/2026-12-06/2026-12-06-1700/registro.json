@@ -1,0 +1,23 @@
+{
+  "id": "2026-12-06-1700",
+  "fecha": "2026-12-06",
+  "franja": "tarde",
+  "hora_publicacion": "17:00",
+  "estado": "fallido",
+  "creado_en": "2026-12-06T15:40:14-05:00",
+  "titulo": "(en producción)",
+  "modo_animacion": "video",
+  "resolucion": "2160x3840",
+  "historial": [
+    {
+      "estado": "produciendo",
+      "fecha": "2026-12-06T15:40:14-05:00"
+    },
+    {
+      "estado": "fallido",
+      "fecha": "2026-12-06T15:40:14-05:00"
+    }
+  ],
+  "error": "Falta la variable ANTHROPIC_API_KEY (necesaria para escribir ideas y guiones con Claude). Agrégala en GitHub > Settings > Secrets and variables > Actions.",
+  "traza": "Traceback (most recent call last):\n  File \"/home/runner/work/almacen-el-castillo/almacen-el-castillo/fabrica-videos/fabrica/produccion.py\", line 96, in producir\n    guionista = Guionista(cfg)\n                ^^^^^^^^^^^^^^\n  File \"/home/runner/work/almacen-el-castillo/almacen-el-castillo/fabrica-videos/fabrica/guionista.py\", line 162, in __init__\n    self.claude = claude or Claude(cfg[\"modelos\"][\"claude\"])\n                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/almacen-el-castillo/almacen-el-castillo/fabrica-videos/fabrica/llm.py\", line 19, in __init__\n    requerir_env(\"ANTHROPIC_API_KEY\", \"escribir ideas y guiones con Claude\")\n  File \"/home/runner/work/almacen-el-castillo/almacen-el-castillo/fabrica-videos/fabrica/config.py\", line 92, in requerir_env\n    raise ErrorFabrica(\nfabrica.config.ErrorFabrica: Falta la variable ANTHROPIC_API_KEY (necesaria para escribir ideas y guiones con Claude). Agrégala en GitHub > Settings > Secrets and variables > Actions.\n"
+}
