@@ -8,7 +8,13 @@ Genera ropa/index.html y motos/index.html (vista previa) y publicar/<tienda>/ind
 (sitio completo listo para Netlify u otro hosting).   Uso: python3 construir.py
 """
 import json
+import shutil
+import subprocess
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent / "asistente"))
+import conocimiento  # noqa: E402
 
 AQUI = Path(__file__).parent
 P = AQUI / "plantilla"
@@ -41,6 +47,38 @@ BASE = """<!doctype html>
 </html>
 """
 plantilla = (P / "tienda.html").read_text(encoding="utf-8")
+ASIS = AQUI / "asistente"
+WIDGET = (ASIS / "asistente.js").read_text(encoding="utf-8")
+EXTRAER = """
+const TIENDA_JS = require("fs").readFileSync(process.argv[1], "utf8");
+const T = new Function(TIENDA_JS + "; return TIENDA;")();
+console.log(JSON.stringify({
+  motos: T.motos ? Object.values(T.motos).flat() : null,
+  productos: T.productos.map(p => ({id: p.id, nombre: p.nombre, precio: p.oferta || p.precio, antes: p.oferta ? p.precio : null,
+    desc: p.desc, opciones: p.opciones || null, universal: T.motos ? !!p.universal : null, motos: p.motos || null,
+    claves: [p.cat, p.tipo].join(" ")}))
+}));
+"""
+
+
+def con_asistente(html: str, datos: dict) -> str:
+    """Agrega el asistente de dudas al final de la página."""
+    config = json.dumps(datos, ensure_ascii=False).replace("</", "<\\/")
+    bloque = f"<script>window.ASISTENTE = {config};</script>\n<script>\n{WIDGET}\n</script>\n"
+    i = html.rfind("</body>")
+    return html[:i] + bloque + html[i:] if i >= 0 else html + bloque
+
+
+def carpeta_netlify(destino: Path, datos: dict) -> None:
+    """Deja junto a index.html la función de IA (Netlify) con el conocimiento de la tienda."""
+    fn = destino / "netlify" / "functions"
+    fn.mkdir(parents=True, exist_ok=True)
+    shutil.copy(ASIS / "netlify" / "functions" / "asistente.mjs", fn / "asistente.mjs")
+    saber = {k: datos.get(k) for k in ("nombre", "descripcion", "whatsapp", "faq", "productos")}
+    (fn / "conocimiento.mjs").write_text("export default " + json.dumps(saber, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
+    shutil.copy(ASIS / "package.json", destino / "package.json")
+    shutil.copy(ASIS / "netlify.toml", destino / "netlify.toml")
+
 for nombre, t in TIENDAS.items():
     datos = (P / t["datos"]).read_text(encoding="utf-8")
     marca, archivo = t["dibujos"]
@@ -48,10 +86,34 @@ for nombre, t in TIENDAS.items():
     html = (plantilla.replace("{{TITULO}}", t["titulo"]).replace("{{DESCRIPCION}}", t["descripcion"])
             .replace("{{JSONLD}}", json.dumps(t["ld"], ensure_ascii=False))
             .replace("/*__TIENDA__*/", datos))
+    tmp = AQUI / "plantilla" / f".{nombre}.tmp.js"
+    tmp.write_text(datos, encoding="utf-8")
+    extra = json.loads(subprocess.run(["node", "-e", EXTRAER, str(tmp)], capture_output=True, text=True, check=True).stdout)
+    tmp.unlink()
+    saber = dict(conocimiento.ALMA if nombre == "ropa" else conocimiento.TORQUE)
+    saber["productos"] = extra["productos"]
+    if extra["motos"]:
+        saber["motos"] = extra["motos"]
+    html = con_asistente(html, saber)
     (AQUI / nombre / "index.html").write_text(html, encoding="utf-8")
     corte = html.index("</style>") + len("</style>")
     cabeza = html[:corte].replace('<meta name="claude:viewport-fit-sides" content="cover">\n', "")
     destino = AQUI / "publicar" / nombre / "index.html"
     destino.parent.mkdir(parents=True, exist_ok=True)
     destino.write_text(BASE.replace("{cabeza}", cabeza.strip()).replace("{cuerpo}", html[corte:].strip()), encoding="utf-8")
+    carpeta_netlify(destino.parent, saber)
     print("Listo:", nombre)
+
+# Barbería: la página ya existe (barberia/fuente.html); solo se le agrega el asistente.
+fuente = (AQUI / "barberia" / "fuente.html").read_text(encoding="utf-8")
+saber = dict(conocimiento.BARBERIA)
+html = con_asistente(fuente, saber)
+(AQUI / "barberia" / "index.html").write_text(html, encoding="utf-8")
+destino = AQUI / "publicar" / "barberia" / "index.html"
+destino.parent.mkdir(parents=True, exist_ok=True)
+destino.write_text("<!doctype html>\n<html lang=\"es-CO\">\n<head>\n<meta charset=\"utf-8\">\n"
+                   "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n"
+                   "<style>body{margin:0}[hidden]{display:none!important}</style>\n</head>\n<body>\n"
+                   + html + "\n</body>\n</html>\n", encoding="utf-8")
+carpeta_netlify(destino.parent, saber)
+print("Listo: barberia")

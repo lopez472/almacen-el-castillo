@@ -34,3 +34,16 @@ Extras:
 3. Ejecuta `python3 construir.py` y sube `publicar/<tienda>` a Netlify (arrastrar y soltar en app.netlify.com/drop).
 
 Todo el contenido (productos, precios, contactos y reseñas) es de ejemplo.
+
+## Asistente de dudas (en las tres páginas)
+Cada página tiene un botón **«¿Dudas? Pregúntame»** abajo a la izquierda. El asistente responde sobre envíos, pagos, cambios, tallas, horarios, precios y productos; en Torque Moto también sobre la compatibilidad con cada moto. Si no sabe algo, ofrece WhatsApp.
+
+- **Sin configurar nada:** responde con la información de la tienda (`asistente/conocimiento.py` y el catálogo). Funciona en cualquier hosting y no cuesta nada.
+- **Con IA (Claude):**
+  1. Publica la carpeta completa `publicar/<tienda>` en Netlify desde Git o con `netlify deploy`. El modo arrastrar y soltar no instala funciones.
+  2. En *Site settings → Environment variables* agrega `ANTHROPIC_API_KEY`, la clave de console.anthropic.com.
+  3. Opcional: `CLAUDE_MODELO=claude-haiku-5-5` para gastar mucho menos (por defecto usa `claude-opus-5-5`).
+
+  Con eso, la función `/api/asistente` responde con IA usando solo la información de la tienda. Si falla, el asistente vuelve a las respuestas automáticas.
+
+Para cambiar lo que sabe cada asistente, edita `asistente/conocimiento.py` y ejecuta `python3 construir.py`.
