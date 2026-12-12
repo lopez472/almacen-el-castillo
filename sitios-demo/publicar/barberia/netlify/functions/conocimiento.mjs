@@ -1,7 +1,7 @@
 export default {
- "nombre": "Barbería",
- "descripcion": "barbería con agenda de citas en línea",
- "whatsapp": "",
+ "nombre": "El Filo",
+ "descripcion": "barbería en Chapinero, Bogotá, con agenda de citas en línea",
+ "whatsapp": "573015550188",
  "faq": [
   {
    "claves": [
@@ -13,19 +13,19 @@ export default {
     "turno",
     "apartar"
    ],
-   "r": "Agenda en esta misma página: escribe tu nombre y celular, elige el corte, el barbero, el día y la hora, y toca «Confirmar cita». Toma menos de un minuto."
+   "r": "Toca «Agendar mi cita»: eliges servicio, barbero (o «el primero disponible»), día y hora, y escribes tu nombre y celular. Al final te sale tu tiquete con número de turno y puedes confirmarlo por WhatsApp o agregarlo a Google Calendar."
   },
   {
    "claves": [
     "horario",
     "abren",
     "cierran",
-    "hora",
     "domingo",
     "sabado",
-    "dias"
+    "dias",
+    "festivo"
    ],
-   "r": "Atendemos de lunes a sábado, de 9:00 a. m. a 8:00 p. m. Al agendar solo verás las horas que siguen libres."
+   "r": "Lunes a jueves de 9:00 a. m. a 8:00 p. m., viernes hasta las 9:00 p. m. y sábados de 8:00 a. m. a 6:00 p. m. Los domingos está cerrado. Hay pausa de almuerzo de 1:00 a 2:00 p. m."
   },
   {
    "claves": [
@@ -35,7 +35,7 @@ export default {
     "camilo",
     "quien"
    ],
-   "r": "Tenemos dos barberos: Andrés, especialista en fades y diseños, y Camilo, especialista en barba y cortes clásicos. Puedes elegir con quién al agendar."
+   "r": "Andrés es especialista en fades, skin fade y diseños; Camilo, en cortes clásicos y barba con navaja. En la sección Barberos ves el próximo turno libre de cada uno."
   },
   {
    "claves": [
@@ -43,9 +43,29 @@ export default {
     "cambiar",
     "mover",
     "reprogramar",
-    "no puedo ir"
+    "mis citas"
    ],
-   "r": "Si necesitas cancelar o cambiar tu cita, avísale a la barbería lo antes posible para liberar el espacio. Llega 5 minutos antes de tu hora."
+   "r": "En «Mis citas» (arriba en la página) ves tus turnos y puedes cancelarlos. Para cambiar la hora, cancela y vuelve a agendar."
+  },
+  {
+   "claves": [
+    "probador",
+    "estilo",
+    "estilos",
+    "como me queda",
+    "foto"
+   ],
+   "r": "En el Probador de estilos armas tu corte (altura del fade, largo, barba, detalles y color) y comparas el antes y el después. Con «Agendar este estilo» el barbero recibe el estilo que elegiste."
+  },
+  {
+   "claves": [
+    "direccion",
+    "ubicacion",
+    "donde",
+    "quedan",
+    "llegar"
+   ],
+   "r": "Estamos en la Calle 63 # 13-20, Chapinero, Bogotá. En la sección Visítanos está el botón «Cómo llegar»."
   },
   {
    "claves": [
@@ -63,25 +83,25 @@ export default {
   {
    "nombre": "Corte clásico",
    "precio": 20000,
-   "desc": "Tijera y máquina, acabado limpio. Dura unos 30 minutos.",
+   "desc": "Tijera y máquina, acabado limpio con toalla caliente. Unos 30 minutos.",
    "claves": "corte clasico tijera maquina"
   },
   {
-   "nombre": "Fade / Degradado",
+   "nombre": "Fade",
    "precio": 25000,
-   "desc": "Degradado bajo, medio o alto. Dura unos 40 minutos.",
-   "claves": "fade degradado desvanecido"
+   "desc": "Degradado bajo, medio o alto, perfilado a navaja. Unos 40 minutos.",
+   "claves": "fade degradado desvanecido skin"
   },
   {
-   "nombre": "Corte + Barba",
+   "nombre": "Corte + barba",
    "precio": 35000,
-   "desc": "Corte completo y perfilado de barba. Dura unos 60 minutos.",
+   "desc": "Corte, barba y ritual de toalla caliente. Unos 60 minutos.",
    "claves": "corte barba combo completo"
   },
   {
    "nombre": "Barba",
    "precio": 15000,
-   "desc": "Perfilado con navaja y toalla caliente. Dura unos 20 minutos.",
+   "desc": "Perfilado con navaja, aceite y toalla caliente. Unos 20 minutos.",
    "claves": "barba perfilado navaja"
   }
  ]
