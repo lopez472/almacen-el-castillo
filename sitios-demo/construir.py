@@ -1,0 +1,119 @@
+"""Arma las dos tiendas desde una sola plantilla (estilo Almacén El Castillo, blanco y negro).
+
+  plantilla/tienda.html   diseño y funciones comunes
+  plantilla/ropa.js       datos de Alma Urbana (productos, contacto, reseñas)
+  plantilla/motos.js      datos de Torque Moto
+
+Genera ropa/index.html y motos/index.html (vista previa) y publicar/<tienda>/index.html
+(sitio completo listo para Netlify u otro hosting).   Uso: python3 construir.py
+"""
+import json
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent / "asistente"))
+import conocimiento  # noqa: E402
+
+AQUI = Path(__file__).parent
+P = AQUI / "plantilla"
+TIENDAS = {
+    "ropa": {"datos": "ropa.js", "dibujos": ("/*PRENDA*/", "_prenda.js"),
+             "titulo": "Alma Urbana · Ropa urbana con envío a toda Colombia",
+             "descripcion": "Ropa urbana para mujer y hombre: jeans, vestidos, buzos, tenis y accesorios. Envíos a toda Colombia, pago contraentrega y pedido por WhatsApp.",
+             "ld": {"@context": "https://schema.org", "@type": "ClothingStore", "name": "Alma Urbana",
+                    "telephone": "+57 300 555 0123", "priceRange": "$$", "currenciesAccepted": "COP",
+                    "address": {"@type": "PostalAddress", "streetAddress": "Calle 10 # 43-25, local 104",
+                                "addressLocality": "Medellín", "addressRegion": "Antioquia", "addressCountry": "CO"}}},
+    "motos": {"datos": "motos.js", "dibujos": ("/*PIEZA*/", "_pieza.js"),
+              "titulo": "Torque Moto · Cascos, protección y accesorios para tu moto",
+              "descripcion": "Cascos certificados, chaquetas, guantes, intercomunicadores, luces y repuestos. Busca por tu moto, instalación gratis y envíos a toda Colombia.",
+              "ld": {"@context": "https://schema.org", "@type": "AutoPartsStore", "name": "Torque Moto Accesorios",
+                     "telephone": "+57 310 555 0145", "priceRange": "$$", "currenciesAccepted": "COP",
+                     "address": {"@type": "PostalAddress", "streetAddress": "Carrera 30 # 12-40",
+                                 "addressLocality": "Bogotá", "addressRegion": "Cundinamarca", "addressCountry": "CO"}}},
+}
+BASE = """<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{cabeza}
+</head>
+<body>
+{cuerpo}
+</body>
+</html>
+"""
+plantilla = (P / "tienda.html").read_text(encoding="utf-8")
+ASIS = AQUI / "asistente"
+WIDGET = (ASIS / "asistente.js").read_text(encoding="utf-8")
+EXTRAER = """
+const TIENDA_JS = require("fs").readFileSync(process.argv[1], "utf8");
+const T = new Function(TIENDA_JS + "; return TIENDA;")();
+console.log(JSON.stringify({
+  motos: T.motos ? Object.values(T.motos).flat() : null,
+  productos: T.productos.map(p => ({id: p.id, nombre: p.nombre, precio: p.oferta || p.precio, antes: p.oferta ? p.precio : null,
+    desc: p.desc, opciones: p.opciones || null, universal: T.motos ? !!p.universal : null, motos: p.motos || null,
+    claves: [p.cat, p.tipo].join(" ")}))
+}));
+"""
+
+
+def con_asistente(html: str, datos: dict) -> str:
+    """Agrega el asistente de dudas al final de la página."""
+    config = json.dumps(datos, ensure_ascii=False).replace("</", "<\\/")
+    bloque = f"<script>window.ASISTENTE = {config};</script>\n<script>\n{WIDGET}\n</script>\n"
+    i = html.rfind("</body>")
+    return html[:i] + bloque + html[i:] if i >= 0 else html + bloque
+
+
+def carpeta_netlify(destino: Path, datos: dict) -> None:
+    """Deja junto a index.html la función de IA (Netlify) con el conocimiento de la tienda."""
+    fn = destino / "netlify" / "functions"
+    fn.mkdir(parents=True, exist_ok=True)
+    shutil.copy(ASIS / "netlify" / "functions" / "asistente.mjs", fn / "asistente.mjs")
+    saber = {k: datos.get(k) for k in ("nombre", "descripcion", "whatsapp", "faq", "productos")}
+    (fn / "conocimiento.mjs").write_text("export default " + json.dumps(saber, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
+    shutil.copy(ASIS / "package.json", destino / "package.json")
+    shutil.copy(ASIS / "netlify.toml", destino / "netlify.toml")
+
+for nombre, t in TIENDAS.items():
+    datos = (P / t["datos"]).read_text(encoding="utf-8")
+    marca, archivo = t["dibujos"]
+    datos = datos.replace(marca, (P / archivo).read_text(encoding="utf-8"))
+    html = (plantilla.replace("{{TITULO}}", t["titulo"]).replace("{{DESCRIPCION}}", t["descripcion"])
+            .replace("{{JSONLD}}", json.dumps(t["ld"], ensure_ascii=False))
+            .replace("/*__TIENDA__*/", datos))
+    tmp = AQUI / "plantilla" / f".{nombre}.tmp.js"
+    tmp.write_text(datos, encoding="utf-8")
+    extra = json.loads(subprocess.run(["node", "-e", EXTRAER, str(tmp)], capture_output=True, text=True, check=True).stdout)
+    tmp.unlink()
+    saber = dict(conocimiento.ALMA if nombre == "ropa" else conocimiento.TORQUE)
+    saber["productos"] = extra["productos"]
+    if extra["motos"]:
+        saber["motos"] = extra["motos"]
+    html = con_asistente(html, saber)
+    (AQUI / nombre / "index.html").write_text(html, encoding="utf-8")
+    corte = html.index("</style>") + len("</style>")
+    cabeza = html[:corte].replace('<meta name="claude:viewport-fit-sides" content="cover">\n', "")
+    destino = AQUI / "publicar" / nombre / "index.html"
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    destino.write_text(BASE.replace("{cabeza}", cabeza.strip()).replace("{cuerpo}", html[corte:].strip()), encoding="utf-8")
+    carpeta_netlify(destino.parent, saber)
+    print("Listo:", nombre)
+
+# Barbería: la página ya existe (barberia/fuente.html); solo se le agrega el asistente.
+fuente = (AQUI / "barberia" / "fuente.html").read_text(encoding="utf-8")
+saber = dict(conocimiento.BARBERIA)
+html = con_asistente(fuente, saber)
+(AQUI / "barberia" / "index.html").write_text(html, encoding="utf-8")
+destino = AQUI / "publicar" / "barberia" / "index.html"
+destino.parent.mkdir(parents=True, exist_ok=True)
+destino.write_text("<!doctype html>\n<html lang=\"es-CO\">\n<head>\n<meta charset=\"utf-8\">\n"
+                   "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n"
+                   "<style>body{margin:0}[hidden]{display:none!important}</style>\n</head>\n<body>\n"
+                   + html + "\n</body>\n</html>\n", encoding="utf-8")
+carpeta_netlify(destino.parent, saber)
+print("Listo: barberia")
