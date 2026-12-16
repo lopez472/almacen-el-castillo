@@ -117,3 +117,24 @@ destino.write_text("<!doctype html>\n<html lang=\"es-CO\">\n<head>\n<meta charse
                    + html + "\n</body>\n</html>\n", encoding="utf-8")
 carpeta_netlify(destino.parent, saber)
 print("Listo: barberia")
+
+# Alma Urbana · Colección Calle: página propia (coleccion/fuente.html) con sus productos.
+import re  # noqa: E402
+
+fuente = (AQUI / "coleccion" / "fuente.html").read_text(encoding="utf-8")
+datos = json.loads(re.search(r'<script type="application/json" id="datos">(.*?)</script>', fuente, re.S).group(1))
+saber = dict(conocimiento.ALMA)
+saber["productos"] = [{"id": p["id"], "nombre": p["nombre"], "precio": p.get("oferta") or p["precio"],
+                       "antes": p["precio"] if p.get("oferta") else None, "desc": p["desc"],
+                       "opciones": {"titulo": "Talla", "valores": p["tallas"]} if len(p["tallas"]) > 1 else None,
+                       "universal": None, "motos": None,
+                       "claves": " ".join([p["cat"], p["tipo"], *p["colores"]]).lower()} for p in datos]
+html = con_asistente(fuente, saber)
+(AQUI / "coleccion" / "index.html").write_text(html, encoding="utf-8")
+destino = AQUI / "publicar" / "coleccion" / "index.html"
+destino.parent.mkdir(parents=True, exist_ok=True)
+destino.write_text("<!doctype html>\n<html lang=\"es-CO\">\n<head>\n<meta charset=\"utf-8\">\n"
+                   "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n"
+                   "</head>\n<body>\n" + html + "\n</body>\n</html>\n", encoding="utf-8")
+carpeta_netlify(destino.parent, saber)
+print("Listo: coleccion")
