@@ -61,7 +61,7 @@ BARBERIA = {
     "nombre": "El Filo", "descripcion": "barbería en Chapinero, Bogotá, con agenda de citas en línea",
     "whatsapp": "573015550188",
     "saludo": "¡Hola! Soy el asistente de Barbería El Filo. Pregúntame por precios, cortes, barberos, horarios o cómo agendar.",
-    "sugerencias": ["¿Cuánto vale un fade?", "¿Cómo agendo?", "¿Qué horario tienen?", "¿Qué barberos hay?", "¿Dónde quedan?"],
+    "sugerencias": ["¿Cuánto vale un fade?", "¿Cómo agendo?", "¿Cómo gano un corte gratis?", "¿Qué horario tienen?", "¿Dónde quedan?"],
     "colores": {"fondo": "#e3261b", "texto": "#fff"},
     "productos": [
         {"nombre": "Corte clásico", "precio": 20000, "desc": "Tijera y máquina, acabado limpio con toalla caliente. Unos 30 minutos.", "claves": "corte clasico tijera maquina"},
@@ -82,7 +82,9 @@ BARBERIA = {
          "r": "En el Probador de estilos armas tu corte (altura del fade, largo, barba, detalles y color) y comparas el antes y el después. Con «Agendar este estilo» el barbero recibe el estilo que elegiste."},
         {"claves": ["direccion", "ubicacion", "donde", "quedan", "llegar"],
          "r": "Estamos en la Calle 63 # 13-20, Chapinero, Bogotá. En la sección Visítanos está el botón «Cómo llegar»."},
-        {"claves": ["pago", "pagar", "efectivo", "nequi", "tarjeta", "transferencia"],
+        {"claves": ["pago", "pagar", "efectivo", "nequi", "transferencia"],
          "r": "El pago se hace en la barbería al terminar el servicio. Pregunta allí por los medios de pago disponibles."},
+        {"claves": ["gratis", "sellos", "sello", "tarjeta", "fidelidad", "club", "promocion", "puntos", "regalo"],
+         "r": "Con el Club El Filo, cada cita que agendas en la página te da un sello en tu tarjeta. Con 10 sellos, tu siguiente corte (clásico o fade) es gratis: al agendar con tu mismo celular te aparece la opción «Usar mi corte gratis». Ves tu tarjeta en «Mis citas»."},
     ],
 }

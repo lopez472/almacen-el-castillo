@@ -73,10 +73,23 @@ export default {
     "pagar",
     "efectivo",
     "nequi",
-    "tarjeta",
     "transferencia"
    ],
    "r": "El pago se hace en la barbería al terminar el servicio. Pregunta allí por los medios de pago disponibles."
+  },
+  {
+   "claves": [
+    "gratis",
+    "sellos",
+    "sello",
+    "tarjeta",
+    "fidelidad",
+    "club",
+    "promocion",
+    "puntos",
+    "regalo"
+   ],
+   "r": "Con el Club El Filo, cada cita que agendas en la página te da un sello en tu tarjeta. Con 10 sellos, tu siguiente corte (clásico o fade) es gratis: al agendar con tu mismo celular te aparece la opción «Usar mi corte gratis». Ves tu tarjeta en «Mis citas»."
   }
  ],
  "productos": [
