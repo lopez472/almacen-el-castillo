@@ -316,6 +316,21 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 .mini-tarjeta i u.s{background:var(--r)}
 .etq-gratis{display:inline-block;background:#f5b301;color:#1a1a1a;font-weight:800;font-size:11px;letter-spacing:.06em;padding:2px 7px;border-radius:6px;margin-left:6px;vertical-align:middle}
 @media(max-width:820px){.club{grid-template-columns:1fr}}
+.aj-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:start}
+.aj-grid .ctl{margin-bottom:20px}
+.contador{display:flex;align-items:center;gap:8px}
+.contador .chip{width:48px;height:48px;padding:0;font-size:22px}
+.contador input{width:90px;text-align:center;font:400 32px var(--d);padding:6px;border-radius:14px;background:var(--n2);border:1.5px solid var(--linea)}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1.5px solid var(--linea);background:var(--n2);font-weight:700;font-size:14px;cursor:pointer}
+.checks input{width:18px;height:18px;accent-color:#f5b301}
+.interruptor{display:flex;align-items:center;gap:10px;font-weight:700;cursor:pointer}
+.interruptor input{width:22px;height:22px;accent-color:#22c55e}
+.frase-club{font:400 34px/1 var(--d);text-align:center;margin-top:18px}
+.frase-club span{color:#f5b301}
+body.en-panel #asis-boton,body.en-panel #asis-panel{display:none!important}
+#ajClub.apagado .aj-grid .ctl,#ajClub.apagado #clVista,#ajClub.apagado #clFrase{opacity:.35;pointer-events:none}
+@media(max-width:820px){.aj-grid{grid-template-columns:1fr}}
 .aviso{position:fixed;left:50%;top:calc(84px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:80;background:var(--b);color:var(--n);font-weight:700;padding:12px 18px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:sube .3s}
 @media(max-width:980px){.servs{grid-template-columns:repeat(2,minmax(0,1fr))}.nav{display:none}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:820px){.heroe .in,.prob,.dos,.barbs{grid-template-columns:1fr}.reserva{grid-template-columns:1fr;max-height:calc(100svh - 24px)}.lado{display:none}.escena{height:280px;order:-1}.escena .grande{--w:58px;--h:240px}.heroe{align-items:end;padding-bottom:120px}.cab .btn{display:none}}
@@ -395,10 +410,10 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 
   <section class="band" id="club" style="padding-top:0">
     <div class="in club">
-      <div class="rev"><span class="eti">Club El Filo</span><h2>10 cortes,<br><span style="color:#f5b301">1 gratis</span></h2>
+      <div class="rev"><span class="eti">Club El Filo</span><h2 id="clubTitulo">10 cortes,<br><span style="color:#f5b301">1 gratis</span></h2>
         <ol><li><b>1</b><span>Cada vez que agendas en esta página ganas un sello en tu tarjeta.</span></li>
         <li><b>2</b><span>Tu tarjeta queda guardada con tu número de celular.</span></li>
-        <li><b>3</b><span>Con 10 sellos, tu siguiente corte (clásico o fade) es <strong style="color:#f5b301">gratis</strong>. Lo activas al agendar.</span></li></ol>
+        <li><b>3</b><span id="clubPaso3"></span></li></ol>
         <div class="acciones" style="margin-top:26px"><button class="btn roj" data-agendar>Ganar mi próximo sello →</button></div></div>
       <div class="rev"><div id="tarjetaSitio"></div><p class="nota" id="notaTarjeta" style="text-align:center"></p></div>
     </div>
@@ -437,6 +452,23 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
     <div class="kpis" id="kpis"></div>
     <div class="p-ctl" style="margin-bottom:14px"><span class="eti" style="margin-right:6px">Toca un espacio vacío para bloquearlo · toca una cita para gestionarla</span></div>
     <div class="linea-t"><div class="tabla-t" id="tabla"></div></div>
+    <section class="caja" id="ajClub" style="margin-top:22px">
+      <div class="cab-sec" style="margin-bottom:18px"><div><span class="eti">Fidelización</span><h3 style="font-size:40px;margin-top:6px">Club de fidelidad</h3></div>
+        <label class="interruptor"><input type="checkbox" id="clActivo"> <span>Programa activo</span></label></div>
+      <div class="aj-grid">
+        <div>
+          <div class="ctl"><label>Sellos para ganar el premio <span id="clMetaTxt"></span></label>
+            <div class="contador"><button type="button" class="chip" id="clMenos" aria-label="Menos sellos">−</button><input id="clMeta" type="number" min="3" max="20" inputmode="numeric"><button type="button" class="chip" id="clMas" aria-label="Más sellos">+</button></div></div>
+          <div class="ctl"><label>Premio</label><div class="seg" id="clPremio"><button type="button" data-p="gratis">Servicio gratis</button><button type="button" data-p="descuento">Descuento</button><button type="button" data-p="regalo">Regalo</button></div></div>
+          <div class="ctl" id="clDescBox"><label for="clDesc">Porcentaje de descuento <span id="clDescTxt"></span></label><input type="range" id="clDesc" min="5" max="100" step="5"></div>
+          <div class="ctl" id="clRegaloBox"><label for="clRegalo">¿Qué regalan?</label><div class="campo" style="margin:0"><input id="clRegalo" maxlength="40" placeholder="Ej: Cerveza de cortesía, cera para el pelo…"></div></div>
+          <div class="ctl" id="clServBox"><label>Aplica para</label><div class="checks" id="clServ"></div></div>
+          <div class="acciones"><button type="button" class="btn pri" id="clGuardar">Guardar cambios</button><button type="button" class="btn bor" id="clRestablecer">Restablecer</button></div>
+          <p class="nota" id="clNota">Los sellos que ya tienen tus clientes se conservan al cambiar las reglas.</p>
+        </div>
+        <div><p class="eti" style="margin-bottom:12px">Así lo verán tus clientes</p><div id="clVista"></div><p class="frase-club" id="clFrase"></p></div>
+      </div>
+    </section>
     <p class="nota">Demostración: el panel lee las citas guardadas en este navegador. <a href="#inicio">← Volver a la página</a> · <button class="chip" id="reiniciar" style="padding:5px 12px">Reiniciar datos de ejemplo</button></p>
   </div>
 </main>
@@ -472,6 +504,9 @@ const CONFIG = {
   // horario por día (0 = domingo): [abre, cierra] o null si cierra
   horario: {0: null, 1: ["09:00", "20:00"], 2: ["09:00", "20:00"], 3: ["09:00", "20:00"], 4: ["09:00", "20:00"], 5: ["09:00", "21:00"], 6: ["08:00", "18:00"]},
   almuerzo: ["13:00", "14:00"], paso: 30, diasAgenda: 14,
+  // Club de fidelidad (el barbero lo cambia desde el panel → «Club de fidelidad»)
+  // premio: "gratis" (servicio gratis) · "descuento" (porcentaje) · "regalo" (texto libre)
+  club: {activo: true, meta: 10, premio: "gratis", servicios: ["clasico", "fade"], descuento: 50, regalo: "Bebida de cortesía"},
   servicios: [
     {id: "clasico", nombre: "Corte clásico", desc: "Tijera y máquina, acabado limpio con toalla caliente.", precio: 20000, min: 30, icono: "tijera"},
     {id: "fade", nombre: "Fade", desc: "Degradado bajo, medio o alto, perfilado a navaja.", precio: 25000, min: 40, icono: "maquina"},
@@ -545,8 +580,46 @@ function sembrar() {
 const servicio = id => CONFIG.servicios.find(s => s.id === id);
 const barbero = id => CONFIG.barberos.find(b => b.id === id);
 
-/* ════════ tarjeta de fidelidad: 10 sellos = 1 corte gratis ════════ */
-const META = 10, GRATIS_EN = ["clasico", "fade"];
+/* ════════ tarjeta de fidelidad configurable ════════ */
+let META = 10, GRATIS_EN = ["clasico", "fade"], CLUB = {};
+function aplicarClub() {
+  CLUB = {...CONFIG.club, ...(leerDB().club || {})};
+  CLUB.meta = Math.min(20, Math.max(3, Math.round(Number(CLUB.meta) || 10)));
+  CLUB.descuento = Math.min(100, Math.max(5, Math.round(Number(CLUB.descuento) || 50)));
+  if (!CLUB.servicios || !CLUB.servicios.length) CLUB.servicios = CONFIG.servicios.map(x => x.id);
+  META = CLUB.meta; GRATIS_EN = CLUB.servicios;
+}
+const nombresServ = ids => { const n = ids.map(i => servicio(i)?.nombre).filter(Boolean); return n.length === CONFIG.servicios.length ? "cualquier servicio" : n.join(" o "); };
+// textos del premio según la configuración
+function premio() {
+  const en = nombresServ(CLUB.servicios);
+  if (CLUB.premio === "descuento") return {corto: `${CLUB.descuento}% menos`, titulo: `${CLUB.descuento}% de descuento`, largo: `${CLUB.descuento}% de descuento en ${en}`, boton: `¡Tienes ${CLUB.descuento}% de descuento!`, tiquete: "DESCUENTO"};
+  if (CLUB.premio === "regalo") return {corto: "1 regalo", titulo: CLUB.regalo, largo: `${CLUB.regalo} con tu siguiente cita`, boton: `¡Ganaste: ${CLUB.regalo}!`, tiquete: "+ REGALO"};
+  return {corto: "1 gratis", titulo: CLUB.servicios.length === 1 ? `${servicio(CLUB.servicios[0]).nombre} gratis` : "Corte gratis", largo: `${en} gratis`, boton: "¡Tienes un servicio gratis!", tiquete: "GRATIS"};
+}
+function aplicaPremio(idServ) { return CLUB.premio === "regalo" || GRATIS_EN.includes(idServ); }
+function precioFinal(idServ, usaPremio) {
+  const p = servicio(idServ).precio;
+  if (!usaPremio) return p;
+  if (CLUB.premio === "gratis") return 0;
+  if (CLUB.premio === "descuento") return Math.round(p * (100 - CLUB.descuento) / 100 / 100) * 100;
+  return p;
+}
+const precioCita = c => c.precioFinal ?? servicio(c.servicio).precio;
+function textoClub() {
+  const p = premio();
+  return CLUB.activo ? `Con el Club ${CONFIG.nombre}, cada cita que agendas en la página te da un sello. Con ${META} sellos ganas: ${p.largo}. Lo activas al agendar con tu mismo celular y ves tu tarjeta en «Mis citas».` : "Por ahora no tenemos programa de fidelidad activo.";
+}
+function pintarClubSitio() {
+  const sec = $("#club"); if (!sec) return;
+  sec.hidden = !CLUB.activo;
+  $$('.nav a[href="#club"]').forEach(a => a.hidden = !CLUB.activo);
+  const p = premio();
+  $("#clubTitulo").innerHTML = `${META} cortes,<br><span style="color:#f5b301">${esc(p.corto)}</span>`;
+  $("#clubPaso3").innerHTML = `Con ${META} sellos ganas <strong style="color:#f5b301">${esc(p.largo)}</strong>. Lo activas al agendar.`;
+  const f = window.ASISTENTE?.faq?.find(x => x.claves.includes("sellos"));
+  if (f) f.r = textoClub();
+}
 function sellosDe(tel) {
   tel = String(tel || "").replace(/\D/g, "");
   if (!tel) return {sellos: 0, total: 0, gratis: 0};
@@ -561,15 +634,17 @@ function tarjetaHTML(nombre, sellos, nuevo = -1, demo = false) {
   const slots = Array.from({length: META}, (_, i) => {
     const lleno = i < llenos, premio = i === META - 1;
     const giro = ((i * 37) % 21) - 10;
-    return `<span class="sello-c${lleno ? " lleno" : ""}${premio ? " premio" : ""}${i === nuevo ? " nuevo" : ""}" style="--g:${giro}deg">${lleno ? (premio ? "GRATIS" : TIJERA_SELLO) : premio ? `${REGALO}<br>GRATIS` : i + 1}</span>`;
+    return `<span class="sello-c${lleno ? " lleno" : ""}${premio ? " premio" : ""}${i === nuevo ? " nuevo" : ""}" style="--g:${giro}deg">${lleno ? (premio ? REGALO : TIJERA_SELLO) : premio ? `${REGALO}<br>PREMIO` : i + 1}</span>`;
   }).join("");
-  const faltan = META - llenos;
-  return `<div class="tarjeta" aria-label="Tarjeta de fidelidad: ${llenos} de ${META} sellos">
+  const faltan = META - llenos, filas = Math.ceil(META / 6) || 1, cols = Math.ceil(META / filas);
+  const p = premio();
+  return `<div class="tarjeta" style="${filas > 2 ? "aspect-ratio:auto" : ""}" aria-label="Tarjeta de fidelidad: ${llenos} de ${META} sellos">
     <div class="tj-cab"><div><small>Club ${esc(CONFIG.nombre)}</small><b>Tarjeta de cortes</b></div><span>${llenos}/${META}</span></div>
-    <div class="sellos">${slots}</div>
-    <div class="tj-pie"><span>${demo ? "Ejemplo" : esc(nombre || "Cliente")}</span><span>${llenos >= META ? "<b>¡Tu próximo corte es gratis!</b>" : `Te faltan <b>${faltan}</b> para tu corte gratis`}</span></div></div>`;
+    <div class="sellos" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${slots}</div>
+    <div class="tj-pie"><span>${demo ? "Ejemplo" : esc(nombre || "Cliente")}</span><span>${llenos >= META ? `<b>¡Ganaste: ${esc(p.titulo)}!</b>` : `Te faltan <b>${faltan}</b> para: ${esc(p.titulo)}`}</span></div></div>`;
 }
 function pintarTarjetaSitio() {
+  pintarClubSitio();
   const db = leerDB(), tel = db.cliente?.tel;
   if (tel) { const s = sellosDe(tel); $("#tarjetaSitio").innerHTML = tarjetaHTML(db.cliente.nombre, s.sellos); $("#notaTarjeta").textContent = "Esta es tu tarjeta. Agenda para sumar sellos."; }
   else { $("#tarjetaSitio").innerHTML = tarjetaHTML("", 7, -1, true); $("#notaTarjeta").textContent = "Así se ve tu tarjeta. Agenda tu primera cita para empezar a sumar."; }
@@ -851,14 +926,15 @@ function pintarPaso() {
     $("#formDatos").onsubmit = e => { e.preventDefault(); if (valido()) confirmar(); };
     const zona = () => {
       const tel = R.tel.replace(/\D/g, ""), st = tel.length === 10 ? sellosDe(tel) : null, z = $("#zonaClub");
-      if (!st) { R.gratis = false; z.innerHTML = `<p class="mini-tarjeta">🎟️ Al confirmar ganas 1 sello en tu tarjeta (10 sellos = 1 corte gratis).</p>`; pintarTiquete(); return; }
+      if (!CLUB.activo) { R.gratis = false; z.innerHTML = ""; pintarTiquete(); return; }
+      if (!st) { R.gratis = false; z.innerHTML = `<p class="mini-tarjeta">🎟️ Al confirmar ganas 1 sello en tu tarjeta (${META} sellos = ${esc(premio().largo)}).</p>`; pintarTiquete(); return; }
       const puntos = `<i>${Array.from({length: META}, (_, i) => `<u class="${i < Math.min(st.sellos, META) ? "s" : ""}"></u>`).join("")}</i>`;
-      if (st.sellos >= META && GRATIS_EN.includes(R.servicio)) {
-        z.innerHTML = `<button type="button" class="canje" id="canje" aria-pressed="${R.gratis}"><span style="flex:none;color:inherit">${REGALO.replace('width="22" height="22"', 'width="34" height="34"')}</span><span><b>¡Tienes un corte gratis!</b><small>${R.gratis ? "Activado: esta cita te sale en $0" : "Toca para usarlo en esta cita"}</small></span></button>`;
+      if (st.sellos >= META && aplicaPremio(R.servicio)) {
+        z.innerHTML = `<button type="button" class="canje" id="canje" aria-pressed="${R.gratis}"><span style="flex:none;color:inherit">${REGALO.replace('width="22" height="22"', 'width="34" height="34"')}</span><span><b>${esc(premio().boton)}</b><small>${R.gratis ? (CLUB.premio === "regalo" ? "Activado: te lo damos en tu cita" : `Activado: esta cita te sale en ${precioFinal(R.servicio, true) ? cop(precioFinal(R.servicio, true)) : "$0"}`) : "Toca para usarlo en esta cita"}</small></span></button>`;
         $("#canje").onclick = () => { R.gratis = !R.gratis; zona(); };
       } else if (st.sellos >= META) {
         R.gratis = false;
-        z.innerHTML = `<p class="mini-tarjeta">🎁 Tienes un corte gratis listo. Aplica para Corte clásico o Fade; elige uno de esos servicios para usarlo.</p>`;
+        z.innerHTML = `<p class="mini-tarjeta">🎁 Tienes tu premio listo (${esc(premio().titulo)}). Aplica para ${esc(nombresServ(CLUB.servicios))}; elige uno de esos servicios para usarlo.</p>`;
       } else {
         R.gratis = false;
         z.innerHTML = `<p class="mini-tarjeta">${puntos} <span>Tienes ${st.sellos}/${META} sellos · con esta cita llegas a ${st.sellos + 1}</span></p>`;
@@ -880,7 +956,8 @@ function pintarTiquete() {
   const filas = [["Servicio", s?.nombre], ["Barbero", b?.nombre], ["Día", R.fecha && largaFecha(R.fecha)], ["Hora", R.hora && bonita(R.hora)], ["Cliente", R.nombre.trim()]];
   $("#tqFilas").innerHTML = filas.map(([k, v]) => `<div class="tq-fila"><span>${k}</span><b class="${v ? (ultimo[k] !== v ? "nuevo" : "") : "vacio"}">${v ? esc(v) : "—"}</b></div>`).join("");
   filas.forEach(([k, v]) => ultimo[k] = v);
-  $("#tqTotal").textContent = s ? (R.gratis ? "GRATIS" : cop(s.precio)) : "$0";
+  const pf = s ? precioFinal(R.servicio, R.gratis) : 0;
+  $("#tqTotal").textContent = !s ? "$0" : R.gratis && CLUB.premio === "gratis" ? "GRATIS" : R.gratis && CLUB.premio === "regalo" ? cop(pf) + " + 🎁" : cop(pf);
   $("#tqTurno").textContent = R.id ? `TURNO ${R.id}` : "TURNO —";
   // código de barras a partir de los datos
   const semilla = [...(R.id || (R.servicio || "") + (R.hora || "") + (R.fecha || ""))].reduce((a, c) => a * 31 + c.charCodeAt(0) >>> 0, 7);
@@ -895,13 +972,13 @@ function confirmar() {
   R.id = "A-" + nuevoId().slice(0, 4);
   const tel = R.tel.replace(/\D/g, "");
   const antes = sellosDe(tel);
-  if (R.gratis && !(antes.sellos >= META && GRATIS_EN.includes(R.servicio))) R.gratis = false;
-  db.citas.push({id: R.id, nombre: R.nombre.trim(), tel, servicio: R.servicio, barbero: R.barbero, fecha: R.fecha, hora: R.hora, estado: "pendiente", estilo: R.estilo || "", gratis: !!R.gratis, creado: new Date().toISOString()});
+  if (R.gratis && !(CLUB.activo && antes.sellos >= META && aplicaPremio(R.servicio))) R.gratis = false;
+  db.citas.push({id: R.id, nombre: R.nombre.trim(), tel, servicio: R.servicio, barbero: R.barbero, fecha: R.fecha, hora: R.hora, estado: "pendiente", estilo: R.estilo || "", gratis: !!R.gratis, premio: R.gratis ? premio().titulo : "", precioFinal: precioFinal(R.servicio, R.gratis), creado: new Date().toISOString()});
   db.cliente = {nombre: R.nombre.trim(), tel: R.tel};
   guardarDB(); R.listo = true; pintarTiquete();
   const b = barbero(R.barbero);
   const despues = sellosDe(tel);
-  const msg = `Hola ${CONFIG.nombre} 👋 Agendé una cita:\n• ${R.nombre.trim()}\n• ${s.nombre} con ${b.nombre}${R.gratis ? " (🎁 corte gratis de mi tarjeta)" : ""}${R.estilo ? `\n• Estilo: ${R.estilo}` : ""}\n• ${largaFecha(R.fecha)} a las ${bonita(R.hora)}\n• Turno ${R.id}`;
+  const msg = `Hola ${CONFIG.nombre} 👋 Agendé una cita:\n• ${R.nombre.trim()}\n• ${s.nombre} con ${b.nombre}${R.gratis ? ` (🎁 premio de mi tarjeta: ${premio().titulo})` : ""}${R.estilo ? `\n• Estilo: ${R.estilo}` : ""}\n• ${largaFecha(R.fecha)} a las ${bonita(R.hora)}\n• Turno ${R.id}`;
   const ini = deIso(R.fecha); const [hh, mm] = R.hora.split(":").map(Number); ini.setHours(hh, mm);
   const fin = new Date(ini.getTime() + s.min * 60000);
   const g = d => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
@@ -913,9 +990,9 @@ function confirmar() {
   $("#pasoCuerpo").innerHTML = `<div class="paso listo"><div class="tiquete" style="margin:0 auto 18px;display:none" id="tqMovil"></div>
       <h2 class="paso-tit">¡Te esperamos, ${esc(R.nombre.trim().split(" ")[0])}!</h2>
       <p>${esc(s.nombre)} con ${esc(b.nombre)} · <b style="color:var(--b)">${largaFecha(R.fecha)} a las ${bonita(R.hora)}</b><br>Turno <b style="color:var(--b)">${R.id}</b> · llega 5 minutos antes.</p>
-      <p class="eti" style="justify-content:center;margin:22px 0 12px">${R.gratis ? "Usaste tu corte gratis · tu tarjeta empieza de nuevo" : "¡Ganaste un sello!"}</p>
+      ${CLUB.activo ? `<p class="eti" style="justify-content:center;margin:22px 0 12px">${R.gratis ? "Usaste tu premio · tu tarjeta empieza de nuevo" : "¡Ganaste un sello!"}</p>
       ${tarjetaHTML(R.nombre.trim(), despues.sellos, R.gratis ? -1 : Math.min(despues.sellos, META) - 1)}
-      ${!R.gratis && despues.sellos >= META ? `<div class="premio-aviso">🎉 ¡Completaste tu tarjeta! Tu próximo corte es GRATIS</div>` : ""}
+      ${!R.gratis && despues.sellos >= META ? `<div class="premio-aviso">🎉 ¡Completaste tu tarjeta! Ganaste: ${esc(premio().titulo)}</div>` : ""}` : ""}
       <div class="enlaces"><a class="btn roj" href="${linkWA(CONFIG.whatsapp, msg)}" target="_blank" rel="noopener">Confirmar por WhatsApp</a>
       <a class="btn bor" href="${cal}" target="_blank" rel="noopener">Agregar a Google Calendar</a>
       <button class="btn bor" id="otraCita">Agendar otra cita</button></div></div>`;
@@ -945,12 +1022,12 @@ $("#btnMisCitas").onclick = () => {
   const pintar = () => {
     const lista = leerDB().citas.filter(c => mias.some(m => m.id === c.id));
     const st = sellosDe(tel);
-    const tarjeta = tel ? `<div style="margin-bottom:22px">${tarjetaHTML(db.cliente?.nombre, st.sellos)}</div>` : "";
+    const tarjeta = tel && CLUB.activo ? `<div style="margin-bottom:22px">${tarjetaHTML(db.cliente?.nombre, st.sellos)}</div>` : "";
     $("#pasoCuerpo").innerHTML = tarjeta + (lista.length ? `<div class="mis">${lista.map(c => { const d = deIso(c.fecha);
       return `<div class="mi"><div class="f">${d.getDate()}<small>${MESES[d.getMonth()].slice(0, 3)}</small></div><div class="d"><b>${esc(servicio(c.servicio).nombre)} · ${bonita(c.hora)}</b><span>${esc(barbero(c.barbero).nombre)} · turno ${c.id} · ${c.estado === "cancelada" ? "cancelada" : "confirmada"}</span></div>${c.estado === "pendiente" ? `<button data-cancelar="${c.id}">Cancelar</button>` : ""}</div>`; }).join("")}</div>`
       : `<p style="color:var(--g)">Aún no tienes citas agendadas en este celular.</p><div class="enlaces"><button class="btn roj" id="agendarDesdeMis">Agendar mi cita</button></div>`);
     $$("[data-cancelar]").forEach(b => b.onclick = () => {
-      if (b.dataset.seguro) { const c = leerDB().citas.find(x => x.id === b.dataset.cancelar); c.estado = "cancelada"; guardarDB(); aviso(c.gratis ? "Cita cancelada · tu corte gratis vuelve a tu tarjeta" : "Cita cancelada · se descontó el sello"); pintar(); pintarTarjetaSitio(); }
+      if (b.dataset.seguro) { const c = leerDB().citas.find(x => x.id === b.dataset.cancelar); c.estado = "cancelada"; guardarDB(); aviso(c.gratis ? "Cita cancelada · tu premio vuelve a tu tarjeta" : "Cita cancelada · se descontó el sello"); pintar(); pintarTarjetaSitio(); }
       else { b.dataset.seguro = 1; b.textContent = "¿Seguro?"; b.style.borderColor = "var(--r)"; }
     });
     const a = $("#agendarDesdeMis"); if (a) a.onclick = () => abrirReserva();
@@ -964,7 +1041,7 @@ function pintarPanel() {
   const db = leerDB(), h = CONFIG.horario[deIso(pDia).getDay()];
   $("#pFecha").textContent = (pDia === hoy() ? "Hoy · " : "") + largaFecha(pDia);
   const del = db.citas.filter(c => c.fecha === pDia && c.estado !== "cancelada");
-  const ingresos = del.filter(c => c.estado !== "no_vino" && !c.gratis).reduce((a, c) => a + servicio(c.servicio).precio, 0);
+  const ingresos = del.filter(c => c.estado !== "no_vino").reduce((a, c) => a + precioCita(c), 0);
   const capacidad = h ? (aMin(h[1]) - aMin(h[0]) - (aMin(CONFIG.almuerzo[1]) - aMin(CONFIG.almuerzo[0]))) * CONFIG.barberos.length : 0;
   const usado = del.reduce((a, c) => a + servicio(c.servicio).min, 0);
   const ocup = capacidad ? Math.round(usado / capacidad * 100) : 0;
@@ -1002,24 +1079,64 @@ function fichaCita(id) {
   const rec = `Hola ${c.nombre.split(" ")[0]} 👋 Te recordamos tu cita en ${CONFIG.nombre}: ${largaFecha(c.fecha)} a las ${bonita(c.hora)} con ${b.nombre} (${s.nombre}). ¡Te esperamos!`;
   const ESTADOS = {pendiente: "Pendiente", atendida: "Atendida", no_vino: "No vino", cancelada: "Cancelada"};
   f.innerHTML = `<div style="display:flex;align-items:start;gap:10px"><div><span class="eti">${ESTADOS[c.estado]} · turno ${c.id}</span><h3 style="margin-top:8px">${esc(c.nombre)}</h3></div><button class="cerrar" id="cerrarFicha" aria-label="Cerrar">×</button></div>
-    <p style="color:var(--g);margin:10px 0 0">${bonita(c.hora)} · ${esc(s.nombre)} · ${c.gratis ? `<span class="etq-gratis">GRATIS · TARJETA</span>` : cop(s.precio)} · ${esc(b.nombre)}${c.estilo ? `<br>Estilo: ${esc(c.estilo)}` : ""}<br>📱 ${esc(c.tel)}</p><p class="mini-tarjeta">Tarjeta del cliente: <b style="color:var(--b)">${sellosDe(c.tel).sellos}/${META} sellos</b>${sellosDe(c.tel).sellos >= META ? ` <span class="etq-gratis">TIENE CORTE GRATIS</span>` : ""}</p>
+    <p style="color:var(--g);margin:10px 0 0">${bonita(c.hora)} · ${esc(s.nombre)} · ${cop(precioCita(c))}${c.gratis ? ` <span class="etq-gratis">🎁 ${esc(c.premio || "PREMIO")}</span>` : ""} · ${esc(b.nombre)}${c.estilo ? `<br>Estilo: ${esc(c.estilo)}` : ""}<br>📱 ${esc(c.tel)}</p><p class="mini-tarjeta">Tarjeta del cliente: <b style="color:var(--b)">${sellosDe(c.tel).sellos}/${META} sellos</b>${sellosDe(c.tel).sellos >= META ? ` <span class="etq-gratis">TIENE PREMIO</span>` : ""}</p>
     <div class="acciones">${c.estado === "pendiente" ? `<button class="btn pri peq" data-e="atendida">✓ Atendida</button><button class="btn bor peq" data-e="no_vino">No vino</button><button class="btn bor peq" data-e="cancelada">Cancelar</button>` : `<button class="btn bor peq" data-e="pendiente">Deshacer</button>`}
     <a class="btn bor peq" href="${linkWA(tel, rec)}" target="_blank" rel="noopener">Recordar por WhatsApp</a></div>`;
   f.hidden = false;
   $("#cerrarFicha").onclick = () => f.hidden = true;
   f.querySelectorAll("[data-e]").forEach(x => x.onclick = () => { c.estado = x.dataset.e; guardarDB(); f.hidden = true; aviso("Cita actualizada"); pintarPanel(); });
 }
+/* ajustes del club (panel) */
+let borrador = null;
+function pintarAjustesClub() {
+  if (!borrador) borrador = {...CLUB, servicios: [...CLUB.servicios]};
+  const b = borrador;
+  $("#clActivo").checked = !!b.activo; $("#ajClub").classList.toggle("apagado", !b.activo);
+  $("#clMeta").value = b.meta; $("#clMetaTxt").textContent = `${b.meta} citas`;
+  $$("#clPremio button").forEach(x => x.setAttribute("aria-pressed", x.dataset.p === b.premio));
+  $("#clDescBox").hidden = b.premio !== "descuento"; $("#clRegaloBox").hidden = b.premio !== "regalo"; $("#clServBox").hidden = b.premio === "regalo";
+  const r = $("#clDesc"); r.value = b.descuento; r.style.setProperty("--p", b.descuento + "%"); $("#clDescTxt").textContent = b.descuento + "%";
+  if (document.activeElement !== $("#clRegalo")) $("#clRegalo").value = b.regalo || "";
+  $("#clServ").innerHTML = CONFIG.servicios.map(x => `<label><input type="checkbox" value="${x.id}" ${b.servicios.includes(x.id) ? "checked" : ""}> ${esc(x.nombre)}</label>`).join("");
+  $$("#clServ input").forEach(i => i.onchange = () => { b.servicios = $$("#clServ input").filter(x => x.checked).map(x => x.value); if (!b.servicios.length) { i.checked = true; b.servicios = [i.value]; aviso("Debe aplicar al menos a un servicio"); } vistaClub(); });
+  vistaClub();
+}
+function vistaClub() {
+  // dibuja la tarjeta con el borrador sin guardarlo
+  const guardado = {...CLUB}, metaG = META, servG = GRATIS_EN;
+  CLUB = {...borrador, meta: Math.min(20, Math.max(3, Math.round(borrador.meta) || 10)), descuento: Math.min(100, Math.max(5, borrador.descuento))};
+  META = CLUB.meta; GRATIS_EN = CLUB.servicios;
+  $("#clVista").innerHTML = tarjetaHTML("Cliente de ejemplo", Math.max(1, META - 2), -1, true);
+  $("#clFrase").innerHTML = `${META} cortes, <span>${esc(premio().corto)}</span><br><small style="font:500 15px var(--t);color:var(--g)">Premio: ${esc(premio().largo)}</small>`;
+  CLUB = guardado; META = metaG; GRATIS_EN = servG;
+}
+$("#clActivo").onchange = e => { borrador.activo = e.target.checked; pintarAjustesClub(); };
+$("#clMenos").onclick = () => { borrador.meta = Math.max(3, borrador.meta - 1); pintarAjustesClub(); };
+$("#clMas").onclick = () => { borrador.meta = Math.min(20, borrador.meta + 1); pintarAjustesClub(); };
+$("#clMeta").oninput = e => { const v = parseInt(e.target.value, 10); if (v >= 3 && v <= 20) { borrador.meta = v; $("#clMetaTxt").textContent = `${v} citas`; vistaClub(); } };
+$("#clMeta").onblur = () => pintarAjustesClub();
+$$("#clPremio button").forEach(x => x.onclick = () => { borrador.premio = x.dataset.p; pintarAjustesClub(); });
+$("#clDesc").oninput = e => { borrador.descuento = +e.target.value; e.target.style.setProperty("--p", borrador.descuento + "%"); $("#clDescTxt").textContent = borrador.descuento + "%"; vistaClub(); };
+$("#clRegalo").oninput = e => { borrador.regalo = e.target.value.trim() || "Regalo sorpresa"; vistaClub(); };
+$("#clGuardar").onclick = () => {
+  const db = leerDB();
+  db.club = {activo: borrador.activo, meta: borrador.meta, premio: borrador.premio, servicios: borrador.servicios, descuento: borrador.descuento, regalo: borrador.regalo || "Regalo sorpresa"};
+  guardarDB(); aplicarClub(); borrador = null; pintarAjustesClub(); pintarTarjetaSitio(); aviso("Club actualizado ✓");
+};
+$("#clRestablecer").onclick = () => { borrador = {...CONFIG.club, servicios: [...CONFIG.club.servicios]}; pintarAjustesClub(); aviso("Valores originales cargados · toca Guardar para aplicarlos"); };
+
 $("#pAnt").onclick = () => { pDia = sumar(pDia, -1); pintarPanel(); };
 $("#pSig").onclick = () => { pDia = sumar(pDia, 1); pintarPanel(); };
 $("#pHoy").onclick = () => { pDia = hoy(); pintarPanel(); };
-$("#reiniciar").onclick = e => { const b = e.target; if (b.dataset.ok) { try { localStorage.removeItem(CLAVE); } catch {} memoria = null; leerDB(); aviso("Datos de ejemplo restaurados"); b.dataset.ok = ""; b.textContent = "Reiniciar datos de ejemplo"; pintarPanel(); } else { b.dataset.ok = 1; b.textContent = "¿Seguro? Toca otra vez"; } };
+$("#reiniciar").onclick = e => { const b = e.target; if (b.dataset.ok) { try { localStorage.removeItem(CLAVE); } catch {} memoria = null; leerDB(); aplicarClub(); borrador = null; pintarAjustesClub(); pintarTarjetaSitio(); aviso("Datos de ejemplo restaurados"); b.dataset.ok = ""; b.textContent = "Reiniciar datos de ejemplo"; pintarPanel(); } else { b.dataset.ok = 1; b.textContent = "¿Seguro? Toca otra vez"; } };
 
 /* ════════ navegación y efectos ════════ */
 function ruta() {
   const panel = location.hash === "#panel";
   $("#vistaSitio").hidden = panel; $("#vistaPanel").hidden = !panel; $("#ficha").hidden = true;
   document.body.classList.toggle("pasado", panel || scrollY > innerHeight * .6);
-  if (panel) { pintarPanel(); clearInterval(tReloj); tReloj = setInterval(pintarPanel, 60000); window.scrollTo(0, 0); }
+  document.body.classList.toggle("en-panel", panel);
+  if (panel) { borrador = null; pintarAjustesClub(); pintarPanel(); clearInterval(tReloj); tReloj = setInterval(pintarPanel, 60000); window.scrollTo(0, 0); }
   else { clearInterval(tReloj); pintarVivo(); }
 }
 addEventListener("hashchange", ruta);
@@ -1031,7 +1148,7 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting
 function observar() { $$(".rev:not(.vis)").forEach(el => io.observe(el)); }
 const roMapa = new ResizeObserver(dibujarMapa);
 
-montarSitio(); montarProbador(); pintarTarjetaSitio(); tilt(); observar(); roMapa.observe($("#mapa")); ruta();
+aplicarClub(); montarSitio(); montarProbador(); pintarTarjetaSitio(); tilt(); observar(); roMapa.observe($("#mapa")); ruta();
 setInterval(() => { if (location.hash !== "#panel" && $("#velo").hidden) pintarVivo(); }, 60000);
 setTimeout(() => { if (!reducido) animarCorte(); }, 900);
 }
