@@ -16,7 +16,7 @@ import re
 import unicodedata
 
 from .config import ErrorFabrica
-from .llm import Claude
+from .llm import crear_claude
 
 log = logging.getLogger("fabrica.guionista")
 
@@ -157,9 +157,9 @@ Reglas firmes:
 
 
 class Guionista:
-    def __init__(self, cfg: dict, claude: Claude | None = None):
+    def __init__(self, cfg: dict, claude=None):
         self.cfg = cfg
-        self.claude = claude or Claude(cfg["modelos"]["claude"])
+        self.claude = claude or crear_claude(cfg)
         self.sistema = SISTEMA.format(marca=cfg["marca"]["nombre"]) + "\n" + _contexto_marca(cfg)
         self.voces = list(cfg["voces"].keys())
         self.bitacora: list[dict] = []   # todo lo que se decidió, para el panel

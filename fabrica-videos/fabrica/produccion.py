@@ -18,6 +18,7 @@ from .publicacion import armar_descripcion
 from .radar import ejecutar_radar, radar_vigente, resumen_para_guionista
 from .subtitulos import generar_ass
 from .verificar import verificar_video
+from .animador import AnimadorVectorial
 from .visuales import Visuales
 from .voz import Narrador
 
@@ -136,8 +137,12 @@ def producir(cfg: dict, franja: Franja, fecha: str | None = None, forzar: bool =
         duraciones = [e.duracion for e in escenas_audio]
 
         # 3. Imágenes y animación por escena.
-        visuales = Visuales(cfg, almacen.carpeta_personajes())
-        escenas = visuales.producir(guion, duraciones, trabajo / "escenas")
+        if cfg.get("modo_animacion") == "vectorial":
+            visuales = AnimadorVectorial(cfg, guionista.claude, almacen.carpeta_personajes())
+            escenas = visuales.producir(guion, duraciones, trabajo / "escenas", escenas_audio)
+        else:
+            visuales = Visuales(cfg, almacen.carpeta_personajes())
+            escenas = visuales.producir(guion, duraciones, trabajo / "escenas")
 
         # 4. Subtítulos y montaje.
         inicios, t = [], 0.0
@@ -168,9 +173,13 @@ def producir(cfg: dict, franja: Franja, fecha: str | None = None, forzar: bool =
                      for e in escenas],
             voces=sorted({l["proveedor"] for e in escenas_audio for l in e.lineas}),
             avisos=visuales.avisos,
-            costos={"claude_usd_aprox": costo_claude(cfg["modelos"]["claude"], guionista.claude.uso),
+            costos={"claude_usd_aprox": costo_claude(getattr(guionista.claude, "modelo", ""),
+                                                     guionista.claude.uso)
+                    if hasattr(guionista.claude, "cliente") else None,
+                    "motor_claude": "suscripcion (Claude Code)" if not hasattr(guionista.claude, "cliente")
+                    else "API",
                     "claude_tokens": guionista.claude.uso,
-                    "replicate_predicciones": len(visuales.rep.predicciones)},
+                    "replicate_predicciones": len(getattr(getattr(visuales, "rep", None), "predicciones", []))},
             carpeta=f"datos/{fecha}/{video_id}",
             miniatura=f"datos/{fecha}/{video_id}/miniatura.jpg",
         )
@@ -208,7 +217,8 @@ def producir(cfg: dict, franja: Franja, fecha: str | None = None, forzar: bool =
             if guionista.bitacora:
                 guardar_json(carpeta_datos / "bitacora.json", guionista.bitacora)
         if visuales:
-            registro.setdefault("costos", {})["replicate_predicciones"] = len(visuales.rep.predicciones)
+            registro.setdefault("costos", {})["replicate_predicciones"] = len(
+                getattr(getattr(visuales, "rep", None), "predicciones", []))
         registro["historial"].append({"estado": "fallido",
                                       "fecha": ahora_colombia(cfg).isoformat(timespec="seconds")})
         almacen.guardar_video(registro)
