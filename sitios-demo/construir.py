@@ -138,3 +138,20 @@ destino.write_text("<!doctype html>\n<html lang=\"es-CO\">\n<head>\n<meta charse
                    "</head>\n<body>\n" + html + "\n</body>\n</html>\n", encoding="utf-8")
 carpeta_netlify(destino.parent, saber)
 print("Listo: coleccion")
+
+# Mundo Online: página propia (mundo/fuente.html) con sus imágenes y videos incrustados.
+import base64  # noqa: E402
+
+TIPOS_MEDIO = {".webp": "image/webp", ".jpg": "image/jpeg", ".png": "image/png", ".mp4": "video/mp4"}
+fuente = (AQUI / "mundo" / "fuente.html").read_text(encoding="utf-8")
+for archivo in sorted((AQUI / "mundo" / "medios").iterdir()):
+    marca = "{{" + archivo.name + "}}"
+    if marca in fuente:
+        datos_b64 = base64.b64encode(archivo.read_bytes()).decode()
+        fuente = fuente.replace(marca, f"data:{TIPOS_MEDIO[archivo.suffix]};base64,{datos_b64}")
+assert "{{" not in fuente, "falta un archivo en mundo/medios"
+(AQUI / "mundo" / "index.html").write_text(fuente, encoding="utf-8")
+destino = AQUI / "publicar" / "mundo" / "index.html"
+destino.parent.mkdir(parents=True, exist_ok=True)
+destino.write_text(fuente, encoding="utf-8")
+print("Listo: mundo")
