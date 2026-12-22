@@ -391,10 +391,10 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 {
 // ══ Datos de contacto: cámbialos aquí ══
 const CONFIG = {
-  whatsapp: "573005550000",      // número con indicativo 57, sin espacios
-  whatsappVer: "300 555 0000",
-  instagram: "mundoonline",      // usuario sin @
-  ejemplo: true                  // pon false cuando pongas tus datos reales
+  whatsapp: "573020414464",      // número con indicativo 57, sin espacios
+  whatsappVer: "302 041 4464",
+  instagram: "",                 // usuario sin @ (vacío = se oculta el botón)
+  ejemplo: false                 // true muestra el aviso de datos de ejemplo
 };
 
 const TRABAJOS = [
@@ -436,8 +436,8 @@ const waLink = msg => 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIC
 
 // ── Enlaces de contacto ──
 $$('[data-wa]').forEach(a => { a.href = waLink(a.dataset.wa); a.target = '_blank'; a.rel = 'noopener'; });
-$('#ig').href = 'https://instagram.com/' + CONFIG.instagram;
-$('#contactoTxt').textContent = 'WhatsApp ' + CONFIG.whatsappVer + ' · Instagram @' + CONFIG.instagram + (CONFIG.ejemplo ? ' (datos de ejemplo)' : '');
+if (CONFIG.instagram) $('#ig').href = 'https://instagram.com/' + CONFIG.instagram; else $('#ig').hidden = true;
+$('#contactoTxt').textContent = 'WhatsApp +57 ' + CONFIG.whatsappVer + (CONFIG.instagram ? ' · Instagram @' + CONFIG.instagram : '') + (CONFIG.ejemplo ? ' (datos de ejemplo)' : '');
 $('#anio').textContent = new Date().getFullYear();
 
 // ── Menú celular ──
