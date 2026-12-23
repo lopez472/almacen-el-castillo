@@ -294,6 +294,82 @@ body.con-barra #asis-boton{bottom:calc(92px + env(safe-area-inset-bottom,0px))!i
 .a-error{color:#b3261e;min-height:20px;margin:0 0 10px;font-size:13px}
 body.con-admin #asis-boton,body.con-admin .barra-pedido{display:none!important}
 @media(min-width:900px){body.con-admin{padding-right:440px}body.con-admin .vista{right:440px}body.con-admin .hoja{left:calc((100% - 440px)/2)}body.con-admin .toast{left:calc((100% - 440px)/2)}body.con-admin .velo{right:440px}}
+/* ── La cocina: las categorías pasan sobre la mesa ── */
+.cocina-sec{padding-top:30px}
+.cocina{position:relative;height:520px;overflow:hidden;border-radius:30px;isolation:isolate;touch-action:pan-y;user-select:none;-webkit-user-select:none;box-shadow:0 30px 60px -40px rgba(0,0,0,.6)}
+.k-pared{position:absolute;inset:0;background:
+  linear-gradient(180deg,transparent 0 60%,rgba(0,0,0,.12) 100%),
+  repeating-linear-gradient(0deg,rgba(255,255,255,.55) 0 2px,transparent 2px 46px),
+  repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 2px,transparent 2px 46px),
+  color-mix(in srgb,var(--top2) 30%,#f4fbfc);z-index:-3}
+.k-zocalo{position:absolute;left:0;right:0;top:0;height:64px;background:linear-gradient(180deg,var(--rojo2),color-mix(in srgb,var(--rojo2) 80%,#000));z-index:-2}
+.k-zocalo::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:repeating-linear-gradient(90deg,var(--naranja) 0 22px,#fff 22px 44px)}
+.k-reloj{position:absolute;left:31%;top:86px;width:74px;z-index:-2}
+.k-reloj .min{transform-origin:37px 37px;animation:gira 12s linear infinite}.k-reloj .hor{transform-origin:37px 37px;animation:gira 144s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.k-lampara{position:absolute;top:0;width:90px;margin-left:-45px;z-index:-1;pointer-events:none}
+.k-lampara i{position:absolute;left:50%;top:0;width:2px;height:70px;background:#3a3a3a;transform:translateX(-50%)}
+.k-lampara b{position:absolute;left:50%;top:68px;width:70px;height:34px;margin-left:-35px;border-radius:70px 70px 6px 6px;background:var(--naranja);box-shadow:inset 0 -6px 0 rgba(0,0,0,.18)}
+.k-lampara s{position:absolute;left:50%;top:98px;width:340px;height:330px;margin-left:-170px;background:radial-gradient(60% 100% at 50% 0,rgba(255,236,170,.55),transparent 70%);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);animation:titila 5s ease-in-out infinite}
+@keyframes titila{50%{opacity:.75}}
+.k-pj{position:absolute;left:4%;bottom:118px;height:300px;width:auto;z-index:0;filter:drop-shadow(0 10px 14px rgba(0,0,0,.25));transform-origin:50% 100%;animation:respira 4s ease-in-out infinite;pointer-events:none}
+@keyframes respira{50%{transform:translateY(-4px) scale(1.01)}}
+.k-mesa{position:absolute;left:-2%;right:-2%;bottom:0;height:172px;z-index:1}
+.k-mesa::before{content:"";position:absolute;left:0;right:0;top:0;height:120px;border-radius:50% 50% 0 0/26px 26px 0 0;background:linear-gradient(180deg,#c98a4b,#a86a33)}
+.k-mesa::after{content:"";position:absolute;left:0;right:0;top:110px;bottom:0;background:linear-gradient(180deg,#7d4a22,#5a3214)}
+.k-mantel{position:absolute;left:24%;right:24%;top:8px;height:104px;z-index:1;border-radius:14px;background:
+  repeating-linear-gradient(90deg,rgba(227,38,27,.85) 0 18px,transparent 18px 36px),
+  repeating-linear-gradient(0deg,rgba(227,38,27,.55) 0 18px,#fff 18px 36px);transform:perspective(400px) rotateX(38deg);transform-origin:50% 100%;opacity:.95;box-shadow:0 6px 0 rgba(0,0,0,.12)}
+.k-pista{position:absolute;left:0;right:0;bottom:70px;height:300px;z-index:3;cursor:grab;pointer-events:none}
+.k-plato{pointer-events:auto}
+.k-pista.arrastra{cursor:grabbing}
+.k-plato{position:absolute;left:50%;bottom:0;width:250px;margin-left:-125px;height:260px;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .4s,filter .4s;transform-origin:50% 100%;border:0;background:none;padding:0}
+.k-pista.arrastra .k-plato{transition:none}
+.k-base{position:absolute;left:4%;right:4%;bottom:0;height:56px;border-radius:50%;background:radial-gradient(70% 60% at 50% 40%,#fff 0 55%,#e8e4dc 56% 72%,#d6d0c6 73%);box-shadow:0 14px 18px -8px rgba(0,0,0,.4)}
+.k-comida{position:absolute;left:8%;right:8%;bottom:20px;display:grid;place-items:end center;height:190px;transition:transform .5s cubic-bezier(.2,.9,.3,1.3)}
+.k-comida svg{width:100%;filter:drop-shadow(0 8px 6px rgba(0,0,0,.2))}
+.k-comida .foto-sub{width:88%;aspect-ratio:1;border-radius:50%;border:5px solid #fff;box-shadow:0 10px 18px -8px rgba(0,0,0,.5)}
+.k-tapa{position:absolute;left:10%;right:10%;bottom:22px;height:150px;border-radius:120px 120px 10px 10px;background:linear-gradient(115deg,#f4f6f8 0 18%,#c9cfd6 40%,#9aa3ad 75%,#dfe4ea);box-shadow:inset 0 -8px 0 rgba(0,0,0,.1),0 6px 10px -6px rgba(0,0,0,.4);transition:transform .7s cubic-bezier(.3,1.4,.4,1),opacity .5s;transform-origin:85% 100%}
+.k-tapa::before{content:"";position:absolute;left:50%;top:-14px;width:30px;height:20px;margin-left:-15px;border-radius:12px 12px 4px 4px;background:#aeb6bf}
+.k-tapa::after{content:"";position:absolute;left:18%;top:22%;width:20%;height:30%;border-radius:50%;background:rgba(255,255,255,.7);filter:blur(4px)}
+.k-plato.activo .k-tapa{transform:translate(70px,-120px) rotate(28deg);opacity:0}
+.k-plato.activo .k-comida{transform:translateY(-6px) scale(1.04)}
+.k-vapor{position:absolute;left:50%;bottom:190px;width:120px;margin-left:-60px;height:90px;opacity:0;transition:opacity .6s .3s;pointer-events:none}
+.k-plato.activo .k-vapor{opacity:1}
+.k-vapor i{position:absolute;bottom:0;width:14px;height:60px;border-radius:50%;border-left:4px solid rgba(255,255,255,.85);filter:blur(1px);animation:vapor 2.6s ease-in-out infinite}
+.k-vapor i:nth-child(1){left:28%}.k-vapor i:nth-child(2){left:48%;animation-delay:-.9s}.k-vapor i:nth-child(3){left:68%;animation-delay:-1.7s}
+@keyframes vapor{0%{transform:translateY(10px) scaleY(.6);opacity:0}40%{opacity:1}100%{transform:translateY(-40px) scaleY(1.1) skewX(-14deg);opacity:0}}
+.k-cartel{position:absolute;right:5%;top:84px;width:min(300px,42%);z-index:6;background:#22302b;border:10px solid #8a5a2b;border-radius:14px;color:#fff;padding:14px 16px;text-align:center;box-shadow:0 14px 24px -10px rgba(0,0,0,.6);transform:rotate(1.5deg)}
+.k-cartel::before,.k-cartel::after{content:"";position:absolute;top:-58px;width:2px;height:50px;background:#555}
+.k-cartel::before{left:22%}.k-cartel::after{right:22%}
+.k-cartel small{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.7}
+.k-cartel b{display:block;font-family:var(--titulo);font-weight:400;font-size:clamp(24px,3vw,34px);line-height:1.05;margin:4px 0 2px;color:var(--naranja)}
+.k-cartel span{display:block;font-size:13px;opacity:.85}
+.k-cartel em{display:inline-block;font-style:normal;font-size:12px;font-weight:700;background:rgba(255,255,255,.12);border-radius:999px;padding:3px 10px;margin:8px 0 10px}
+.k-cartel button{background:var(--naranja);color:#13293a;font-weight:800;border-radius:999px;padding:0 16px;min-height:44px;font-size:14px}
+.k-cartel.cambia b,.k-cartel.cambia span,.k-cartel.cambia em{animation:tiza .45s}
+@keyframes tiza{from{opacity:0;filter:blur(4px)}}
+.k-flecha{position:absolute;bottom:150px;z-index:4;width:48px;height:48px;border-radius:50%;background:#fff;box-shadow:0 8px 20px -8px rgba(0,0,0,.5);display:grid;place-items:center}
+.k-flecha.izq{left:14px}.k-flecha.der{right:14px}
+.k-puntos{position:absolute;left:0;right:0;bottom:16px;z-index:4;display:flex;justify-content:center;gap:6px}
+.k-puntos button{width:10px;height:10px;border-radius:5px;background:rgba(255,255,255,.55);transition:width .3s,background .3s;padding:0}
+.k-puntos button.on{width:26px;background:#fff}
+.k-pista-ayuda{position:absolute;left:50%;bottom:42px;transform:translateX(-50%);z-index:4;color:#fff;font-size:12px;font-weight:600;opacity:.85;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+@media(max-width:760px){
+  .cocina{height:600px;border-radius:24px}
+  .k-cartel{right:3%;top:78px;width:62%;padding:10px 12px;border-width:7px;transform:rotate(1deg)}
+  .k-cartel b{font-size:24px}.k-cartel span{font-size:12px}.k-cartel em{margin:6px 0 8px}
+  .k-cartel button{min-height:40px;font-size:13px;padding:0 12px}
+  .k-reloj{display:none}
+  .k-lampara{display:none}
+  .k-pj{height:230px;left:0;bottom:178px}
+  .k-mesa{height:200px}
+  .k-pista{height:250px;bottom:80px}
+  .k-plato{width:200px;margin-left:-100px;height:220px}
+  .k-comida{height:150px}.k-tapa{height:120px}.k-vapor{bottom:150px}
+  .k-flecha{bottom:170px;width:44px;height:44px}
+}
+@media(prefers-reduced-motion:reduce){.k-pj,.k-lampara s,.k-vapor i{animation:none}}
 </style>
 </head>
 <body>
@@ -332,6 +408,23 @@ body.con-admin #asis-boton,body.con-admin .barra-pedido{display:none!important}
   <section class="ancho" id="masPedido">
     <div class="cab"><div><h2 id="tTop">Lo más pedido</h2><p id="tTopSub">Los favoritos del barrio</p></div><div class="flechas"><button id="izq" aria-label="Anterior"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 4l-6 6 6 6"/></svg></button><button id="der" aria-label="Siguiente"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M8 4l6 6-6 6"/></svg></button></div></div>
     <div class="carril" id="carril"></div>
+  </section>
+
+  <section class="ancho cocina-sec" id="cocinaSec">
+    <div class="cab"><div><h2>Pasa a la mesa</h2><p>Desliza los platos y toca uno para ver esa sección</p></div></div>
+    <div class="cocina" id="cocina" tabindex="0" aria-label="Categorías del menú servidas en la mesa">
+      <div class="k-pared"></div><div class="k-zocalo"></div>
+      <svg class="k-reloj" viewBox="0 0 74 74" aria-hidden="true"><circle cx="37" cy="37" r="34" fill="#fff" stroke="#13293a" stroke-width="5"/><g stroke="#13293a" stroke-width="3" stroke-linecap="round"><path d="M37 9v6M37 59v6M9 37h6M59 37h6"/><path class="hor" d="M37 37V22"/><path class="min" d="M37 37V14" stroke-width="2"/></g><circle cx="37" cy="37" r="3" fill="#e3261b"/></svg>
+      <div class="k-lampara" style="left:50%" aria-hidden="true"><i></i><b></b><s></s></div>
+      <img class="k-pj" id="kPj" alt="" draggable="false">
+      <div class="k-cartel" id="kCartel" aria-live="polite"><small>Hoy en la mesa</small><b id="kNom"></b><span id="kTxt"></span><em id="kCuantos"></em><button type="button" id="kVer">Ver sección →</button></div>
+      <div class="k-mesa" aria-hidden="true"><div class="k-mantel"></div></div>
+      <div class="k-pista" id="kPista"></div>
+      <button class="k-flecha izq" id="kIzq" aria-label="Plato anterior"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 4l-6 6 6 6"/></svg></button>
+      <button class="k-flecha der" id="kDer" aria-label="Plato siguiente"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M8 4l6 6-6 6"/></svg></button>
+      <p class="k-pista-ayuda" aria-hidden="true">← desliza · toca el plato →</p>
+      <div class="k-puntos" id="kPuntos"></div>
+    </div>
   </section>
 
   <section class="ancho" id="menu">
@@ -637,6 +730,7 @@ function render() {
   <span class="txt"><h3>${esc(c.nom.toUpperCase())}</h3><span class="cuantos">${visibles().filter(p => p.cat === c.id).length} opciones</span><span class="ir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
 </button>`).join('');
   $$('.cat.fuera').forEach(c => vigia.observe(c));
+  pintarCocina();
   if (catAbierta) { if (catDe(catAbierta) && !catDe(catAbierta).oculto) abrirCat(catAbierta, false); else cerrarCat(false); }
   pedido = pedido.filter(l => prodDe(l.id));
   pintarBarra();
@@ -659,6 +753,71 @@ const vigia = new IntersectionObserver(es => es.forEach((e, i) => { if (e.isInte
 function inclinar() { if (quieto) return; const h = innerHeight; $$('.cat:not(.fuera)').forEach(c => { const r = c.getBoundingClientRect(), k = (r.top + r.height / 2 - h / 2) / h; c.style.transform = `rotateX(${(k * -6).toFixed(2)}deg) translateY(${(k * 6).toFixed(1)}px)`; }); }
 addEventListener('scroll', inclinar, {passive: true});
 const arriba = () => document.body.classList.toggle('arriba', scrollY < 380); arriba(); addEventListener('scroll', arriba, {passive: true});
+
+// ══ La cocina: cada categoría llega a la mesa con su plato ══
+const K = {i: 0, lista: [], pausa: 0, arr: null, movio: false};
+function pintarCocina() {
+  K.lista = CATS.filter(c => !c.oculto);
+  $('#cocinaSec').hidden = !K.lista.length; if (!K.lista.length) return;
+  if (K.i >= K.lista.length) K.i = 0;
+  $('#kPj').src = C.marca.iconoPedido || ''; $('#kPj').hidden = !C.marca.iconoPedido;
+  $('#kPista').innerHTML = K.lista.map((c, i) => `<button class="k-plato" data-i="${i}" aria-label="${esc(c.nom)}"><span class="k-vapor" aria-hidden="true"><i></i><i></i><i></i></span><span class="k-base"></span><span class="k-comida">${pic(c.img)}</span><span class="k-tapa" aria-hidden="true"></span></button>`).join('');
+  $('#kPuntos').innerHTML = K.lista.map((c, i) => `<button data-i="${i}" aria-label="${esc(c.nom)}"></button>`).join('');
+  ubicarPlatos(0, true);
+}
+function ubicarPlatos(arrastre = 0, sinCartel) {
+  const n = K.lista.length, paso = innerWidth < 760 ? 150 : 235;
+  $$('.k-plato').forEach((el, i) => {
+    let d = i - K.i; if (n > 2) { if (d > n / 2) d -= n; if (d < -n / 2) d += n; }
+    const x = d + arrastre / paso, a = Math.abs(x);
+    el.style.transform = `translateX(${x * paso}px) translateY(${-Math.min(a, 2) * 16}px) scale(${Math.max(.45, 1 - a * .3)})`;
+    el.style.opacity = a > 2.3 ? 0 : 1; el.style.zIndex = 10 - Math.round(a);
+    el.style.filter = a > .5 ? 'brightness(.88) saturate(.85)' : '';
+    el.classList.toggle('activo', d === 0 && Math.abs(arrastre) < 30);
+    el.tabIndex = d === 0 ? 0 : -1;
+  });
+  $$('#kPuntos button').forEach((b, i) => b.classList.toggle('on', i === K.i));
+  if (sinCartel !== false) pintarCartel();
+}
+function pintarCartel() {
+  const c = K.lista[K.i]; if (!c) return; const n = visibles().filter(p => p.cat === c.id).length, k = $('#kCartel');
+  $('#kNom').textContent = c.nom; $('#kTxt').textContent = c.txt || ''; $('#kCuantos').textContent = n + (n === 1 ? ' opción' : ' opciones');
+  k.classList.remove('cambia'); void k.offsetWidth; k.classList.add('cambia');
+}
+function irPlato(i, usuario) {
+  const n = K.lista.length; if (!n) return; K.i = (i + n) % n; ubicarPlatos(0);
+  if (usuario) K.pausa = Date.now() + 9000;
+}
+$('#kIzq').addEventListener('click', () => irPlato(K.i - 1, true));
+$('#kDer').addEventListener('click', () => irPlato(K.i + 1, true));
+$('#kPuntos').addEventListener('click', e => { const b = e.target.closest('button'); if (b) irPlato(+b.dataset.i, true); });
+$('#kVer').addEventListener('click', () => { const c = K.lista[K.i]; if (c) abrirCat(c.id); });
+$('#kPista').addEventListener('click', e => {
+  if (K.movio) { K.movio = false; return; }
+  const p = e.target.closest('.k-plato'); if (!p) return;
+  const i = +p.dataset.i; if (i === K.i) abrirCat(K.lista[i].id); else irPlato(i, true);
+});
+// Arrastrar los platos con el dedo o el ratón
+$('#kPista').addEventListener('pointerdown', e => { if (e.button) return; K.arr = {x: e.clientX, y: e.clientY, dx: 0, horiz: null}; K.movio = false; });
+addEventListener('pointermove', e => {
+  const a = K.arr; if (!a) return; a.dx = e.clientX - a.x; const dy = e.clientY - a.y;
+  if (a.horiz == null && (Math.abs(a.dx) > 8 || Math.abs(dy) > 8)) a.horiz = Math.abs(a.dx) > Math.abs(dy);
+  if (!a.horiz) return; K.movio = true; $('#kPista').classList.add('arrastra'); ubicarPlatos(a.dx, false);
+});
+addEventListener('pointerup', () => {
+  const a = K.arr; if (!a) return; K.arr = null; $('#kPista').classList.remove('arrastra');
+  if (!a.horiz) { ubicarPlatos(0, false); return; }
+  const paso = innerWidth < 760 ? 150 : 235, saltos = Math.round(-a.dx / paso) || (Math.abs(a.dx) > 45 ? -Math.sign(a.dx) : 0);
+  irPlato(K.i + saltos, true);
+});
+addEventListener('pointercancel', () => { if (K.arr) { K.arr = null; $('#kPista').classList.remove('arrastra'); ubicarPlatos(0, false); } });
+$('#cocina').addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); irPlato(K.i - 1, true); } if (e.key === 'ArrowRight') { e.preventDefault(); irPlato(K.i + 1, true); } });
+$('#cocina').addEventListener('pointerenter', () => { K.pausa = Math.max(K.pausa, Date.now() + 4000); });
+addEventListener('resize', () => ubicarPlatos(0, false));
+// Pasan solos, como una demostración, mientras la cocina está a la vista
+let kVisible = false;
+new IntersectionObserver(es => { kVisible = es[0].isIntersecting; }, {threshold: .4}).observe($('#cocina'));
+setInterval(() => { if (quieto || !kVisible || K.arr || catAbierta || hojaAbierta || Date.now() < K.pausa || document.hidden) return; irPlato(K.i + 1); }, 3600);
 
 // ══ Búsqueda ══
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
