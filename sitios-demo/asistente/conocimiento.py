@@ -122,3 +122,30 @@ MORDISCO = {
          "r": "Toca una categoría, elige tu plato, agrega salsas o adiciones y toca «Agregar». Luego abre tu pedido, llena tus datos y envíalo por WhatsApp."},
     ],
 }
+
+
+def _tomjerry():
+    import copy
+    d = copy.deepcopy(MORDISCO)
+    d["nombre"] = "Tom & Jerry"
+    d["descripcion"] = "comida rápida con pedidos por WhatsApp"
+    d["whatsapp"] = "573016158106"
+    d["saludo"] = "¡Hola! Soy el asistente de Tom & Jerry 🐱🐭🍔 Pregúntame por el menú, domicilios, horario o formas de pago."
+    d["colores"] = {"fondo": "#0f8fa0", "texto": "#fff"}
+    faq = []
+    for f in d["faq"]:
+        f = dict(f)
+        if "direccion" in f["claves"]:
+            f["r"] = "Escríbenos por WhatsApp y te contamos dónde estamos. También hacemos domicilios."
+        f["r"] = (f["r"].replace("Mordisco", "Tom & Jerry")
+                  .replace("especial con doble carne y tocineta ($26.000)", "Tom & Jerry con doble carne y tocineta ($26.000)")
+                  .replace(" Picadas: para 2 a $38.000 y familiar para 4 a $68.000.", "")
+                  .replace("$4.000 y llega", "$3.000 y llega")
+                  .replace("de 4:00 p. m. a 11:30 p. m.", "de 5:00 p. m. a 11:30 p. m."))
+        f["claves"] = [c for c in f["claves"] if c not in ("picada", "picadas")]
+        faq.append(f)
+    d["faq"] = faq
+    return d
+
+
+TOMJERRY = _tomjerry()

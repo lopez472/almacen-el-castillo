@@ -150,6 +150,21 @@ destino.write_text(html, encoding="utf-8")
 carpeta_netlify(destino.parent, saber)
 print("Listo: rapidas")
 
+# Tom & Jerry comida rápida: misma base de Mordisco con su logo incrustado.
+import base64 as _b64
+fuente = (AQUI / "tomjerry" / "fuente.html").read_text(encoding="utf-8")
+for f in (AQUI / "tomjerry" / "medios").iterdir():
+    fuente = fuente.replace("{{" + f.name + "}}", "data:image/webp;base64," + _b64.b64encode(f.read_bytes()).decode())
+assert "{{" not in fuente
+saber = dict(conocimiento.TOMJERRY)
+html = con_asistente(fuente, saber)
+(AQUI / "tomjerry" / "index.html").write_text(html, encoding="utf-8")
+destino = AQUI / "publicar" / "tomjerry" / "index.html"
+destino.parent.mkdir(parents=True, exist_ok=True)
+destino.write_text(html, encoding="utf-8")
+carpeta_netlify(destino.parent, saber)
+print("Listo: tomjerry")
+
 # Eclipse Tour (estadio 3D): página de prueba con three.js incrustado.
 fuente = (AQUI / "concierto" / "fuente.html").read_text(encoding="utf-8")
 three = (AQUI / "concierto" / "lib" / "three-0.149.0.min.js").read_text(encoding="utf-8").replace("</script", "<\\/script")
