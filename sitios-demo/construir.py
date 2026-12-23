@@ -139,6 +139,27 @@ destino.write_text("<!doctype html>\n<html lang=\"es-CO\">\n<head>\n<meta charse
 carpeta_netlify(destino.parent, saber)
 print("Listo: coleccion")
 
+# Mordisco (comidas rápidas): página propia con su asistente.
+fuente = (AQUI / "rapidas" / "fuente.html").read_text(encoding="utf-8")
+saber = dict(conocimiento.MORDISCO)
+html = con_asistente(fuente, saber)
+(AQUI / "rapidas" / "index.html").write_text(html, encoding="utf-8")
+destino = AQUI / "publicar" / "rapidas" / "index.html"
+destino.parent.mkdir(parents=True, exist_ok=True)
+destino.write_text(html, encoding="utf-8")
+carpeta_netlify(destino.parent, saber)
+print("Listo: rapidas")
+
+# Eclipse Tour (estadio 3D): página de prueba con three.js incrustado.
+fuente = (AQUI / "concierto" / "fuente.html").read_text(encoding="utf-8")
+three = (AQUI / "concierto" / "lib" / "three-0.149.0.min.js").read_text(encoding="utf-8").replace("</script", "<\\/script")
+html = fuente.replace("{{THREE}}", three)
+(AQUI / "concierto" / "index.html").write_text(html, encoding="utf-8")
+destino = AQUI / "publicar" / "concierto" / "index.html"
+destino.parent.mkdir(parents=True, exist_ok=True)
+destino.write_text(html, encoding="utf-8")
+print("Listo: concierto")
+
 # Mundo Online: página propia (mundo/fuente.html) con sus imágenes y videos incrustados.
 import base64  # noqa: E402
 
