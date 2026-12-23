@@ -91,7 +91,7 @@ BARBERIA = {
 
 MORDISCO = {
     "nombre": "Mordisco", "descripcion": "local de comidas rápidas con domicilios en Bucaramanga",
-    "whatsapp": "573005550188",
+    "whatsapp": "573020414464",
     "saludo": "¡Hola! Soy el asistente de Mordisco 🍔 Pregúntame por el menú, domicilios, horario o formas de pago.",
     "sugerencias": ["¿Cuánto vale el domicilio?", "¿A qué hora abren?", "¿Qué hamburguesas tienen?", "¿Puedo pagar con Nequi?", "¿Qué salsas hay?"],
     "colores": {"fondo": "#e3261b", "texto": "#fff"},

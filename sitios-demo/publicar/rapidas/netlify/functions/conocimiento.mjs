@@ -1,7 +1,7 @@
 export default {
  "nombre": "Mordisco",
  "descripcion": "local de comidas rápidas con domicilios en Bucaramanga",
- "whatsapp": "573005550188",
+ "whatsapp": "573020414464",
  "faq": [
   {
    "claves": [
