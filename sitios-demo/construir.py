@@ -155,7 +155,8 @@ import base64 as _b64
 fuente = (AQUI / "tomjerry" / "fuente.html").read_text(encoding="utf-8")
 for f in (AQUI / "tomjerry" / "medios").iterdir():
     fuente = fuente.replace("{{" + f.name + "}}", "data:image/webp;base64," + _b64.b64encode(f.read_bytes()).decode())
-assert "{{" not in fuente
+assert "{{" not in fuente.replace("{{THREE}}", "")
+fuente = fuente.replace("{{THREE}}", (AQUI / "concierto" / "lib" / "three-0.149.0.min.js").read_text(encoding="utf-8").replace("</script", "<\\/script"))
 saber = dict(conocimiento.TOMJERRY)
 html = con_asistente(fuente, saber)
 (AQUI / "tomjerry" / "index.html").write_text(html, encoding="utf-8")
