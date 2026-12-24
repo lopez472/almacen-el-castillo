@@ -144,6 +144,19 @@ def _tomjerry():
                   .replace("de 4:00 p. m. a 11:30 p. m.", "de 5:00 p. m. a 11:30 p. m."))
         f["claves"] = [c for c in f["claves"] if c not in ("picada", "picadas")]
         faq.append(f)
+    menu = {
+        "hamburguesa": "Hamburguesas (sin gratín / con gratín +$3.000): Clásica y de Pollo $15.000, Mixta $20.000, Porky, Doble Carne y Tropical Tom $22.000, Tom And Jerry $25.000 y Jerry Cheese Bacon $28.000.",
+        "perro": "Perros (sin gratín / con gratín +$3.000): Sencillo $9.000, Choriperro $13.000, Ranchero y de Pollo $15.000, Jerry $18.000 y Especial Spyke $20.000.",
+        "salchipapa": "Salchipapas (sin gratín / con gratín +$3.000): Clásica $13.000, Choripapa y Buttypapa $18.000, Ranchera, Suizapapa y Pollipapa $21.000, y Tom And Jerry $24.000.",
+        "desgranado": "Desgranados (ya vienen gratinados): Chorizo y Butty $24.000, Pollo $24.000, Lomito $25.000, Mixto $27.000, Tuffy $28.000, Tom And Jerry $30.000, Mega Tom para 2 personas $40.000 y Super Jerry para 4 personas $55.000.",
+        "asado": "Asados con papas a la francesa y ensalada (con gratín +$3.000): Pechuga y Cerdo $24.000, Churrasco y Punta Gorda $30.000, y Pinchos de Pollo $37.000.",
+        "bebida": "Por ahora la carta en línea no tiene bebidas. Escríbenos por WhatsApp y te contamos qué hay disponible.",
+        "salsa": "Los productos ya traen las salsas de la casa; si quieres algo distinto, escríbelo en la nota del producto. Adiciones: papa $5.000, patacones $5.000, gratín $3.000, maíz $3.000, ranchera $5.000, suiza $6.000, chorizo $3.000, butty $3.000 y tocineta $3.000.",
+    }
+    for f in faq:
+        for k, r in menu.items():
+            if k in f["claves"] or k + "s" in f["claves"]:
+                f["r"] = r
     d["faq"] = faq
     return d
 

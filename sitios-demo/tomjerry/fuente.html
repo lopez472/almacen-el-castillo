@@ -213,8 +213,9 @@ body.ocupado #asis-boton{display:none!important}
 @media(max-width:760px){body.arriba #asis-boton{display:none!important}}
 body.con-barra #asis-boton{bottom:calc(92px + env(safe-area-inset-bottom,0px))!important}
 .foto-sub{width:100%;height:100%;object-fit:cover;display:block}
-.cat .foto .foto-sub{aspect-ratio:1.3;border-radius:22px;border:4px solid rgba(255,255,255,.85)}
-.vista-cab .foto .foto-sub{aspect-ratio:1.3;border-radius:24px;border:4px solid rgba(255,255,255,.85)}
+.cat .foto .foto-sub{aspect-ratio:1;border-radius:50%;border:5px solid #fff;box-shadow:0 14px 24px -10px rgba(60,10,0,.55)}
+.cat:has(.foto-sub) .foto{width:auto;height:84%;aspect-ratio:1;max-width:46%}.cat:has(.foto-sub) .foto .foto-sub{width:100%;height:100%}.cat.izq:has(.foto-sub) .foto{left:3%}.cat.der:has(.foto-sub) .foto{right:3%}
+.vista-cab .foto .foto-sub{aspect-ratio:1;border-radius:50%;border:4px solid rgba(255,255,255,.85)}
 .ficha-img .foto-sub{height:100%;width:auto;max-width:100%;border-radius:20px;object-fit:cover}
 .vuela-item .foto-sub{border-radius:12px;aspect-ratio:1}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .cat.fuera{transform:none;opacity:1}}
@@ -473,6 +474,12 @@ body.con-admin #asis-boton,body.con-admin .barra-pedido{display:none!important}
 .b-lienzo{position:relative;height:min(78svh,640px);touch-action:pan-y}
 #bCanvas{width:100%;height:100%;display:block;cursor:grab}
 #bCanvas:active{cursor:grabbing}
+.b-real{position:absolute;right:2%;top:4%;width:min(34%,210px);margin:0;background:#fff;padding:8px 8px 10px;border-radius:14px;box-shadow:0 18px 30px -12px rgba(0,0,0,.55);transform:rotate(6deg) scale(.4);opacity:0;transition:transform .6s cubic-bezier(.3,1.6,.5,1),opacity .35s;pointer-events:none;color:var(--tinta)}
+.b-real.ver{transform:rotate(6deg) scale(1);opacity:1}
+.b-real img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px;display:block}
+.b-real figcaption{font-size:11px;font-weight:700;margin-top:6px;line-height:1.2;text-align:center}
+.b-real figcaption b{display:block;font-size:12px;color:var(--rojo)}
+@media(max-width:860px){.b-real{width:25%;top:0;right:0;padding:5px 5px 6px}.b-real figcaption{font-size:9px}.b-real figcaption b{font-size:10px}}
 .b-ayuda{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:12px;font-weight:700;opacity:.75}
 .b-progreso{height:6px;border-radius:6px;background:rgba(255,255,255,.2);overflow:hidden;max-width:320px}
 .b-progreso i{display:block;height:100%;width:0;background:var(--naranja)}
@@ -558,14 +565,14 @@ body.con-admin #asis-boton,body.con-admin .barra-pedido{display:none!important}
     <div class="b-fijo">
       <div class="b-texto">
         <span class="b-eti">Experiencia 3D</span>
-        <h2 class="sube-letras">Así se arma <span>la Tom&nbsp;&amp;&nbsp;Jerry</span></h2>
+        <h2 class="sube-letras">Así se arma <span>la Tom And Jerry</span></h2>
         <div class="b-pie">
           <ol class="b-capas" id="bCapas"></ol>
           <div class="b-progreso" aria-hidden="true"><i id="bProg"></i></div>
           <p style="margin:14px 0 0"><button type="button" class="b-cta" id="bCta">🍔 Pedir esta hamburguesa</button></p>
         </div>
       </div>
-      <div class="b-lienzo"><canvas id="bCanvas" role="img" aria-label="Hamburguesa en 3D. Baja para armarla y arrástrala para girarla."></canvas><p class="b-ayuda" id="bAyuda">↓ Baja para armarla · arrástrala para girarla</p></div>
+      <div class="b-lienzo"><canvas id="bCanvas" role="img" aria-label="Hamburguesa en 3D. Baja para armarla y arrástrala para girarla."></canvas><figure class="b-real" id="bReal" hidden><img id="bRealImg" alt="Foto real del producto"><figcaption>📸 Así llega a tu mesa<b id="bRealNom"></b></figcaption></figure><p class="b-ayuda" id="bAyuda">↓ Baja para armarla · arrástrala para girarla</p></div>
     </div>
   </div>
 </section>
@@ -670,40 +677,62 @@ let NEGOCIO = {
   pagos: ["Efectivo", "Nequi", "Daviplata", "Transferencia"]
 };
 let SALSAS = ["Rosada", "Tártara", "BBQ", "Piña", "Mostaza miel", "Ajo", "Picante"];
-let ADICIONES = [["Queso extra", 2500], ["Tocineta", 3500], ["Huevo de codorniz (3)", 2500], ["Maíz tierno", 2500], ["Papas a la francesa", 4000], ["Carne extra", 6000], ["Pollo desmechado", 4500], ["Butifarra", 3000]];
+let ADICIONES = [["Papa", 5000], ["Patacones", 5000], ["Maíz", 3000], ["Ranchera", 5000], ["Suiza", 6000], ["Chorizo", 3000], ["Butty", 3000], ["Tocineta", 3000]];
 let CATS = [
-  {id: "hamburguesas", nom: "Hamburguesas", color: "#f6a21a", color2: "#e98b1f", img: "burger", lado: "izq", txt: "Carne a la parrilla, pan artesanal"},
-  {id: "perros", nom: "Perros", color: "#e53935", color2: "#b71c1c", img: "perro", lado: "der", txt: "Salchicha americana y todos los toppings"},
-  {id: "salchipapas", nom: "Salchipapas", color: "#d9822b", color2: "#c26a17", img: "salchipapa", lado: "izq", txt: "Para compartir o para ti solito"},
-  {id: "desgranados", nom: "Desgranados", color: "#6d7f9e", color2: "#566986", img: "desgranado", lado: "der", txt: "Maíz, pollo, queso gratinado y salsas"},
-  {id: "asados", nom: "Asados", color: "#8cb63c", color2: "#76a12a", img: "asado", lado: "izq", txt: "A la parrilla con papas y ensalada"},
-  {id: "bebidas", nom: "Bebidas", color: "#f5b301", color2: "#e08e00", img: "bebida", lado: "der", txt: "Gaseosas, jugos naturales y limonadas"},
-  {id: "adiciones", nom: "Adiciones", color: "#e8442e", color2: "#c9301b", img: "maiz", lado: "izq", txt: "Ponle más sabor a tu pedido"}
+  {id: "hamburguesas", nom: "Hamburguesas", color: "#f6a21a", color2: "#e98b1f", img: "{{f-h-dsc01768.webp}}", lado: "izq", txt: "Carne de la casa en pan brioche con ajonjolí"},
+  {id: "perros", nom: "Perros", color: "#e53935", color2: "#b71c1c", img: "{{f-p-dsc02848.webp}}", lado: "der", txt: "Con queso mozzarella, salsas y ripio de papa"},
+  {id: "salchipapas", nom: "Salchipapas", color: "#d9822b", color2: "#c26a17", img: "{{f-s-dsc01787.webp}}", lado: "izq", txt: "Papas a la francesa con queso costeño"},
+  {id: "desgranados", nom: "Desgranados", color: "#6d7f9e", color2: "#566986", img: "{{f-d-dsc02672.webp}}", lado: "der", txt: "Maíz, queso gratinado y salsas · hasta para 4"},
+  {id: "asados", nom: "Asados", color: "#8cb63c", color2: "#76a12a", img: "{{f-a-dsc01785.webp}}", lado: "izq", txt: "A la parrilla con papas a la francesa y ensalada"},
+  {id: "adiciones", nom: "Adiciones", color: "#e8442e", color2: "#c9301b", img: "{{f-cat-adiciones.webp}}", lado: "der", txt: "Agrega estos extras a cualquier producto"}
 ];
 let PRODS = [
-  {id: "h1", cat: "hamburguesas", nom: "Hamburguesa sencilla", desc: "Carne de 150 g, queso, lechuga, tomate, cebolla y papas a la francesa.", precio: 16000, img: "burger", top: true, tam: [["Sencilla", 0], ["Doble carne", 7000]]},
-  {id: "h2", cat: "hamburguesas", nom: "Hamburguesa Tom & Jerry", desc: "Doble carne, doble queso, tocineta, huevo, cebolla caramelizada y papas.", precio: 26000, img: "burger2", top: true, etq: "La más pedida"},
-  {id: "h3", cat: "hamburguesas", nom: "Hamburguesa de pollo", desc: "Pechuga apanada crocante, queso, lechuga, salsa de la casa y papas.", precio: 19000, img: "burger"},
-  {id: "h4", cat: "hamburguesas", nom: "Hamburguesa ranchera", desc: "Carne, chorizo, tocineta, queso, maduro y salsa BBQ, con papas.", precio: 24000, img: "burger2"},
-  {id: "p1", cat: "perros", nom: "Perro sencillo", desc: "Salchicha americana, papita ripio, cebolla y salsas.", precio: 9000, img: "perro"},
-  {id: "p2", cat: "perros", nom: "Perro especial", desc: "Salchicha, tocineta, queso gratinado, huevos de codorniz y papita ripio.", precio: 14000, img: "perro", top: true},
-  {id: "p3", cat: "perros", nom: "Choriperro", desc: "Chorizo a la parrilla, queso, guacamole y papita ripio.", precio: 13000, img: "perro"},
-  {id: "s1", cat: "salchipapas", nom: "Salchipapa sencilla", desc: "Papas a la francesa, salchicha y salsas.", precio: 12000, img: "salchipapa", tam: [["Personal", 0], ["Para 2", 9000], ["Familiar", 20000]]},
-  {id: "s2", cat: "salchipapas", nom: "Salchipapa especial", desc: "Papas, salchicha, queso gratinado, tocineta, huevos de codorniz y maíz.", precio: 18000, img: "salchipapa", top: true, etq: "Para compartir", tam: [["Personal", 0], ["Para 2", 10000], ["Familiar", 22000]]},
-  {id: "d1", cat: "desgranados", nom: "Desgranado de pollo", desc: "Maíz tierno, pollo desmechado, queso gratinado, papita ripio y salsas.", precio: 17000, img: "desgranado", top: true},
-  {id: "d2", cat: "desgranados", nom: "Desgranado mixto", desc: "Maíz, pollo, carne desmechada, tocineta, queso gratinado y huevos de codorniz.", precio: 21000, img: "desgranado"},
-  {id: "a1", cat: "asados", nom: "Churrasco", desc: "300 g de carne de res a la parrilla, papas a la francesa y ensalada.", precio: 29000, img: "asado"},
-  {id: "a2", cat: "asados", nom: "Pechuga a la plancha", desc: "Pechuga marinada, papas a la francesa y ensalada fresca.", precio: 24000, img: "asado", top: true},
-  {id: "a3", cat: "asados", nom: "Costillas BBQ", desc: "Costillas de cerdo bañadas en BBQ, papas y ensalada.", precio: 27000, img: "asado"},
-  {id: "b1", cat: "bebidas", nom: "Gaseosa 400 ml", desc: "Cola, naranja, uva o limón.", precio: 3500, img: "bebida", tam: [["400 ml", 0], ["1,5 litros", 4000]]},
-  {id: "b2", cat: "bebidas", nom: "Jugo natural", desc: "Mora, mango, lulo o maracuyá. En agua o en leche.", precio: 6000, img: "jugo", tam: [["En agua", 0], ["En leche", 1000]]},
-  {id: "b3", cat: "bebidas", nom: "Limonada de coco", desc: "Cremosa y bien fría.", precio: 8000, img: "jugo"},
-  {id: "x1", cat: "adiciones", nom: "Porción de papas", desc: "Papas a la francesa crocantes.", precio: 5000, img: "papas"},
-  {id: "x2", cat: "adiciones", nom: "Maíz tierno gratinado", desc: "Maíz con queso derretido.", precio: 6000, img: "maiz"},
-  {id: "x3", cat: "adiciones", nom: "Aros de cebolla", desc: "8 aros apanados.", precio: 6000, img: "aros"}
+  {"id": "h1", "cat": "hamburguesas", "nom": "Hamburguesa Clásica", "desc": "Carne de la casa, queso mozzarella, jamón, lechuga, cebolla, salsas, ripio de papa.", "precio": 15000, "img": "{{f-h-dsc02845.webp}}", "tam": [["Sin gratín", 0], ["Con gratín", 3000]]},
+  {"id": "h2", "cat": "hamburguesas", "nom": "Hamburguesa de Pollo", "desc": "Pechuga, queso mozzarella, jamón, lechuga, cebolla, salsas, ripio de papa.", "precio": 15000, "img": "{{f-h-dsc02847.webp}}", "tam": [["Sin gratín", 0], ["Con gratín", 3000]]},
+  {"id": "h3", "cat": "hamburguesas", "nom": "Hamburguesa Mixta", "desc": "Carne de la casa, pollo, queso cheddar, jamón, lechuga, cebolla, salsas.", "precio": 20000, "img": "{{f-h-dsc01767.webp}}", "tam": [["Sin gratín", 0], ["Con gratín", 3000]]},
+  {"id": "h4", "cat": "hamburguesas", "nom": "Hamburguesa Porky", "desc": "Carne de la casa, ranchera, tocineta, queso cheddar, jamón, lechuga, cebolla, salsas.", "precio": 22000, "img": "{{f-h-dsc01765.webp}}", "top": true, "etq": "Recomendado", "tam": [["Sin gratín", 0], ["Con gratín", 3000]]},
+  {"id": "h5", "cat": "hamburguesas", "nom": "Hamburguesa Doble Carne", "desc": "Carne de la casa, queso cheddar, jamón, lechuga, cebolla, salsas.", "precio": 22000, "img": "{{f-h-dsc01770.webp}}", "tam": [["Sin gratín", 0], ["Con gratín", 3000]]},
+  {"id": "h6", "cat": "hamburguesas", "nom": "Hamburguesa Tropical Tom", "desc": "Carne de la casa, piña, jamón, queso cheddar, lechuga, cebolla, salsas.", "precio": 22000, "img": "{{f-h-dsc01764.webp}}", "top": true, "etq": "Recomendado", "tam": [["Sin gratín", 0], ["Con gratín", 3000]]},
+  {"id": "h7", "cat": "hamburguesas", "nom": "Hamburguesa Tom And Jerry", "desc": "Carne de la casa, pechuga, chorizo, queso cheddar, jamón, lechuga, cebolla, salsas.", "precio": 25000, "img": "{{f-h-dsc01768.webp}}", "tam": [["Sin gratín", 0], ["Con gratín", 3000]]},
+  {"id": "h8", "cat": "hamburguesas", "nom": "Hamburguesa Jerry Cheese Bacon", "desc": "Carne de la casa, queso costeño, queso cheddar, mermelada de tocineta, jamón, lechuga, cebolla, salsas.", "precio": 28000, "img": "{{f-h-dsc01773.webp}}", "tam": [["Sin gratín", 0], ["Con gratín", 3000]]},
+  {"id": "p1", "cat": "perros", "nom": "Perro Sencillo", "desc": "Salchicha, queso mozzarella, salsas, ripio de papa, lechuga.", "precio": 9000, "img": "{{f-p-dsc02852.webp}}", "tam": [["Sin gratín", 0], ["Con gratín", 3000]]},
+  {"id": "p2", "cat": "perros", "nom": "Choriperro", "desc": "Chorizo, queso mozzarella, salsas, ripio de papa, lechuga.", "precio": 13000, "img": "{{f-p-dsc01760.webp}}", "tam": [["Sin gratín", 0], ["Con gratín", 3000]]},
+  {"id": "p3", "cat": "perros", "nom": "Perro Ranchero", "desc": "Salchicha ranchera, queso mozzarella, salsas, ripio de papa, lechuga.", "precio": 15000, "img": "{{f-p-dsc02853.webp}}", "tam": [["Sin gratín", 0], ["Con gratín", 3000]]},
+  {"id": "p4", "cat": "perros", "nom": "Perro de Pollo", "desc": "Pechuga, jamón, queso mozzarella, salsas, ripio de papa, lechuga.", "precio": 15000, "img": "{{f-p-dsc02849.webp}}", "tam": [["Sin gratín", 0], ["Con gratín", 3000]]},
+  {"id": "p5", "cat": "perros", "nom": "Perro Jerry", "desc": "Pechuga, lomito, queso mozzarella, salsas, ripio de papa, lechuga.", "precio": 18000, "img": "{{f-p-dsc02850.webp}}", "tam": [["Sin gratín", 0], ["Con gratín", 3000]]},
+  {"id": "p6", "cat": "perros", "nom": "Perro Especial Spyke", "desc": "Salchicha ranchera, pechuga, jamón, queso mozzarella, salsas, ripio de papa, lechuga.", "precio": 20000, "img": "{{f-p-dsc02848.webp}}", "top": true, "etq": "Recomendado", "tam": [["Sin gratín", 0], ["Con gratín", 3000]]},
+  {"id": "s1", "cat": "salchipapas", "nom": "Salchipapa Clásica", "desc": "Papas a la francesa, salchicha, queso costeño, lechuga, salsas, ripio de papa.", "precio": 13000, "img": "{{f-s-dsc02837.webp}}", "tam": [["Sin gratín", 0], ["Con gratín", 3000]]},
+  {"id": "s2", "cat": "salchipapas", "nom": "Choripapa", "desc": "Papas a la francesa, chorizo, queso costeño, lechuga, salsas, ripio de papa.", "precio": 18000, "img": "{{f-s-dsc02838.webp}}", "tam": [["Sin gratín", 0], ["Con gratín", 3000]]},
+  {"id": "s3", "cat": "salchipapas", "nom": "Buttypapa", "desc": "Papas a la francesa, butty, queso costeño, lechuga, salsas, ripio de papa.", "precio": 18000, "img": "{{f-s-dsc02840.webp}}", "tam": [["Sin gratín", 0], ["Con gratín", 3000]]},
+  {"id": "s4", "cat": "salchipapas", "nom": "Salchipapa Ranchera", "desc": "Papas a la francesa, ranchera, queso costeño, lechuga, salsas, ripio de papa.", "precio": 21000, "img": "{{f-s-dsc01745.webp}}", "top": true, "etq": "Recomendado", "tam": [["Sin gratín", 0], ["Con gratín", 3000]]},
+  {"id": "s5", "cat": "salchipapas", "nom": "Suizapapa", "desc": "Papas a la francesa, suiza, queso costeño, lechuga, salsas, ripio de papa.", "precio": 21000, "img": "{{f-s-dsc02842.webp}}", "tam": [["Sin gratín", 0], ["Con gratín", 3000]]},
+  {"id": "s6", "cat": "salchipapas", "nom": "Pollipapa", "desc": "Papas a la francesa, pollo, queso costeño, lechuga, salsas, ripio de papa.", "precio": 21000, "img": "{{f-s-dsc02664.webp}}", "tam": [["Sin gratín", 0], ["Con gratín", 3000]]},
+  {"id": "s7", "cat": "salchipapas", "nom": "Salchipapa Tom And Jerry", "desc": "Papas a la francesa, salchicha, cerdo, pechuga, butty, queso costeño, lechuga, salsas, ripio de papa.", "precio": 24000, "img": "{{f-s-dsc01787.webp}}", "top": true, "etq": "Recomendado", "tam": [["Sin gratín", 0], ["Con gratín", 3000]]},
+  {"id": "d1", "cat": "desgranados", "nom": "Desgranado Chorizo y Butty", "desc": "Papas a la francesa, chorizo, butifarra, queso gratinado, maíz, lechuga, salsas, ripio de papa.", "precio": 24000, "img": "{{f-d-dsc01739.webp}}"},
+  {"id": "d2", "cat": "desgranados", "nom": "Desgranado de Pollo", "desc": "Papas a la francesa, pechuga, queso gratinado, maíz, lechuga, salsas, ripio de papa.", "precio": 24000, "img": "{{f-d-dsc01748.webp}}", "top": true, "etq": "Recomendado"},
+  {"id": "d3", "cat": "desgranados", "nom": "Desgranado de Lomito", "desc": "Papas a la francesa, lomito de cerdo, queso gratinado, maíz, lechuga, salsas, ripio de papa.", "precio": 25000, "img": "{{f-d-dsc02672.webp}}"},
+  {"id": "d4", "cat": "desgranados", "nom": "Desgranado Mixto", "desc": "Papas a la francesa, lomito, pechuga, queso gratinado, maíz, lechuga, salsas, ripio de papa.", "precio": 27000, "img": "{{f-d-dsc01748.webp}}"},
+  {"id": "d5", "cat": "desgranados", "nom": "Desgranado Tuffy", "desc": "Papas a la francesa, pechuga, salchicha ranchera, tocineta, queso gratinado, maíz, lechuga, salsas, ripio de papa.", "precio": 28000, "img": "{{f-d-dsc02672.webp}}"},
+  {"id": "d6", "cat": "desgranados", "nom": "Desgranado Tom And Jerry", "desc": "Papas a la francesa, lomito, pechuga, chorizo, butifarra, queso gratinado, maíz, lechuga, salsas, ripio de papa.", "precio": 30000, "img": "{{f-d-dsc02672.webp}}", "top": true, "etq": "Recomendado"},
+  {"id": "d7", "cat": "desgranados", "nom": "Desgranado Mega Tom", "desc": "Papas a la francesa, lomito, pechuga, chorizo, butifarra, queso gratinado, maíz, lechuga, salsas, ripio de papa.", "precio": 40000, "img": "{{f-d-dsc01748.webp}}", "etq": "Para 2 personas"},
+  {"id": "d8", "cat": "desgranados", "nom": "Desgranado Super Jerry", "desc": "Papas a la francesa, lomito, pechuga, chorizo, butifarra, queso gratinado, maíz, lechuga, salsas, ripio de papa.", "precio": 55000, "img": "{{f-d-dsc02672.webp}}", "etq": "Para 4 personas"},
+  {"id": "a1", "cat": "asados", "nom": "Pechuga", "desc": "Pechuga, papas a la francesa y ensalada.", "precio": 24000, "img": "{{f-a-dsc01780.webp}}", "tam": [["Sin gratín", 0], ["Con gratín", 3000]]},
+  {"id": "a2", "cat": "asados", "nom": "Cerdo", "desc": "Cerdo, papas a la francesa y ensalada.", "precio": 24000, "img": "{{f-a-dsc02859.webp}}", "tam": [["Sin gratín", 0], ["Con gratín", 3000]]},
+  {"id": "a3", "cat": "asados", "nom": "Churrasco", "desc": "Churrasco, papas a la francesa y ensalada.", "precio": 30000, "img": "{{f-a-dsc01785.webp}}", "tam": [["Sin gratín", 0], ["Con gratín", 3000]]},
+  {"id": "a4", "cat": "asados", "nom": "Punta Gorda", "desc": "Punta gorda, papas a la francesa y ensalada.", "precio": 30000, "img": "{{f-a-dsc02832.webp}}", "tam": [["Sin gratín", 0], ["Con gratín", 3000]]},
+  {"id": "a5", "cat": "asados", "nom": "Pinchos de Pollo", "desc": "Pinchos de pollo, papas a la francesa y ensalada.", "precio": 37000, "img": "{{f-a-dsc02857.webp}}", "tam": [["Sin gratín", 0], ["Con gratín", 3000]]},
+  {"id": "x1", "cat": "adiciones", "nom": "Adición: Papa", "desc": "Adición para cualquier producto.", "precio": 5000, "img": "papas"},
+  {"id": "x2", "cat": "adiciones", "nom": "Adición: Patacones", "desc": "Adición para cualquier producto.", "precio": 5000, "img": "papas"},
+  {"id": "x3", "cat": "adiciones", "nom": "Adición: Gratín", "desc": "Adición para cualquier producto.", "precio": 3000, "img": "maiz"},
+  {"id": "x4", "cat": "adiciones", "nom": "Adición: Maíz", "desc": "Adición para cualquier producto.", "precio": 3000, "img": "{{f-cat-adiciones.webp}}"},
+  {"id": "x5", "cat": "adiciones", "nom": "Adición: Ranchera", "desc": "Adición para cualquier producto.", "precio": 5000, "img": "perro"},
+  {"id": "x6", "cat": "adiciones", "nom": "Adición: Suiza", "desc": "Adición para cualquier producto.", "precio": 6000, "img": "perro"},
+  {"id": "x7", "cat": "adiciones", "nom": "Adición: Chorizo", "desc": "Adición para cualquier producto.", "precio": 3000, "img": "perro"},
+  {"id": "x8", "cat": "adiciones", "nom": "Adición: Butty", "desc": "Adición para cualquier producto.", "precio": 3000, "img": "perro"},
+  {"id": "x9", "cat": "adiciones", "nom": "Adición: Tocineta", "desc": "Adición para cualquier producto.", "precio": 3000, "img": "asado"}
 ];
-const CON_SALSA = ["hamburguesas", "perros", "salchipapas", "desgranados"];
-const CON_ADICION = ["hamburguesas", "perros", "salchipapas", "desgranados"];
+const CON_SALSA = [];
+const CON_ADICION = ["hamburguesas", "perros", "salchipapas", "desgranados", "asados"];
 PRODS.forEach(p => { p.salsas = CON_SALSA.includes(p.cat); p.adic = CON_ADICION.includes(p.cat); });
 // ══ Configuración editable desde el panel admin ══
 const clonar = o => JSON.parse(JSON.stringify(o));
@@ -716,12 +745,12 @@ const BASE = clonar({
   marca: {nombre: "TOM & JERRY", sub: "Comida rápida", logo: "{{logo-tj.webp}}", mostrarNombre: false, iconoPedido: "{{personajes.webp}}", portada: "{{pj3d.webp}}", portadaCirculo: false},
   colores: {principal: "#c62828", oscuro: "#8e1b1b", botones: "#d32f2f", acento: "#ffc21a", mas: "#f59e0b", fondo: "#fffaf0", texto: "#2a1410", pie: "#7f1d1d"},
   cocina: {modo: "cats", prods: [], poses: ["{{pj3d.webp}}", "{{personajes.webp}}"]},
-  burger3d: {prod: "h2"}, intro: true,
+  burger3d: {prod: "h7", capas: ["Pan brioche", "Lechuga crespa", "Tomate", "Carne de la casa", "Cheddar y cebolla", "Chorizo", "Pechuga", "Queso cheddar", "Pan con ajonjolí negro"]}, intro: true,
   textos: {
     titulo: "¿Qué se te *antoja* hoy?",
     descripcion: "Hamburguesas, perros, salchipapas, desgranados y asados. Arma tu pedido aquí y envíalo directo a nuestro WhatsApp.",
     sello: "Pide\npor\nWhatsApp", top: "Lo más pedido", topSub: "Los favoritos del barrio", menu: "Menú",
-    buscar: "Busca: hamburguesa, mazorca, gaseosa…",
+    buscar: "Busca: porky, salchipapa, desgranado…",
     pie: "Comida rápida hecha al momento. Arma tu pedido y envíalo por WhatsApp.",
     saludo: "¡Hola, Tom & Jerry! 🐱🐭🍔 Quiero hacer este pedido:"
   },
@@ -919,7 +948,7 @@ function render() {
   <span class="txt"><h3>${esc(c.nom.toUpperCase())}</h3><span class="cuantos">${visibles().filter(p => p.cat === c.id).length} opciones</span><span class="ir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
 </button>`).join('');
   $$('.cat.fuera').forEach(c => vigia.observe(c));
-  pintarCocina(); pintarCintas();
+  pintarCocina(); pintarCintas(); pintarBurger();
   if (catAbierta) { if (catDe(catAbierta) && !catDe(catAbierta).oculto) abrirCat(catAbierta, false); else cerrarCat(false); }
   pedido = pedido.filter(l => prodDe(l.id));
   pintarBarra();
@@ -1295,61 +1324,82 @@ function pintarCintas() {
   requestAnimationFrame(loop); }
 
 // ── Hamburguesa 3D que se arma capa por capa ──
-const CAPAS = ['Pan artesanal', 'Lechuga fresca', 'Carne a la parrilla', 'Queso cheddar', 'Tocineta crocante', 'Tomate', 'Pan con ajonjolí'];
-$('#bCapas').innerHTML = CAPAS.map(c => `<li>${c}</li>`).join('');
-$('#bCta').addEventListener('click', () => { const id = (C.burger3d && C.burger3d.prod) || 'h2'; if (prodDe(id)) abrirProducto(id); else abrirCat('hamburguesas'); });
+const NCAPAS = 9;
+function pintarBurger() {
+  const capas = (C.burger3d && C.burger3d.capas) || [];
+  $('#bCapas').innerHTML = Array.from({length: NCAPAS}, (_, i) => `<li>${esc(capas[i] || '')}</li>`).join('');
+  const pr = prodDe(C.burger3d && C.burger3d.prod), foto = pr && /^(data:|https:|\/_blob\/)/.test(pr.img || '') ? pr.img : '';
+  $('#bReal').hidden = !foto; if (foto) { $('#bRealImg').src = foto; $('#bRealNom').textContent = pr.nom; }
+  $('#bCta').textContent = '🍔 Pedir ' + (pr ? pr.nom : 'esta hamburguesa');
+}
+$('#bCta').addEventListener('click', () => { const id = C.burger3d && C.burger3d.prod; if (prodDe(id)) abrirProducto(id); else abrirCat('hamburguesas'); });
 const B3 = (function burger() {
   const cv = $('#bCanvas'), sec = $('#burgerSec');
   if (!window.THREE) { sec.classList.add('sin3d'); return null; }
   let R; try { R = new THREE.WebGLRenderer({canvas: cv, antialias: true, alpha: true}); } catch { sec.classList.add('sin3d'); return null; }
   if (THREE.ColorManagement) THREE.ColorManagement.legacyMode = false;
-  R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.outputEncoding = THREE.sRGBEncoding; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.15;
-  const escena = new THREE.Scene(), cam = new THREE.PerspectiveCamera(32, 1, .1, 100);
-  escena.add(new THREE.HemisphereLight(0xfff3d6, 0x5a0d0d, .75));
-  const sol = new THREE.DirectionalLight(0xffffff, 1.6); sol.position.set(4, 7, 6); escena.add(sol);
-  const borde = new THREE.DirectionalLight(0xffc21a, .9); borde.position.set(-6, 3, -5); escena.add(borde);
-  const mat = (c, r = .6) => new THREE.MeshStandardMaterial({color: c, roughness: r, metalness: 0});
+  R.setPixelRatio(Math.min(devicePixelRatio, 2)); R.outputEncoding = THREE.sRGBEncoding; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.1;
+  const escena = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, .1, 100);
+  escena.add(new THREE.HemisphereLight(0xfff6e6, 0x6a1a10, .7));
+  const sol = new THREE.DirectionalLight(0xffffff, 1.7); sol.position.set(3, 8, 7); escena.add(sol);
+  const relleno = new THREE.DirectionalLight(0xffe2b0, .55); relleno.position.set(-6, 2, 4); escena.add(relleno);
+  const borde = new THREE.DirectionalLight(0xffc21a, .8); borde.position.set(-4, 4, -7); escena.add(borde);
+  const mat = (c, r = .6, extra = {}) => new THREE.MeshStandardMaterial(Object.assign({color: c, roughness: r, metalness: 0}, extra));
+  const lathe = (pts, seg = 72) => new THREE.LatheGeometry(pts.map(([x, y]) => new THREE.Vector2(x, y)), seg);
+  // Ruido barato para que nada se vea perfecto
+  const ruido = (a, b) => Math.sin(a * 12.9898 + b * 78.233) * 43758.5453 % 1;
   const grupo = new THREE.Group(); escena.add(grupo);
-  const capas = [];
-  const lathe = (pts, seg = 64) => new THREE.LatheGeometry(pts.map(([x, y]) => new THREE.Vector2(x, y)), seg);
-  // 1 pan de abajo
-  const panAbajo = new THREE.Mesh(lathe([[0, 0], [1.42, 0], [1.6, .08], [1.66, .26], [1.6, .42], [1.5, .48], [0, .48]]), mat(0xd9893b, .7));
-  // 2 lechuga ondulada
-  const gL = new THREE.CylinderGeometry(1.86, 1.8, .1, 96, 1); { const p = gL.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), a = Math.atan2(z, x), r = Math.hypot(x, z); if (r > 1.2) { const k = 1 + Math.sin(a * 11) * .045 + Math.sin(a * 5) * .03; p.setX(i, x * k); p.setZ(i, z * k); p.setY(i, p.getY(i) + Math.sin(a * 9) * .07); } } gL.computeVertexNormals(); }
-  const lechuga = new THREE.Mesh(gL, mat(0x6dbb35, .55));
-  // 3 carne con textura irregular
-  const gC = new THREE.CylinderGeometry(1.62, 1.66, .46, 72, 6); { const p = gC.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), a = Math.atan2(z, x), r = Math.hypot(x, z); const n = Math.sin(a * 13 + y * 9) * .025 + Math.sin(a * 29) * .012; if (r > .3) { p.setX(i, x * (1 + n)); p.setZ(i, z * (1 + n)); } p.setY(i, y + (Math.abs(y) > .2 ? Math.sin(x * 7) * Math.cos(z * 6) * .02 : 0)); } gC.computeVertexNormals(); }
-  const carne = new THREE.Mesh(gC, mat(0x5b2d16, .95));
-  // 4 queso que se derrite por las esquinas
-  const gQ = new THREE.BoxGeometry(3.15, .06, 3.15, 24, 1, 24); { const p = gQ.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), d = Math.max(0, Math.hypot(x, z) - 1.55); p.setY(i, p.getY(i) - d * d * .9 - d * .25); } gQ.computeVertexNormals(); }
-  const queso = new THREE.Mesh(gQ, mat(0xffc21a, .35)); queso.rotation.y = Math.PI / 4;
-  // 5 tocineta en tiras onduladas
-  const tocineta = new THREE.Group();
-  for (let k = 0; k < 2; k++) { const g = new THREE.BoxGeometry(3.2, .05, .42, 60, 1, 1); const p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, p.getY(i) + Math.sin(p.getX(i) * 4.2 + k) * .08); g.computeVertexNormals(); const m = new THREE.Mesh(g, mat(0xa3402a, .6)); m.position.z = k ? .38 : -.38; m.rotation.y = k ? .35 : -.25; tocineta.add(m); }
-  // 6 tomate en rodajas
+
+  // Pan brioche brillante (como en la foto): dorado, con brillo y ajonjolí negro
+  const matPan = mat(0xb8682a, .3, {}), matPanAbajo = mat(0xd69a55, .55);
+  // 1 · pan de abajo
+  const panAbajo = new THREE.Mesh(lathe([[0, 0], [1.45, 0], [1.62, .07], [1.7, .22], [1.66, .4], [1.56, .46], [0, .46]]), matPanAbajo);
+  // 2 · lechuga crespa que se sale por los lados
+  const gL = new THREE.CylinderGeometry(2.05, 1.9, .14, 160, 2); { const p = gL.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), a = Math.atan2(z, x), r = Math.hypot(x, z); if (r > 1.3) { const k = 1 + Math.sin(a * 17) * .05 + Math.sin(a * 7 + 1) * .05 + Math.sin(a * 31) * .02; p.setX(i, x * k); p.setZ(i, z * k); p.setY(i, p.getY(i) + Math.sin(a * 13) * .11 + Math.sin(a * 29) * .05 - (r - 1.3) * .25); } } gL.computeVertexNormals(); }
+  const lechuga = new THREE.Mesh(gL, mat(0x62c02a, .5, {side: THREE.DoubleSide}));
+  // 3 · tomate
   const tomate = new THREE.Group();
-  [[-.62, -.3], [.66, .1], [0, .72]].forEach(([x, z]) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(.78, .78, .12, 40), mat(0xe53935, .4)); m.position.set(x, 0, z); const c = new THREE.Mesh(new THREE.CylinderGeometry(.5, .5, .125, 30), mat(0xff7a5c, .5)); c.position.set(x, 0, z); tomate.add(m, c); });
-  // 7 pan de arriba con ajonjolí
-  const domo = []; for (let i = 0; i <= 24; i++) { const t = i / 24, a = t * Math.PI / 2; domo.push([Math.cos(a) * 1.68 * (1 - t * .02), Math.sin(a) * 1.22]); } domo.unshift([0, 0]); domo.push([0, 1.22]);
-  const panArriba = new THREE.Group(); const domoM = new THREE.Mesh(lathe([[1.62, 0], [1.68, .06], ...domo.slice(1)]), mat(0xe0913f, .55)); panArriba.add(domoM);
-  const semilla = new THREE.InstancedMesh(new THREE.SphereGeometry(.05, 8, 6), mat(0xfff3d6, .5), 90); { const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(); for (let i = 0; i < 90; i++) { const u = Math.random() * .85 + .05, a = Math.random() * Math.PI * 2, el = Math.acos(u) ; const r = Math.sin(el) * 1.68, y = Math.cos(el) * 1.22; e.set(Math.random(), a, Math.random()); q.setFromEuler(e); m.compose(new THREE.Vector3(Math.cos(a) * r * 1.01, y * 1.01 + .01, Math.sin(a) * r * 1.01), q, new THREE.Vector3(1.4, .6, .8)); semilla.setMatrixAt(i, m); } } panArriba.add(semilla);
-  // Altura final de cada capa
-  const piezas = [[panAbajo, 0], [lechuga, .52], [carne, .8], [queso, 1.06], [tocineta, 1.14], [tomate, 1.26], [panArriba, 1.34]];
-  piezas.forEach(([m, y], i) => { grupo.add(m); capas.push({m, y, rot: (i % 2 ? 1 : -1) * (.6 + i * .15)}); });
-  // Plato y sombra
-  const plato = new THREE.Mesh(new THREE.CylinderGeometry(2.7, 2.3, .14, 64), mat(0xffffff, .3)); plato.position.y = -.1; escena.add(plato);
-  const aro = new THREE.Mesh(new THREE.TorusGeometry(2.55, .05, 8, 64), mat(0xffc21a, .4)); aro.rotation.x = Math.PI / 2; aro.position.y = -.02; escena.add(aro);
-  // Chispas que flotan
-  const nChispas = 70, gCh = new THREE.BufferGeometry(), pos = new Float32Array(nChispas * 3);
-  for (let i = 0; i < nChispas; i++) { pos[i * 3] = (Math.random() - .5) * 9; pos[i * 3 + 1] = Math.random() * 5 - .5; pos[i * 3 + 2] = (Math.random() - .5) * 6; }
+  [[-.55, -.35], [.6, .05], [-.05, .7], [.2, -.75]].forEach(([x, z], k) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(.74, .74, .13, 40), mat(0xd9301f, .35)); m.position.set(x, k * .006, z); const c = new THREE.Mesh(new THREE.CylinderGeometry(.48, .48, .135, 30), mat(0xf0604a, .45)); c.position.set(x, k * .006, z); tomate.add(m, c); });
+  // 4 · carne de la casa, gruesa y con textura de parrilla
+  const gC = new THREE.CylinderGeometry(1.6, 1.64, .55, 90, 8); { const p = gC.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), a = Math.atan2(z, x), r = Math.hypot(x, z); const n = Math.sin(a * 17 + y * 11) * .03 + Math.sin(a * 41) * .015 + ruido(a, y) * .025; if (r > .3) { p.setX(i, x * (1 + n)); p.setZ(i, z * (1 + n)); } if (Math.abs(y) > .25) p.setY(i, y + Math.sin(x * 9) * Math.cos(z * 8) * .025); } gC.computeVertexNormals(); }
+  const carne = new THREE.Mesh(gC, mat(0x4a2615, .9));
+  // 5 · cheddar derretido + cebolla caramelizada
+  const quesoCebolla = new THREE.Group();
+  const gQ = new THREE.BoxGeometry(2.85, .05, 2.85, 30, 1, 30); { const p = gQ.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), d = Math.max(0, Math.hypot(x, z) - 1.5); p.setY(i, p.getY(i) - d * d * 1.3 - d * .3); } gQ.computeVertexNormals(); }
+  const q1 = new THREE.Mesh(gQ, mat(0xf28c00, .28)); q1.rotation.y = Math.PI / 4; quesoCebolla.add(q1);
+  const matCeb = mat(0xe9c27c, .35, {transparent: true, opacity: .92});
+  for (let k = 0; k < 9; k++) { const a = k / 9 * Math.PI * 2 + .3, r = 1.1 + (k % 3) * .22; const t = new THREE.Mesh(new THREE.TorusGeometry(.32 + (k % 2) * .12, .045, 6, 18, Math.PI * (.9 + (k % 3) * .25)), matCeb); t.position.set(Math.cos(a) * r, .06, Math.sin(a) * r); t.rotation.set(Math.PI / 2 + (k % 2 ? .25 : -.2), 0, a + 1); quesoCebolla.add(t); }
+  // 6 · chorizo en rodajas
+  const chorizo = new THREE.Group();
+  for (let k = 0; k < 7; k++) { const a = k / 7 * Math.PI * 2, r = k === 6 ? 0 : 1.05; const m = new THREE.Mesh(new THREE.CylinderGeometry(.42, .42, .1, 26), mat(0xb9502a, .45)); m.position.set(Math.cos(a) * r, (k % 2) * .03, Math.sin(a) * r); m.rotation.set((k % 3 - 1) * .12, 0, (k % 2 ? .1 : -.08)); const c = new THREE.Mesh(new THREE.TorusGeometry(.42, .03, 6, 26), mat(0x7a2a12, .5)); c.rotation.x = Math.PI / 2; m.add(c); chorizo.add(m); }
+  // 7 · pechuga a la plancha (se sale un poco, como en la foto)
+  const gP = new THREE.SphereGeometry(1, 48, 16); { const p = gP.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), a = Math.atan2(z, x); const k = 1 + Math.sin(a * 3 + .5) * .1 + Math.sin(a * 7) * .04; p.setXYZ(i, x * 1.95 * k, y * .16, z * 1.6 * k); } gP.computeVertexNormals(); }
+  const pechuga = new THREE.Mesh(gP, mat(0xe9cfa6, .7)); pechuga.position.x = -.2;
+  for (let k = 0; k < 4; k++) { const m = new THREE.Mesh(new THREE.BoxGeometry(2.6, .02, .07), mat(0x9a6a3a, .8)); m.position.set(-.2, .155, -.75 + k * .5); m.rotation.y = .5; pechuga.add(m); }
+  // 8 · segunda lámina de cheddar
+  const q2 = new THREE.Mesh(gQ, mat(0xf59a0a, .28)); q2.scale.set(.9, 1, .9); q2.rotation.y = .2;
+  // 9 · pan de arriba con ajonjolí negro y el palillo con banderita
+  const domo = []; for (let i = 0; i <= 26; i++) { const t = i / 26, a = t * Math.PI / 2; domo.push([Math.cos(a) * 1.72, .18 + Math.sin(a) * 1.15]); }
+  const panArriba = new THREE.Group();
+  panArriba.add(new THREE.Mesh(lathe([[0, 0], [1.6, 0], [1.72, .08], ...domo, [0, 1.33]]), matPan));
+  const semilla = new THREE.InstancedMesh(new THREE.SphereGeometry(.03, 8, 6), mat(0x1c1612, .4), 170); { const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), v = new THREE.Vector3(); for (let i = 0; i < 170; i++) { const u = Math.random() * .8 + .12, a = Math.random() * Math.PI * 2, el = Math.acos(u); const r = Math.sin(el) * 1.72, y = .18 + Math.cos(el) * 1.15; e.set(Math.random(), a, Math.random()); q.setFromEuler(e); v.set(Math.cos(a) * r * 1.005, y + .012, Math.sin(a) * r * 1.005); m.compose(v, q, new THREE.Vector3(1.5, .6, .8)); semilla.setMatrixAt(i, m); } } panArriba.add(semilla);
+  const palillo = new THREE.Mesh(new THREE.CylinderGeometry(.025, .025, 1.5, 8), mat(0xe8cf9a, .7)); palillo.position.y = 1.7; panArriba.add(palillo);
+  const bandera = new THREE.Group(); bandera.position.y = 2.25; panArriba.add(bandera);
+  [[0xd9893b, .1], [0x2e9e4a, 0], [0xd9893b, -.1]].forEach(([c, y]) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(.24, .24, .08, 24), mat(c, .5)); m.rotation.x = Math.PI / 2; m.position.y = y; bandera.add(m); });
+
+  const piezas = [[panAbajo, 0], [lechuga, .5], [tomate, .6], [carne, .95], [quesoCebolla, 1.26], [chorizo, 1.34], [pechuga, 1.5], [q2, 1.68], [panArriba, 1.72]];
+  const capas = piezas.map(([m, y], i) => { grupo.add(m); return {m, y, giro0: m.rotation.y}; });
+  const plato = new THREE.Mesh(new THREE.CylinderGeometry(2.8, 2.35, .14, 72), mat(0xffffff, .25)); plato.position.y = -.1; escena.add(plato);
+  const aro = new THREE.Mesh(new THREE.TorusGeometry(2.62, .05, 8, 72), mat(0xffc21a, .4)); aro.rotation.x = Math.PI / 2; aro.position.y = -.02; escena.add(aro);
+  const nCh = 70, gCh = new THREE.BufferGeometry(), pos = new Float32Array(nCh * 3);
+  for (let i = 0; i < nCh; i++) { pos[i * 3] = (Math.random() - .5) * 9; pos[i * 3 + 1] = Math.random() * 6 - .5; pos[i * 3 + 2] = (Math.random() - .5) * 6; }
   gCh.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   const chispas = new THREE.Points(gCh, new THREE.PointsMaterial({color: 0xffd23f, size: .07, transparent: true, opacity: .85})); escena.add(chispas);
 
-  let ancho = 0, alto = 0;
-  function medir() { const r = cv.getBoundingClientRect(); if (!r.width || !r.height) return; ancho = r.width; alto = r.height; R.setSize(ancho, alto, false); cam.aspect = ancho / alto; const lejos = ancho < 500 ? 9.4 : 8.4; cam.position.set(0, 3, lejos); cam.lookAt(0, .85, 0); cam.updateProjectionMatrix(); }
+  let ancho = 0;
+  function medir() { const r = cv.getBoundingClientRect(); if (!r.width || !r.height) return; ancho = r.width; R.setSize(r.width, r.height, false); cam.aspect = r.width / r.height; const lejos = r.width < 500 ? 10.4 : 9.2; cam.position.set(0, 3.2, lejos); cam.lookAt(0, 1.05, 0); cam.updateProjectionMatrix(); }
   new ResizeObserver(medir).observe(cv); medir();
-  // Girar arrastrando
-  let giro = 0, vGiro = .004, arr = null;
+  let giro = -.4, vGiro = .004, arr = null;
   cv.addEventListener('pointerdown', e => { arr = {x: e.clientX, y: e.clientY, g: giro, horiz: null}; });
   addEventListener('pointermove', e => { if (!arr) return; const dx = e.clientX - arr.x, dy = e.clientY - arr.y; if (arr.horiz == null && Math.hypot(dx, dy) > 6) arr.horiz = Math.abs(dx) > Math.abs(dy); if (arr.horiz) { giro = arr.g + dx * .012; vGiro = 0; $('#bAyuda').style.opacity = 0; } });
   addEventListener('pointerup', () => { if (arr) { arr = null; vGiro = .004; } });
@@ -1359,31 +1409,32 @@ const B3 = (function burger() {
   const rebote = t => { if (t <= 0) return 0; if (t >= 1) return 1; const c = 2.2; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
   function cuadro(t) {
     requestAnimationFrame(cuadro); if (!visible || !ancho) return;
-    const dt = Math.min(50, t - t0); t0 = t;
-    const n = capas.length;
+    const dt = Math.min(50, t - t0); t0 = t; const n = capas.length;
     capas.forEach((c, i) => {
-      const k = quieto ? 1 : (i === 0 ? 1 : rebote((prog * (n - .2) - (i - 1)) / 1));
+      const k = quieto ? 1 : (i === 0 ? 1 : rebote(prog * (n - .2) - (i - 1)));
       c.m.position.y = c.y + (1 - k) * (5.5 + i * .4);
       c.m.rotation.z = (1 - ease(k)) * .5 * (i % 2 ? 1 : -1);
-      c.m.visible = k > 0.001 || i === 0;
-      if (c.m === queso) queso.rotation.y = Math.PI / 4 + (1 - k) * c.rot;
+      c.m.rotation.y = c.giro0 + (1 - ease(k)) * (i % 2 ? 1.2 : -1.2);
+      c.m.visible = k > .001 || i === 0;
     });
     if (!arr) giro += vGiro * dt / 16;
     grupo.rotation.y = giro; grupo.rotation.x = Math.sin(t / 2400) * .04;
-    const lleno = prog > .97; grupo.position.y = lleno && !quieto ? Math.sin(t / 500) * .06 : 0;
-    const p = chispas.geometry.attributes.position; for (let i = 0; i < nChispas; i++) { let y = p.getY(i) + .006 * dt / 16; if (y > 5) y = -.5; p.setY(i, y); } p.needsUpdate = true;
+    grupo.position.y = prog > .97 && !quieto ? Math.sin(t / 500) * .06 : 0;
+    bandera.rotation.y = Math.sin(t / 700) * .4;
+    const p = chispas.geometry.attributes.position; for (let i = 0; i < nCh; i++) { let y = p.getY(i) + .006 * dt / 16; if (y > 5.5) y = -.5; p.setY(i, y); } p.needsUpdate = true;
     R.render(escena, cam);
   }
   requestAnimationFrame(cuadro);
   return {set(v) { prog = v; }};
 })();
+
 function alScrollBurger() {
   const a = $('#bAlto'); if (!a) return; const r = a.getBoundingClientRect(), total = a.offsetHeight - innerHeight;
   const p = quieto ? 1 : Math.min(1, Math.max(0, -r.top / total)); B3 && B3.set(p);
   $('#bProg').style.width = (p * 100) + '%';
-  const n = Math.min(CAPAS.length, Math.floor(p * (CAPAS.length - .2)) + 1);
+  const n = Math.min(NCAPAS, Math.floor(p * (NCAPAS - .2)) + 1);
   $$('#bCapas li').forEach((li, i) => { li.classList.toggle('on', i < n); li.classList.toggle('ahora', i === n - 1 && p < .97); });
-  $('#bCta').classList.toggle('ver', p > .9);
+  $('#bCta').classList.toggle('ver', p > .9); $('#bReal').classList.toggle('ver', p > .95);
 }
 addEventListener('scroll', alScrollBurger, {passive: true}); alScrollBurger();
 { const vistos = new Set(); const ob = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? vistos.add(e.target) : vistos.delete(e.target)); document.body.classList.toggle('en-show', vistos.size > 0); }, {threshold: .25}); ['#burgerSec', '#pasosSec'].forEach(x => ob.observe($(x))); }
@@ -1535,7 +1586,7 @@ function tabCocina() {
   const lista = ck.modo === 'prods' ? `<div class="a-lista-check">${C.prods.map(p => `<label class="a-check"><input type="checkbox" data-a="cocinaProd" data-id="${p.id}" ${elegidos.has(p.id) ? 'checked' : ''}> ${esc(p.nom)} <small style="color:#5b6575;margin-left:auto">${pesos(p.precio)}</small></label>`).join('')}</div><p class="a-ayuda" style="margin-top:8px">${elegidos.size ? elegidos.size + ' en la mesa, en el orden del menú.' : 'Marca al menos uno; si no, se muestran las categorías.'}</p>` : '';
   return caja('Qué sale en la mesa', `<label class="a-campo">Mostrar<select data-k="cocina.modo"><option value="cats" ${ck.modo !== 'prods' ? 'selected' : ''}>Las categorías del menú</option><option value="prods" ${ck.modo === 'prods' ? 'selected' : ''}>Productos que yo elija</option></select></label>${lista}`, 'Son los platos que pasan por la mesa de la cocina.') +
     caja('Poses de Tom y Jerry', `<div class="a-poses">${ck.poses.map((x, i) => `<div class="a-pose"><img src="${esc(x)}" alt="Pose ${i + 1}">${i ? `<button class="a-mover" data-a="poseArriba" data-i="${i}" aria-label="Mover antes">←</button>` : ''}<button data-a="quitarPose" data-i="${i}" aria-label="Quitar pose">✕</button></div>`).join('')}</div><div class="a-acciones"><label class="a-btn negro">＋ Agregar pose<input type="file" accept="image/*" data-pose="1"></label><button class="a-btn" data-a="posesOriginales">↺ Poses originales</button></div>`, 'Cada vez que se mueve la cocina, cambian de pose y hacen un gesto (cara de hambre, se asoman, saltan). Sube imágenes con fondo transparente (PNG) para más poses.') +
-    caja('Hamburguesa 3D y entrada', `<label class="a-campo">Producto que abre el botón "Pedir esta hamburguesa"<select data-k="burger3d.prod">${C.prods.map(p => `<option value="${p.id}" ${p.id === C.burger3d.prod ? 'selected' : ''}>${esc(p.nom)}</option>`).join('')}</select></label>` + campo('Mostrar la animación de entrada con el logo', 'intro', 'bool')) +
+    caja('Hamburguesa 3D y entrada', `<label class="a-campo">Producto que abre el botón "Pedir esta hamburguesa"<select data-k="burger3d.prod">${C.prods.map(p => `<option value="${p.id}" ${p.id === C.burger3d.prod ? 'selected' : ''}>${esc(p.nom)}</option>`).join('')}</select></label>` + `<label class="a-campo">Nombres de las 9 capas, de abajo hacia arriba (separados por comas)<textarea data-k="burger3d.capas" data-t="lista" rows="3">${esc((C.burger3d.capas || []).join(', '))}</textarea></label><p class="a-ayuda">La foto real que aparece al final es la foto del producto elegido.</p>` + campo('Mostrar la animación de entrada con el logo', 'intro', 'bool')) +
     caja('Imagen y nombre', campo('Mostrar el nombre en texto junto al logo', 'marca.mostrarNombre', 'bool') + campo('Mostrar la portada dentro de un círculo', 'marca.portadaCirculo', 'bool'));
 }
 function tabExtras() {

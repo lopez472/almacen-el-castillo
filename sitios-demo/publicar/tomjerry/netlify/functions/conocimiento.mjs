@@ -45,7 +45,7 @@ export default {
     "hamburguesas",
     "burger"
    ],
-   "r": "Tenemos hamburguesa sencilla ($16.000), Tom & Jerry con doble carne y tocineta ($26.000), de pollo ($19.000) y ranchera ($24.000). Todas vienen con papas a la francesa."
+   "r": "Hamburguesas (sin gratín / con gratín +$3.000): Clásica y de Pollo $15.000, Mixta $20.000, Porky, Doble Carne y Tropical Tom $22.000, Tom And Jerry $25.000 y Jerry Cheese Bacon $28.000."
   },
   {
    "claves": [
@@ -54,14 +54,14 @@ export default {
     "hot dog",
     "choriperro"
    ],
-   "r": "Perro sencillo $9.000, perro especial $14.000 y choriperro $13.000."
+   "r": "Perros (sin gratín / con gratín +$3.000): Sencillo $9.000, Choriperro $13.000, Ranchero y de Pollo $15.000, Jerry $18.000 y Especial Spyke $20.000."
   },
   {
    "claves": [
     "salchipapa",
     "salchipapas"
    ],
-   "r": "Salchipapa sencilla desde $12.000 y especial desde $18.000. Las hay en tamaño personal, para 2 y familiar."
+   "r": "Salchipapas (sin gratín / con gratín +$3.000): Clásica $13.000, Choripapa y Buttypapa $18.000, Ranchera, Suizapapa y Pollipapa $21.000, y Tom And Jerry $24.000."
   },
   {
    "claves": [
@@ -70,7 +70,7 @@ export default {
     "maiz",
     "mazorca"
    ],
-   "r": "Desgranado de pollo $17.000 y desgranado mixto $21.000, con maíz tierno, queso gratinado y salsas."
+   "r": "Desgranados (ya vienen gratinados): Chorizo y Butty $24.000, Pollo $24.000, Lomito $25.000, Mixto $27.000, Tuffy $28.000, Tom And Jerry $30.000, Mega Tom para 2 personas $40.000 y Super Jerry para 4 personas $55.000."
   },
   {
    "claves": [
@@ -80,7 +80,7 @@ export default {
     "pechuga",
     "costillas"
    ],
-   "r": "Asados: churrasco $29.000, pechuga a la plancha $24.000 y costillas BBQ $27.000, con papas y ensalada."
+   "r": "Asados con papas a la francesa y ensalada (con gratín +$3.000): Pechuga y Cerdo $24.000, Churrasco y Punta Gorda $30.000, y Pinchos de Pollo $37.000."
   },
   {
    "claves": [
@@ -90,7 +90,7 @@ export default {
     "jugo",
     "limonada"
    ],
-   "r": "Gaseosa 400 ml $3.500 (1,5 litros +$4.000), jugos naturales desde $6.000 y limonada de coco $8.000."
+   "r": "Por ahora la carta en línea no tiene bebidas. Escríbenos por WhatsApp y te contamos qué hay disponible."
   },
   {
    "claves": [
@@ -102,7 +102,7 @@ export default {
     "tocineta",
     "queso"
    ],
-   "r": "Las salsas son gratis (hasta 3): rosada, tártara, BBQ, piña, mostaza miel, ajo y picante. Adiciones desde $2.500: queso extra, tocineta, huevos de codorniz, maíz, papas, carne extra y más."
+   "r": "Los productos ya traen las salsas de la casa; si quieres algo distinto, escríbelo en la nota del producto. Adiciones: papa $5.000, patacones $5.000, gratín $3.000, maíz $3.000, ranchera $5.000, suiza $6.000, chorizo $3.000, butty $3.000 y tocineta $3.000."
   },
   {
    "claves": [
