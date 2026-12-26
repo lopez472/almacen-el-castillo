@@ -21,6 +21,13 @@ jobs:
         working-directory: fabrica-videos
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Instalar Claude Code
+        run: npm install -g @anthropic-ai/claude-code@latest && claude --version
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -31,6 +38,7 @@ jobs:
         run: bash scripts/rama_datos.sh preparar "$GITHUB_WORKSPACE/datos-rama"
       - name: Buscar videos virales
         env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}

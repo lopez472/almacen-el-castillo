@@ -229,6 +229,19 @@ def crear_vista_previa(video: Path, destino: Path) -> Path:
     return destino
 
 
+def pixelar(origen: Path, destino: Path, ancho_bajo: int = 180, colores: int = 128) -> Path:
+    """Convierte un video en pixel art: lo reduce a baja resolución, limita la paleta sin
+    difuminado y lo amplía con píxeles nítidos (vecino más cercano) a la resolución de salida."""
+    alto_bajo = ancho_bajo * 16 // 9
+    vf = (f"scale={ancho_bajo}:{alto_bajo}:flags=area,split[a][b];"
+          f"[a]palettegen=max_colors={colores}:stats_mode=full:reserve_transparent=0[p];"
+          f"[b][p]paletteuse=dither=none,scale={ancho()}:{alto()}:flags=neighbor,format=yuv420p")
+    ejecutar(["ffmpeg", "-y", "-loglevel", "error", "-i", str(origen), "-filter_complex", vf,
+              "-c:v", "libx264", *codificacion_video(), "-tune", "animation", "-r", str(FPS),
+              "-c:a", "copy", "-movflags", "+faststart", str(destino)], "pixelar el video")
+    return destino
+
+
 def crear_miniatura(video: Path, segundo: float, destino: Path) -> Path:
     ejecutar(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{segundo:.2f}", "-i", str(video),
               "-frames:v", "1", "-vf", "scale=540:960", "-q:v", "3", str(destino)],
