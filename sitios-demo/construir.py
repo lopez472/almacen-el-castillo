@@ -181,6 +181,21 @@ destino.write_text(html, encoding="utf-8")
 carpeta_netlify(destino.parent, saber)
 print("Listo: salpimienta")
 
+# Perry el Ornitorrinco: ejemplo de venta de perros con mascota propia y perro en 3D.
+fuente = (AQUI / "perry" / "fuente.html").read_text(encoding="utf-8")
+for f in (AQUI / "perry" / "medios").iterdir():
+    fuente = fuente.replace("{{" + f.name + "}}", "data:image/webp;base64," + _b64.b64encode(f.read_bytes()).decode())
+assert "{{" not in fuente.replace("{{THREE}}", "")
+fuente = fuente.replace("{{THREE}}", (AQUI / "concierto" / "lib" / "three-0.149.0.min.js").read_text(encoding="utf-8").replace("</script", "<\\/script"))
+saber = dict(conocimiento.PERRY)
+html = con_asistente(fuente, saber)
+(AQUI / "perry" / "index.html").write_text(html, encoding="utf-8")
+destino = AQUI / "publicar" / "perry" / "index.html"
+destino.parent.mkdir(parents=True, exist_ok=True)
+destino.write_text(html, encoding="utf-8")
+carpeta_netlify(destino.parent, saber)
+print("Listo: perry")
+
 # Eclipse Tour (estadio 3D): página de prueba con three.js incrustado.
 fuente = (AQUI / "concierto" / "fuente.html").read_text(encoding="utf-8")
 three = (AQUI / "concierto" / "lib" / "three-0.149.0.min.js").read_text(encoding="utf-8").replace("</script", "<\\/script")
