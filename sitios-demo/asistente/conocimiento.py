@@ -197,15 +197,15 @@ def _perry():
     d["descripcion"] = "venta de perros calientes con pedidos por WhatsApp (ejemplo)"
     d["saludo"] = "¡Hola! Soy el asistente de Perry el Ornitorrinco 🌭 Pregúntame por los perros, domicilios, horario o formas de pago."
     d["colores"] = {"fondo": "#12507a", "texto": "#fff"}
-    menu = "Tenemos tres perros: El Ornitorrinquito $10.000 (salchicha, queso, papita ripio y salsas), Pico de Pato $12.000 (con tocineta, queso gratinado y cebolla caramelizada) y El Rey del Río $15.000 (salchicha ranchera, pollo, tocineta, queso gratinado y maíz)."
-    solo = "Por ahora solo vendemos perros calientes 🌭: El Ornitorrinquito $10.000, Pico de Pato $12.000 y El Rey del Río $15.000."
+    menu = "Tenemos tres perros gourmet en pan brioche: Perry $10.000 (salchicha Zenú, cebolla blanca, queso rallado y papitas ripio), Ornitorrinco $12.000 (salchicha Zenú, cebolla blanca, queso gratinado y madurito triturado) y Perry, el Ornitorrinco $15.000 (doble salchicha Zenú, queso gratinado y madurito triturado). Bebidas: Coca-Cola o Cola Román $3.000, agua o agua saborizada $2.000."
+    solo = "Vendemos perros gourmet 🌭: Perry $10.000, Ornitorrinco $12.000 y Perry, el Ornitorrinco $15.000. Para tomar: Coca-Cola o Cola Román $3.000, agua o agua saborizada $2.000."
     faq = []
     for f in d["faq"]:
         f = dict(f); f["r"] = f["r"].replace("Sal Pimienta", "Perry")
         c = f["claves"]
         if "perro" in c or "perros" in c: f["r"] = menu
-        elif any(k in c for k in ("hamburguesa", "salchipapa", "desgranado", "asado", "bebida")): f["r"] = solo
-        elif "salsa" in c or "salsas" in c: f["r"] = "Las salsas son gratis (hasta 3): rosada, piña, tártara, BBQ, mostaza y ajo. Adiciones: queso extra $2.000, tocineta $3.000, maíz tierno $2.000 y huevo de codorniz $2.000."
+        elif any(k in c for k in ("hamburguesa", "salchipapa", "desgranado", "asado", "bebida", "bebidas", "gaseosa")): f["r"] = solo
+        elif "salsa" in c or "salsas" in c: f["r"] = "Nuestras salsas son de piña, maíz, tártara y rosada. Las eliges al armar tu perro."
         faq.append(f)
     d["faq"] = faq
     return d

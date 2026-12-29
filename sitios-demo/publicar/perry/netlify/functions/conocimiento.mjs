@@ -45,7 +45,7 @@ export default {
     "hamburguesas",
     "burger"
    ],
-   "r": "Por ahora solo vendemos perros calientes 🌭: El Ornitorrinquito $10.000, Pico de Pato $12.000 y El Rey del Río $15.000."
+   "r": "Vendemos perros gourmet 🌭: Perry $10.000, Ornitorrinco $12.000 y Perry, el Ornitorrinco $15.000. Para tomar: Coca-Cola o Cola Román $3.000, agua o agua saborizada $2.000."
   },
   {
    "claves": [
@@ -54,14 +54,14 @@ export default {
     "hot dog",
     "choriperro"
    ],
-   "r": "Tenemos tres perros: El Ornitorrinquito $10.000 (salchicha, queso, papita ripio y salsas), Pico de Pato $12.000 (con tocineta, queso gratinado y cebolla caramelizada) y El Rey del Río $15.000 (salchicha ranchera, pollo, tocineta, queso gratinado y maíz)."
+   "r": "Tenemos tres perros gourmet en pan brioche: Perry $10.000 (salchicha Zenú, cebolla blanca, queso rallado y papitas ripio), Ornitorrinco $12.000 (salchicha Zenú, cebolla blanca, queso gratinado y madurito triturado) y Perry, el Ornitorrinco $15.000 (doble salchicha Zenú, queso gratinado y madurito triturado). Bebidas: Coca-Cola o Cola Román $3.000, agua o agua saborizada $2.000."
   },
   {
    "claves": [
     "salchipapa",
     "salchipapas"
    ],
-   "r": "Por ahora solo vendemos perros calientes 🌭: El Ornitorrinquito $10.000, Pico de Pato $12.000 y El Rey del Río $15.000."
+   "r": "Vendemos perros gourmet 🌭: Perry $10.000, Ornitorrinco $12.000 y Perry, el Ornitorrinco $15.000. Para tomar: Coca-Cola o Cola Román $3.000, agua o agua saborizada $2.000."
   },
   {
    "claves": [
@@ -70,7 +70,7 @@ export default {
     "maiz",
     "mazorca"
    ],
-   "r": "Por ahora solo vendemos perros calientes 🌭: El Ornitorrinquito $10.000, Pico de Pato $12.000 y El Rey del Río $15.000."
+   "r": "Vendemos perros gourmet 🌭: Perry $10.000, Ornitorrinco $12.000 y Perry, el Ornitorrinco $15.000. Para tomar: Coca-Cola o Cola Román $3.000, agua o agua saborizada $2.000."
   },
   {
    "claves": [
@@ -80,7 +80,7 @@ export default {
     "pechuga",
     "costillas"
    ],
-   "r": "Por ahora solo vendemos perros calientes 🌭: El Ornitorrinquito $10.000, Pico de Pato $12.000 y El Rey del Río $15.000."
+   "r": "Vendemos perros gourmet 🌭: Perry $10.000, Ornitorrinco $12.000 y Perry, el Ornitorrinco $15.000. Para tomar: Coca-Cola o Cola Román $3.000, agua o agua saborizada $2.000."
   },
   {
    "claves": [
@@ -90,7 +90,7 @@ export default {
     "jugo",
     "limonada"
    ],
-   "r": "Por ahora solo vendemos perros calientes 🌭: El Ornitorrinquito $10.000, Pico de Pato $12.000 y El Rey del Río $15.000."
+   "r": "Vendemos perros gourmet 🌭: Perry $10.000, Ornitorrinco $12.000 y Perry, el Ornitorrinco $15.000. Para tomar: Coca-Cola o Cola Román $3.000, agua o agua saborizada $2.000."
   },
   {
    "claves": [
@@ -102,7 +102,7 @@ export default {
     "tocineta",
     "queso"
    ],
-   "r": "Las salsas son gratis (hasta 3): rosada, piña, tártara, BBQ, mostaza y ajo. Adiciones: queso extra $2.000, tocineta $3.000, maíz tierno $2.000 y huevo de codorniz $2.000."
+   "r": "Nuestras salsas son de piña, maíz, tártara y rosada. Las eliges al armar tu perro."
   },
   {
    "claves": [
