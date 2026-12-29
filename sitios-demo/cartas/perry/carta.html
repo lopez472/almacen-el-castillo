@@ -1,0 +1,143 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(fuentes/anton-latin-400-normal.woff2)}
+@font-face{font-family:Marker;src:url(fuentes/permanent-marker-latin-400-normal.woff2)}
+@font-face{font-family:Bebas;src:url(fuentes/bebas-neue-latin-400-normal.woff2)}
+@font-face{font-family:Mont;src:url(fuentes/montserrat-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Mont;src:url(fuentes/montserrat-latin-800-normal.woff2);font-weight:800}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1920px;overflow:hidden;background:#0a0a0a;color:#fff;font-family:Mont}
+.carta{position:relative;width:1080px;height:1920px;overflow:hidden;
+  background:radial-gradient(60% 30% at 70% 10%,rgba(255,255,255,.07),transparent 70%),radial-gradient(70% 40% at 20% 60%,rgba(255,255,255,.05),transparent 70%),#0b0b0b}
+/* grano */
+.carta::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;mix-blend-mode:screen;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.cuadros{position:absolute;left:0;right:0;height:36px;background:repeating-conic-gradient(#fff 0 25%,#0b0b0b 0 50%) 0 0/36px 36px}
+.cuadros.arr{top:0}.cuadros.abj{bottom:0}
+header{position:relative;display:flex;align-items:center;gap:30px;padding:66px 64px 0}
+.emblema{position:relative;flex:none;width:330px;height:330px}
+.emblema svg{position:absolute;inset:0;width:100%;height:100%}
+.titulo{flex:1;position:relative}
+.titulo .chico{font-family:Bebas;font-size:34px;letter-spacing:.32em;color:#bdbdbd}
+.titulo h1{font-family:Anton;font-size:192px;line-height:.86;letter-spacing:.01em;margin-top:6px}
+.titulo .firma{display:inline-block;font-family:Marker;font-size:58px;line-height:1;transform:rotate(-4deg);margin:2px 0 0 6px;position:relative}
+.titulo .firma::after{content:"";position:absolute;left:-6px;right:-14px;bottom:-12px;height:10px;background:#fff;border-radius:8px;transform:rotate(1.5deg);clip-path:polygon(0 40%,100% 0,98% 100%,2% 70%)}
+.etiqueta{display:inline-block;margin-top:28px;font-family:Bebas;font-size:34px;letter-spacing:.2em;background:#fff;color:#0b0b0b;padding:6px 18px 2px;transform:rotate(-1.5deg)}
+.menu{position:relative;margin-top:34px;padding:0 54px}
+.item{position:relative;display:flex;align-items:center;height:300px;border-top:2px dashed rgba(255,255,255,.28)}
+.item:last-child{height:362px;border-bottom:2px dashed rgba(255,255,255,.28)}
+.item.inv{flex-direction:row-reverse}
+.foto{position:relative;flex:none;width:470px;height:100%;display:grid;place-items:center}
+.foto::before{content:"";position:absolute;width:400px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.2),rgba(255,255,255,0) 68%)}
+.foto img{position:relative;max-width:470px;max-height:250px;transform:rotate(var(--r,-62deg));filter:drop-shadow(0 26px 22px rgba(0,0,0,.75)) contrast(1.05) saturate(1.1)}
+.info{flex:1;position:relative;padding:0 18px}
+.item.inv .info{padding-left:30px}
+.num{position:absolute;top:-26px;right:0;font-family:Anton;font-size:120px;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.16)}
+.item.inv .num{right:auto;left:auto;right:10px}
+.info h2{position:relative;font-family:Anton;font-size:68px;line-height:.95;letter-spacing:.01em;text-transform:uppercase}
+.info h2 small{display:block;font-family:Marker;font-size:30px;text-transform:none;letter-spacing:0;color:#cfcfcf;margin-bottom:6px;transform:rotate(-2deg);transform-origin:left}
+.precio{position:relative;display:inline-block;margin-top:14px;font-family:Anton;font-size:54px;line-height:1;background:#fff;color:#0b0b0b;padding:8px 20px 6px;transform:rotate(-3deg);box-shadow:6px 6px 0 rgba(255,255,255,.22)}
+.precio sup{font-size:.5em;vertical-align:top;margin-right:2px}
+.ing{position:relative;margin-top:16px;font-family:Bebas;font-size:31px;letter-spacing:.06em;line-height:1.18;color:#e6e6e6}
+.ing i{font-style:normal;color:#7a7a7a;padding:0 7px}
+.sello{position:absolute;z-index:2;left:330px;top:18px;width:128px;height:128px;border-radius:50%;background:#fff;color:#0b0b0b;display:grid;place-items:center;text-align:center;font-family:Anton;font-size:24px;line-height:1;transform:rotate(12deg);box-shadow:0 0 0 6px #0b0b0b,0 0 0 9px #fff}
+.sello b{display:block;font-size:52px}
+.pie{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:46px;padding:28px 64px 0}
+.pie h3{font-family:Anton;font-size:52px;line-height:1;letter-spacing:.02em;text-transform:uppercase;display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.pie h3 span{font-family:Marker;font-size:30px;text-transform:none;color:#bdbdbd;transform:rotate(-4deg)}
+.salsas{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.salsa{text-align:center}
+.salsa .bote{width:86px;height:86px;margin:0 auto 10px;border-radius:50%;border:3px solid #fff;display:grid;place-items:center}
+.salsa .bote i{width:56px;height:56px;border-radius:50%;background:var(--c)}
+.salsa p{font-family:Bebas;font-size:30px;letter-spacing:.08em}
+.beb{display:flex;align-items:baseline;gap:12px;font-family:Bebas;font-size:36px;letter-spacing:.06em;padding:3px 0}
+.beb .pts{flex:1;border-bottom:3px dotted rgba(255,255,255,.35);transform:translateY(-8px)}
+.beb b{font-family:Anton;font-weight:400;font-size:34px}
+footer{position:absolute;left:0;right:0;bottom:48px;text-align:center}
+footer p{font-family:Marker;font-size:50px;transform:rotate(-2deg)}
+footer small{display:block;margin-top:6px;font-family:Bebas;font-size:28px;letter-spacing:.4em;color:#9a9a9a}
+</style></head><body><div class="carta">
+<div class="cuadros arr"></div>
+<header>
+  <div class="emblema">
+    <svg viewBox="0 0 330 330">
+      <defs><path id="circ" d="M165 165 m-138 0 a138 138 0 1 1 276 0 a138 138 0 1 1 -276 0"/></defs>
+      <circle cx="165" cy="165" r="160" fill="#fff"/><circle cx="165" cy="165" r="150" fill="#0b0b0b"/>
+            <text font-family="Bebas" font-size="27" letter-spacing="7.4" fill="#fff"><textPath href="#circ" startOffset="0">PERROS GOURMET ★ HECHOS AL MOMENTO ★ </textPath></text>
+      <circle cx="165" cy="165" r="112" fill="#fff"/>
+      <clipPath id="dentro"><circle cx="165" cy="165" r="110"/></clipPath>
+      <g clip-path="url(#dentro)"><g transform="translate(150 182) scale(.86)">
+        <!-- cola de castor -->
+        <g transform="translate(-96 96) rotate(-24)"><ellipse rx="56" ry="26" fill="#0b0b0b"/><path d="M-40 -10 l80 18 M-40 10 l80 -18 M-14 -24 l0 48 M14 -24 l0 48" stroke="#fff" stroke-width="3" opacity=".6"/></g>
+        <!-- cuerpo con camiseta -->
+        <path d="M-82 130 q-2 -78 64 -80 q66 2 72 80z" fill="#0b0b0b"/>
+        <path d="M-40 64 q22 14 44 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+        <!-- cabeza -->
+        <circle cx="-18" cy="-8" r="56" fill="#fff" stroke="#0b0b0b" stroke-width="6"/>
+        <!-- pico de pato largo -->
+        <path d="M20 -22 q56 -10 100 4 q20 8 6 24 q-52 14 -108 8 q-10 -18 2 -36z" fill="#0b0b0b"/>
+        <path d="M30 -14 q44 -6 82 6" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".7"/>
+        <ellipse cx="104" cy="-4" rx="4" ry="2.6" fill="#fff"/>
+        <path d="M24 6 q40 10 84 0" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+        <!-- gafas de sol -->
+        <path d="M-70 -30 h76" stroke="#0b0b0b" stroke-width="6" stroke-linecap="round"/>
+        <path d="M-6 -36 h44 q2 28 -22 28 q-24 0 -22 -28z" fill="#0b0b0b"/>
+        <path d="M2 -30 l12 0" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+        <!-- gorra -->
+        <path d="M-74 -36 q2 -64 58 -64 q54 0 56 58z" fill="#0b0b0b"/>
+        <path d="M28 -46 q44 -10 86 6 q-6 12 -16 12 q-36 -10 -72 -4z" fill="#0b0b0b"/>
+        <path d="M-38 -74 l8 -13 l9 11 l9 -11 l8 13z" fill="#fff"/>
+        <!-- brazo con perro caliente -->
+        <path d="M10 70 q30 -4 52 -26" stroke="#0b0b0b" stroke-width="20" stroke-linecap="round" fill="none"/>
+        <g transform="translate(78 40) rotate(-16)">
+          <rect x="-50" y="-13" width="100" height="28" rx="14" fill="#fff" stroke="#0b0b0b" stroke-width="5"/>
+          <rect x="-56" y="-6" width="112" height="14" rx="7" fill="#0b0b0b"/>
+          <path d="M-40 -4 q7 -8 14 0 t14 0 t14 0 t14 0 t14 0" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+        </g>
+        <circle cx="62" cy="46" r="13" fill="#fff" stroke="#0b0b0b" stroke-width="5"/>
+      </g></g>
+    </svg>
+  </div>
+  <div class="titulo">
+    <p class="chico">LA CARTA</p>
+    <h1>PERRY</h1>
+    <span class="firma">el Ornitorrinco</span><br>
+    <span class="etiqueta">PERROS GOURMET</span>
+  </div>
+</header>
+<section class="menu">
+  <article class="item">
+    <div class="foto"><img src="h10.png" alt="" style="--r:-8deg"></div>
+    <div class="info"><span class="num">01</span><h2><small>el clásico</small>Perry</h2>
+      <span class="precio"><sup>$</sup>10.000</span>
+      <p class="ing">Pan brioche con ajonjolí<i>/</i>Salchicha Zenú<i>/</i>Cebolla blanca<i>/</i>Queso rallado<i>/</i>Papitas ripio</p></div>
+  </article>
+  <article class="item inv">
+    <div class="foto"><img src="h12.png" alt="" style="--r:8deg"></div>
+    <div class="info"><span class="num">02</span><h2><small>con madurito</small>Ornitorrinco</h2>
+      <span class="precio"><sup>$</sup>12.000</span>
+      <p class="ing">Pan brioche<i>/</i>Salchicha Zenú<i>/</i>Cebolla blanca<i>/</i>Queso gratinado<i>/</i>Madurito triturado</p></div>
+  </article>
+  <article class="item">
+    <div class="foto"><img src="h12.png" alt="" style="--r:-8deg;transform:rotate(-8deg) scaleX(-1)"><div class="sello"><div><b>x2</b>SALCHICHA</div></div></div>
+    <div class="info"><span class="num">03</span><h2><small>el de la casa</small>Perry, el<br>Ornitorrinco</h2>
+      <span class="precio"><sup>$</sup>15.000</span>
+      <p class="ing">Pan brioche<i>/</i>Doble salchicha Zenú<i>/</i>Cebolla blanca<i>/</i>Queso gratinado<i>/</i>Madurito triturado</p></div>
+  </article>
+</section>
+<section class="pie">
+  <div><h3>Salsas <span>de la casa</span></h3>
+    <div class="salsas">
+      <div class="salsa"><div class="bote"><i style="--c:#f2f2f2"></i></div><p>Piña</p></div>
+      <div class="salsa"><div class="bote"><i style="--c:#d9d9d9"></i></div><p>Maíz</p></div>
+      <div class="salsa"><div class="bote"><i style="--c:#bdbdbd"></i></div><p>Tártara</p></div>
+      <div class="salsa"><div class="bote"><i style="--c:#9a9a9a"></i></div><p>Rosada</p></div>
+    </div></div>
+  <div><h3>Bebidas <span>bien frías</span></h3>
+    <div class="beb">Coca-Cola<i class="pts"></i><b>$3.000</b></div>
+    <div class="beb">Cola Román<i class="pts"></i><b>$3.000</b></div>
+    <div class="beb">Agua<i class="pts"></i><b>$2.000</b></div>
+    <div class="beb">Agua saborizada<i class="pts"></i><b>$2.000</b></div></div>
+</section>
+<footer><p>¡Sabor que se disfruta!</p><small>PERRY · EL ORNITORRINCO</small></footer>
+<div class="cuadros abj"></div>
+</div></body></html>
