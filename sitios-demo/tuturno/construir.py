@@ -6,17 +6,19 @@ f = (AQUI / "fuente.html").read_text(encoding="utf-8")
 for peso in ("500", "600", "800"):
     datos = base64.b64encode((AQUI / "lib" / f"outfit-latin-{peso}-normal.woff2").read_bytes()).decode()
     f = f.replace("{{F" + peso + "}}", "data:font/woff2;base64," + datos)
+for k, a in (("SERIF", "normal"), ("SERIFI", "italic")):
+    f = f.replace("{{" + k + "}}", "data:font/woff2;base64," + base64.b64encode((AQUI / "lib" / f"instrument-serif-latin-400-{a}.woff2").read_bytes()).decode())
 f = f.replace("{{QRLIB}}", (AQUI / "lib" / "qrcode.js").read_text(encoding="utf-8").replace("</script", "<\\/script"))
-icono = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="28" fill="#e3232e"/>'
+icono = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="28" fill="#111"/>'
          '<g transform="translate(10 18) scale(.5) rotate(-8 100 80)"><path d="M30 34h140a12 12 0 0 1 12 12v20a16 16 0 0 0 0 32v20a12 12 0 0 1-12 12H30a12 12 0 0 1-12-12V98a16 16 0 0 0 0-32V46a12 12 0 0 1 12-12z" fill="#fff"/>'
-         '<path d="M92 82l20 20 42-44" fill="none" stroke="#e3232e" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/></g></svg>')
+         '<path d="M92 82l20 20 42-44" fill="none" stroke="#111" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/></g></svg>')
 f = f.replace("{{ICONO_URL}}", urllib.parse.quote(icono))
 FORMA = "M30 34h140a12 12 0 0 1 12 12v20a16 16 0 0 0 0 32v20a12 12 0 0 1-12 12H30a12 12 0 0 1-12-12V98a16 16 0 0 0 0-32V46a12 12 0 0 1 12-12z"
 ficha = ('<svg viewBox="0 0 200 160" aria-hidden="true"><g transform="rotate(-8 100 80)">'
          f'<path d="{FORMA}" fill="rgba(0,0,0,.2)" transform="translate(10 12)"/><path d="{FORMA}" fill="#fff"/>'
-         '<path d="M92 82l20 20 42-44" fill="none" stroke="#e3232e" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/></g></svg>')
+         '<path d="M92 82l20 20 42-44" fill="none" stroke="#111" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/></g></svg>')
 f = f.replace("{{FICHA_SPLASH}}", ficha)
-for marca in ("{{F", "{{QRLIB", "{{ICONO", "{{FICHA"):
+for marca in ("{{F", "{{QRLIB", "{{ICONO", "{{FICHA", "{{SERIF"):
     assert marca not in f, marca
 (AQUI / "index.html").write_text(f, encoding="utf-8")
 pub = AQUI.parent / "publicar" / "tuturno"
@@ -27,11 +29,18 @@ pub.mkdir(parents=True, exist_ok=True)
 import json
 from PIL import Image
 src = Image.open(AQUI.parent.parent / "descargas" / "tuturno-logo" / "tuturno-icono-app.png").convert("RGBA")
+px = src.load()
+for y in range(src.height):
+    for x in range(src.width):
+        r, g, b, a = px[x, y]
+        if r > g + 40:  # rojo de la marca -> negro, conservando el degradado
+            k = max(0, min(255, int((r - 150) * .35)))
+            px[x, y] = (k, k, k, a)
 for t in (192, 512):
     src.resize((t, t), Image.LANCZOS).save(pub / f"icono-{t}.png")
 (pub / "manifest.webmanifest").write_text(json.dumps({
     "name": "TuTurno", "short_name": "TuTurno", "start_url": "./", "scope": "./", "display": "standalone",
-    "background_color": "#e3232e", "theme_color": "#e3232e", "lang": "es-CO",
+    "background_color": "#0b0b0b", "theme_color": "#0b0b0b", "lang": "es-CO",
     "icons": [{"src": f"icono-{t}.png", "sizes": f"{t}x{t}", "type": "image/png", "purpose": "any maskable"} for t in (192, 512)]
 }, ensure_ascii=False, indent=1), encoding="utf-8")
 version = base64.urlsafe_b64encode(__import__("hashlib").sha256(f.encode()).digest()[:6]).decode()
