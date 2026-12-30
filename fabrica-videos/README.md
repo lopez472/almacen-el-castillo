@@ -21,7 +21,8 @@ encendido. Los videos **quedan pendientes de tu aprobación**; nada se publica s
  │ 4. Guion           gancho 2 s → historia → problema → web → CTA          │
  │ 5. Control         rúbrica 1-10; reescribe hasta 2 veces; si no, otra idea│
  │ 6. Voces           una voz por personaje, con tiempos por palabra        │
- │ 7. Escenas         imagen IA (personaje consistente) → animación IA      │
+ │ 7. Escenas         Claude dibuja y anima cada escena (2D vectorial) y se │
+ │                    graba en video; o, con Replicate, imagen + video IA   │
  │ 8. Montaje         transiciones, subtítulos dinámicos, música, efectos,  │
  │                    tarjeta final, logo, 4K H.264, -14 LUFS              │
  │ 9. Verificación    resolución, duración, audio, video≈audio, sin negro   │
@@ -33,11 +34,11 @@ encendido. Los videos **quedan pendientes de tu aprobación**; nada se publica s
 
 | Pieza | Servicio | ¿Obligatorio? |
 |---|---|---|
-| Ideas, guiones, evaluación, textos para redes | **Claude API** (Anthropic), modelo `claude-opus-5-5` | Sí |
-| Investigación de tendencias | Búsqueda web de Claude (misma cuenta) | Incluido (se puede apagar) |
+| Ideas, guiones, evaluación, textos para redes | **Claude Code con tu suscripción de Claude** (o API key de Anthropic) | Sí |
+| Investigación de tendencias | Búsqueda web de Claude | Incluido (se puede apagar) |
 | Radar viral TikTok + Instagram | **Apify** (datos públicos) + análisis de Claude | Recomendado |
-| Imágenes de escenas y personajes | **Replicate** · `flux-1.1-pro` y `flux-kontext-pro` | Sí |
-| Animación de escenas | **Replicate** · `kling-v2.1` (imagen → video) | Sí en modo `video` |
+| Personajes y escenas animadas (modo `vectorial`, predeterminado) | **Claude** dibuja en SVG y anima con CSS; Chromium graba cada cuadro | Incluido |
+| Escenas estilo 3D (modos `video` / `imagen`) | Replicate · `flux` + `kling` | Opcional |
 | Voces en español latino | Microsoft Edge TTS (gratis, voces es-CO/es-MX) | Incluido |
 | Voces premium | ElevenLabs | Opcional |
 | Edición y montaje | ffmpeg + libass (en el runner de GitHub), exporta en **4K** | Incluido |
@@ -59,15 +60,30 @@ Las tareas programadas de GitHub **solo corren desde la rama principal** (`main`
 Une la rama `claude/ai-video-factory-automation-10ybon` a `main` (Pull request → Merge).
 La tienda en Netlify no se reconstruye por estos cambios (ver `netlify.toml`).
 
-### Paso 2 · Cuenta de Anthropic (Claude) → `ANTHROPIC_API_KEY`
-1. Entra a **console.anthropic.com** y crea una cuenta.
-2. *Settings → Billing*: agrega una tarjeta y compra créditos (empieza con 10–20 USD).
-3. *Settings → API Keys → Create Key*. Copia la clave (empieza por `sk-ant-`).
+### Paso 2 · Clave de tu suscripción de Claude → `CLAUDE_CODE_OAUTH_TOKEN`
+La fábrica usa **Claude Code con tu propia suscripción** (Pro o Max): no necesitas la API ni
+Replicate. Necesitas un computador una sola vez:
+1. Instala Claude Code:
+   - **Mac / Linux:** abre la Terminal y pega `curl -fsSL https://claude.ai/install.sh | bash`
+   - **Windows:** instala Node.js 22 (nodejs.org) y en PowerShell pega
+     `npm install -g @anthropic-ai/claude-code`
+2. En esa misma terminal escribe `claude setup-token`. Se abre el navegador: entra con tu
+   cuenta de Claude y autoriza.
+3. La terminal muestra una clave larga (dura **1 año**). Cópiala: es tu `CLAUDE_CODE_OAUTH_TOKEN`.
 
-### Paso 3 · Cuenta de Replicate → `REPLICATE_API_TOKEN`
-1. Entra a **replicate.com** e inicia sesión con tu GitHub.
-2. *Account → Billing*: agrega una tarjeta (Replicate cobra por uso).
-3. *Account → API tokens → Create token*. Copia el token (empieza por `r8_`).
+Notas:
+- **No** guardes también `ANTHROPIC_API_KEY`, o Claude Code usará la API en lugar de tu suscripción.
+- Cada video usa unas 15–20 respuestas de Claude (las escenas animadas son las más largas).
+  Con el plan **Pro** puedes llegar al límite de uso; el plan **Max** da más margen. Si se
+  alcanza el límite, la fábrica espera y reintenta; si no alcanza, el video queda como fallido
+  y te llega el aviso.
+- Anthropic indica que esta clave es para uso personal de tu suscripción con Claude Code; es
+  tu fábrica y tu cuenta, no la compartas con otras personas.
+
+### Paso 3 · (Opcional) Estilo 3D con Replicate → `REPLICATE_API_TOKEN`
+Solo si quieres escenas estilo 3D con IA de imagen/video (`modo_animacion: video`):
+1. Entra a **replicate.com** con tu GitHub, agrega una tarjeta (cobra por uso).
+2. *Account → API tokens → Create token* (empieza por `r8_`).
 
 ### Paso 4 · Apify para el radar viral → `APIFY_TOKEN` (recomendado)
 TikTok e Instagram no tienen una API pública para buscar videos de otras cuentas por número de
@@ -93,8 +109,9 @@ En el repositorio: **Settings → Secrets and variables → Actions → New repo
 
 | Secret | Valor |
 |---|---|
-| `ANTHROPIC_API_KEY` | clave de Anthropic |
-| `REPLICATE_API_TOKEN` | token de Replicate |
+| `CLAUDE_CODE_OAUTH_TOKEN` | clave de `claude setup-token` (**obligatoria**) |
+| `REPLICATE_API_TOKEN` | solo para el estilo 3D (opcional) |
+| `ANTHROPIC_API_KEY` | solo si prefieres la API en lugar de tu suscripción (opcional) |
 | `APIFY_TOKEN` | token de Apify (radar viral) |
 | `TELEGRAM_BOT_TOKEN` | token de @BotFather (opcional) |
 | `TELEGRAM_CHAT_ID` | tu chat id (opcional) |
@@ -116,7 +133,7 @@ El panel queda en `https://lopez472.github.io/almacen-el-castillo/`.
 
 ### Paso 8 · Primera prueba
 **Actions → "Fábrica de videos IA" → Run workflow**. Para gastar poco en la primera prueba
-elige `modo_animacion = imagen`. Tarda ~5–10 min en modo imagen y ~15–30 min en modo video.
+deja todo como está (modo `vectorial`). Tarda unos 15–30 min.
 
 ### Opcional · Voces premium con ElevenLabs
 1. Crea cuenta en **elevenlabs.io** (plan Starter o Creator).
@@ -204,8 +221,9 @@ queda en `Falló la producción` con el error y te llega un aviso.
 El registro de cada video guarda los tokens de Claude y el número de generaciones en Replicate
 para que veas el gasto real. Referencias aproximadas:
 
-- **Claude** (`claude-opus-5-5`, 4 USD / 20 USD por millón de tokens de entrada/salida): unos
-  0,4–0,9 USD por video (ideas + evaluación + guion + reescrituras + búsqueda web).
+- **Claude con tu suscripción** (modo predeterminado): sin costo adicional a tu plan; consume
+  tu límite de uso. Con API key: unos 0,5–1,5 USD por video.
+- **Modo vectorial**: no usa Replicate; 0 USD extra.
 - **Replicate** – revisa el precio en la página de cada modelo. Por video: 5–8 imágenes y, en
   modo `video`, 5–8 clips de 5 s. El modo `video` es la parte más cara (de varios dólares por
   video según el modelo); el modo `imagen` cuesta centavos.
@@ -249,6 +267,12 @@ Las pruebas usan dobles locales (en `tests/`) solo para reemplazar las llamadas 
 montaje, subtítulos, verificación, registro y panel se ejecutan de verdad.
 
 ### Limitaciones conocidas
+- Modo vectorial: la calidad de cada escena depende del dibujo que haga Claude; si una escena
+  sale vacía o falla 3 veces, se reemplaza por una tarjeta animada con su texto y queda el
+  aviso en el registro. Los personajes del elenco se diseñan una vez
+  (`datos/personajes/*.svg`); borra uno para que Claude lo rediseñe.
+- No se ha confirmado que la búsqueda web de Claude Code funcione con suscripción; si no
+  funciona, el video se produce igual sin esa investigación (el radar de Apify sí funciona).
 - Los campos de los actores de Apify no se pudieron comprobar en vivo durante el desarrollo;
   el sistema reconoce varios nombres posibles y, si un actor cambia, registra en el log los
   campos que recibió. La entrada de cada actor se puede ajustar en `marca.yaml` sin tocar código.

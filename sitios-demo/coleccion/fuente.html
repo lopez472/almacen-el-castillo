@@ -1,0 +1,1736 @@
+<title>Alma Urbana · Colección Calle</title>
+<meta name="description" content="Alma Urbana · Colección Calle: chaquetas, buzos, pantalones, tenis y accesorios urbanos. Envíos a toda Colombia, pago contraentrega y pedido por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style id="estilo">
+:root{--negro:#0b0b0b;--blanco:#fff;--gris:#f2f2f2;--gris2:#e6e6e6;--linea:#e1e1e1;--suave:#6b6b6b;--titulo:Anton,"Arial Narrow",Impact,sans-serif;--texto:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mano:Caveat,"Comic Sans MS",cursive;--curva:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--blanco);color:var(--negro);font:16px/1.5 var(--texto);overflow-x:hidden}
+body.trabado{overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+img,svg{max-width:100%}
+:focus-visible{outline:2px solid #111;outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;background:var(--negro);color:#fff;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:13px;padding:16px 24px;text-decoration:none;transition:transform .3s var(--curva),background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.97)}
+.btn.blanco{background:#fff;color:var(--negro)}
+.btn.borde{background:transparent;color:var(--negro);box-shadow:inset 0 0 0 1.5px var(--negro)}
+.btn.ancho{width:100%}
+.btn .fl{transition:transform .3s var(--curva)}
+.btn:hover .fl{transform:translateX(4px)}
+.eti{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.envoltura{width:min(1320px,100% - 32px);margin-inline:auto}
+
+/* cursor */
+#cursor{position:fixed;left:0;top:0;z-index:200;pointer-events:none;width:0;height:0;mix-blend-mode:difference}
+#cursor i{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:#fff;transition:width .35s var(--curva),height .35s var(--curva),left .35s var(--curva),top .35s var(--curva)}
+#cursor span{position:absolute;left:0;top:0;transform:translate(-50%,-50%);color:#000;font:800 11px/1 var(--texto);letter-spacing:.14em;text-transform:uppercase;opacity:0;transition:opacity .2s;white-space:nowrap}
+#cursor.grande i{width:86px;height:86px;left:-43px;top:-43px}
+#cursor.grande span{opacity:1}
+#cursor.link i{width:36px;height:36px;left:-18px;top:-18px;background:transparent;box-shadow:inset 0 0 0 1.5px #fff}
+@media (pointer:fine){body.con-cursor,body.con-cursor a,body.con-cursor button{cursor:none}}
+
+/* cabecera */
+.cab{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;gap:20px;padding:16px clamp(16px,3vw,40px);color:#fff;transition:background .4s,color .4s,box-shadow .4s}
+.cab.claro{background:rgba(255,255,255,.92);color:var(--negro);box-shadow:0 1px 0 var(--linea);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 22px/1 var(--titulo);letter-spacing:.04em}
+.logo svg{width:28px;height:28px}
+.menu{display:flex;gap:26px;margin-inline:auto;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.menu a{text-decoration:none;position:relative;padding:4px 0}
+.menu a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s var(--curva)}
+.menu a:hover::after{transform:scaleX(1);transform-origin:left}
+.icono{position:relative;display:grid;place-items:center;width:44px;height:44px;border:0;background:transparent;border-radius:50%}
+.icono svg{width:22px;height:22px}
+.cuenta{position:absolute;top:4px;right:2px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#fff;color:#000;font-size:11px;font-weight:800;display:grid;place-items:center;transition:transform .3s}
+.cab.claro .cuenta{background:var(--negro);color:#fff}
+.cuenta.salto{animation:salto .6s var(--curva)}
+@keyframes salto{30%{transform:scale(1.6)}60%{transform:scale(.85)}}
+.franja{position:fixed;inset:auto 0 0;z-index:39;display:none}
+
+/* intro */
+#intro{position:relative;height:190vh;height:190svh;background:#0a0a0a}
+.intro-in{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;touch-action:pan-y}
+#escena,#velo{position:absolute;inset:0;width:100%;height:100%;display:block}
+#escena{transform-origin:50% 60%}
+.intro-logo{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;color:#fff;pointer-events:none;text-align:center;padding:0 16px}
+.intro-logo svg{width:clamp(110px,16vw,190px);height:auto;filter:drop-shadow(0 10px 30px rgba(0,0,0,.6))}
+.intro-logo h1{margin:0;font:400 clamp(44px,9vw,128px)/.9 var(--titulo);letter-spacing:.02em}
+.intro-logo h1 span{display:inline-block;transform:translateY(110%);opacity:0;animation:sube .9s var(--curva) forwards}
+@keyframes sube{to{transform:none;opacity:1}}
+.pista{font:600 clamp(22px,3vw,30px)/1 var(--mano);transform:rotate(-7deg);margin-top:10px;opacity:0;animation:aparece 1s 1.2s forwards}
+@keyframes aparece{to{opacity:.95}}
+.intro-pie{position:absolute;left:0;right:0;bottom:max(22px,env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:end;padding:0 clamp(16px,3vw,40px);color:#fff;pointer-events:none}
+.intro-pie .eti{opacity:.8}
+.baja{display:flex;flex-direction:column;align-items:center;gap:8px}
+.baja i{width:1.5px;height:44px;background:linear-gradient(#fff 50%,rgba(255,255,255,.2) 50%);background-size:100% 200%;animation:linea 1.6s infinite}
+@keyframes linea{from{background-position:0 100%}to{background-position:0 -100%}}
+
+/* secciones */
+.hoja{position:relative;z-index:2;background:#fff;margin-top:-34vh;border-radius:28px 28px 0 0;box-shadow:0 -30px 60px rgba(0,0,0,.35)}
+.seccion{padding:clamp(64px,9vw,120px) 0}
+.cabeza{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:clamp(24px,4vw,48px)}
+.gigante{margin:0;font:400 clamp(54px,10vw,150px)/.86 var(--titulo);letter-spacing:-.005em;text-transform:uppercase}
+.gigante .l{display:inline-block;overflow:hidden;vertical-align:bottom;padding-top:.16em;margin-top:-.16em}
+.gigante .l>span{display:inline-block;transform:translateY(105%);transition:transform .9s var(--curva)}
+.vis .gigante .l>span,.gigante.vis .l>span{transform:none}
+.sub{margin:8px 0 0;color:var(--suave);max-width:420px}
+.rev{opacity:0;transform:translateY(36px);transition:opacity .9s var(--curva),transform .9s var(--curva)}
+.rev.vis{opacity:1;transform:none}
+
+/* perchero */
+#perchero{padding-top:clamp(56px,8vw,96px)}
+.rack{position:relative;height:clamp(430px,64vh,640px);overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.rack.arrastrando{cursor:grabbing}
+.barra{position:absolute;left:-2%;right:-2%;top:34px;height:7px;border-radius:4px;background:linear-gradient(#d9d9d9,#7a7a7a 60%,#4a4a4a);box-shadow:0 6px 14px rgba(0,0,0,.18)}
+.soporte{position:absolute;top:0;width:7px;height:42px;background:linear-gradient(90deg,#999,#555);border-radius:3px}
+.riel{position:absolute;top:14px;left:0;display:flex;gap:clamp(6px,1.4vw,22px);padding:0 max(16px,5vw);will-change:transform}
+.colg{flex:none;width:clamp(150px,19vw,250px);border:0;background:none;padding:0;transform-origin:50% 22px;display:block;text-align:center}
+.colg .gancho{display:block;width:46%;margin:0 auto;position:relative;z-index:2}
+.colg .gancho svg{display:block;width:100%;height:auto}
+.colg .ropa{display:block;margin-top:-14px;filter:drop-shadow(0 18px 18px rgba(0,0,0,.16));transition:transform .5s var(--curva)}
+.colg .ropa svg{display:block;width:100%;height:auto}
+.colg .etq{display:block;margin-top:10px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:0;transform:translateY(8px);transition:.35s var(--curva)}
+.colg .etq b{display:block;font-weight:500;letter-spacing:.04em;color:var(--suave);text-transform:none;margin-top:2px}
+.colg:hover .etq,.colg:focus-visible .etq{opacity:1;transform:none}
+.colg:hover .ropa{transform:translateY(-6px) scale(1.03)}
+@media (hover:none){.colg .etq{opacity:1;transform:none}}
+.rack-pie{display:flex;align-items:center;gap:18px;margin-top:8px}
+.progreso{flex:1;height:2px;background:var(--gris2);position:relative;overflow:hidden}
+.progreso i{position:absolute;left:0;top:0;bottom:0;width:30%;background:var(--negro);transition:width .1s}
+.flechas{display:flex;gap:8px}
+.flecha{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--negro);background:#fff;display:grid;place-items:center;transition:background .2s,color .2s}
+.flecha:hover{background:var(--negro);color:#fff}
+.flecha svg{width:18px;height:18px}
+.ayuda{font:600 22px/1 var(--mano);color:var(--suave);transform:rotate(-3deg)}
+
+/* cinta */
+.cinta{background:var(--negro);color:#fff;overflow:hidden;padding:18px 0;white-space:nowrap}
+.cinta-in{display:inline-flex;gap:40px;font:400 clamp(28px,4vw,52px)/1 var(--titulo);letter-spacing:.02em;text-transform:uppercase;will-change:transform}
+.cinta-in span{display:inline-flex;align-items:center;gap:40px}
+.cinta-in svg{width:.7em;height:.7em}
+
+/* el look */
+.look{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:center}
+.look-esc{position:relative;aspect-ratio:4/4.4;background:var(--gris);overflow:hidden}
+.look-esc::before{content:"EL LOOK";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-8deg);font:400 clamp(90px,17vw,250px)/1 var(--titulo);color:transparent;-webkit-text-stroke:1.5px rgba(0,0,0,.12);white-space:nowrap;pointer-events:none}
+.pieza{position:absolute;transition:transform .25s linear}
+.pieza .flota{display:block;animation:flota 6s ease-in-out infinite;filter:drop-shadow(0 22px 20px rgba(0,0,0,.18))}
+.pieza svg{display:block;width:100%;height:auto}
+@keyframes flota{50%{transform:translateY(-10px) rotate(1.2deg)}}
+.punto{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:0;background:#fff;color:#000;font-weight:800;font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,.2);z-index:3;display:grid;place-items:center;transition:background .2s,color .2s}
+.punto::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:1.5px solid #fff;animation:pulso 2s infinite}
+.punto.activo,.punto:hover{background:#000;color:#fff}
+@keyframes pulso{from{transform:scale(.8);opacity:1}to{transform:scale(1.6);opacity:0}}
+.pop{position:absolute;z-index:4;width:210px;background:#fff;padding:14px;box-shadow:0 18px 40px rgba(0,0,0,.18);font-size:14px;transform:translate(-50%,calc(-100% - 26px));animation:pop .35s var(--curva)}
+@keyframes pop{from{opacity:0;transform:translate(-50%,calc(-100% - 10px))}}
+.pop.abajo{transform:translate(-50%,26px);animation:pop3 .35s var(--curva)}
+@keyframes pop3{from{opacity:0;transform:translate(-50%,10px)}}
+.pop b{display:block}
+.pop button{margin-top:10px;width:100%;border:0;background:#000;color:#fff;font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:10px}
+.lista{list-style:none;margin:0 0 22px;padding:0;border-top:1px solid var(--linea)}
+.lista li{display:grid;grid-template-columns:22px 64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--linea);transition:background .3s}
+.lista li.luz{background:var(--gris)}
+.lista input{width:18px;height:18px;accent-color:#000}
+.mini{width:64px;height:64px;background:var(--gris);display:grid;place-items:center;padding:6px}
+.mini svg{width:100%;height:100%}
+.lista .n{font-weight:700;font-size:14px}
+.lista .n small{display:block;font-weight:500;color:var(--suave)}
+.total-look{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px;font-weight:700}
+.total-look b{font:400 34px/1 var(--titulo)}
+
+/* confianza */
+.confianza{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+.confianza div{padding:28px 22px;border-right:1px solid var(--linea)}
+.confianza div:last-child{border-right:0}
+.confianza svg{width:30px;height:30px;margin-bottom:14px}
+.confianza h3{margin:0 0 4px;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.confianza p{margin:0;color:var(--suave);font-size:14px}
+
+/* colección */
+.filtros{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--negro);background:#fff;padding:9px 16px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;transition:background .2s,color .2s}
+.chip.activo,.chip:hover{background:var(--negro);color:#fff}
+.rejilla{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,24px) clamp(10px,1.6vw,20px)}
+.card-img{position:relative;aspect-ratio:4/5;background:var(--gris);display:grid;place-items:center;overflow:hidden}
+.card-svg{width:72%;transition:transform .7s var(--curva);transform-origin:50% 0}
+.card-svg svg{display:block;width:100%;height:auto;filter:drop-shadow(0 16px 16px rgba(0,0,0,.14))}
+.card-img:hover .card-svg{transform:scale(1.07) rotate(-2deg)}
+.badge{position:absolute;top:12px;left:12px;background:#000;color:#fff;font-size:10px;font-weight:800;letter-spacing:.14em;padding:5px 8px;text-transform:uppercase;z-index:2}
+.badge.blanca{background:#fff;color:#000}
+.rapido{position:absolute;left:10px;right:10px;bottom:10px;z-index:2;border:0;background:#fff;color:#000;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:13px;transform:translateY(calc(100% + 14px));transition:transform .45s var(--curva)}
+.card-img:hover .rapido,.card-img:focus-within .rapido{transform:none}
+@media (hover:none){.rapido{transform:none;left:auto;width:44px;height:44px;padding:0;font-size:22px;line-height:1}.rapido .txt{display:none}}
+@media (hover:hover){.rapido .mas{display:none}}
+.card-tallas{position:absolute;left:10px;right:10px;bottom:10px;z-index:3;background:#fff;padding:10px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;animation:pop2 .3s var(--curva)}
+@keyframes pop2{from{opacity:0;transform:translateY(10px)}}
+.card-tallas small{width:100%;text-align:center;font-weight:700;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.card-tallas button{min-width:38px;height:36px;border:1.5px solid #000;background:#fff;font-weight:700;font-size:13px}
+.card-tallas button:hover{background:#000;color:#fff}
+.card-info{padding:12px 2px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}
+.card-info h3{margin:0;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.card-info .pr{font-weight:700;font-size:14px;text-align:right}
+.card-info .pr s{display:block;color:var(--suave);font-weight:500;font-size:12px}
+.dots{display:flex;gap:6px;margin-top:6px;grid-column:1/-1}
+.dot{width:18px;height:18px;border-radius:50%;border:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25);outline-offset:2px;padding:0}
+.dot.activo{outline:1.5px solid #000}
+
+/* club */
+.club{background:var(--negro);color:#fff;position:relative;overflow:hidden}
+.club-in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:30px;align-items:center}
+.club form{display:flex;border-bottom:1.5px solid #fff}
+.club input{flex:1;border:0;background:transparent;color:#fff;padding:16px 0;font-size:16px;outline:none}
+.club input::placeholder{color:#9a9a9a}
+.club form button{border:0;background:none;color:#fff;font-weight:800;letter-spacing:.14em;font-size:12px;text-transform:uppercase}
+.codigo{margin-top:16px;font:400 40px/1 var(--titulo);letter-spacing:.1em;animation:pop2 .5s var(--curva)}
+
+/* pie */
+.pie{padding:56px 0 110px;font-size:14px}
+.pie-grid{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:30px}
+.pie h4{margin:0 0 12px;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.pie ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;color:var(--suave)}
+.pie a{text-decoration:none}
+.pie a:hover{text-decoration:underline}
+.legal{margin-top:40px;padding-top:20px;border-top:1px solid var(--linea);display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--suave);font-size:12px}
+.marca-pie{font:400 clamp(60px,14vw,200px)/.8 var(--titulo);letter-spacing:-.01em;margin:40px 0 0;white-space:nowrap;overflow:hidden}
+
+/* whatsapp */
+.wa{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:35;display:flex;align-items:center;gap:8px;background:#000;color:#fff;text-decoration:none;font-weight:800;font-size:13px;letter-spacing:.06em;padding:13px 18px;border-radius:999px;box-shadow:0 10px 26px rgba(0,0,0,.3);transition:transform .3s var(--curva)}
+.wa:hover{transform:translateY(-3px)}
+.wa svg{width:20px;height:20px}
+
+/* ficha */
+.ficha{position:fixed;inset:0;z-index:60;background:#fff;overflow-y:auto;overscroll-behavior:contain;transform:translateY(100%);transition:transform .7s var(--curva)}
+.ficha.abierta{transform:none}
+.f-top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:16px;padding:14px clamp(16px,3vw,40px);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--linea)}
+.volver{border:0;background:none;font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:8px;padding:8px 0}
+.migas{color:var(--suave);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.f-top .icono{margin-left:auto;color:#000}
+.f-top .cuenta{background:#000;color:#fff}
+.f-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:clamp(16px,3vw,48px);padding:clamp(20px,3vw,40px) clamp(16px,3vw,40px)}
+.f-nombre-m{display:none}
+.f-nombre{margin:0 0 8px;font:400 clamp(40px,4.6vw,72px)/.9 var(--titulo);text-transform:uppercase}
+.f-ref{color:var(--suave);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 22px}
+.acordeon details{border-top:1px solid var(--linea)}
+.acordeon details:last-child{border-bottom:1px solid var(--linea)}
+.acordeon summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:16px 0;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.acordeon summary::-webkit-details-marker{display:none}
+.acordeon summary::after{content:"+";font-size:20px;font-weight:400;transition:transform .3s}
+.acordeon details[open] summary::after{transform:rotate(45deg)}
+.acordeon .cont{padding:0 0 18px;color:#333;font-size:14px}
+.acordeon ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.tabla{width:100%;border-collapse:collapse;font-size:13px}
+.tabla th,.tabla td{border-bottom:1px solid var(--linea);padding:7px 4px;text-align:center}
+.f-esc{position:relative;background:var(--gris);aspect-ratio:4/4.6;display:grid;place-items:center;overflow:hidden;align-self:start;position:sticky;top:80px}
+.f-esc .grande{width:74%;transition:opacity .4s,transform .6s var(--curva)}
+.f-esc .grande svg{display:block;width:100%;height:auto;filter:drop-shadow(0 26px 26px rgba(0,0,0,.18))}
+.f-esc .grande.cambia{opacity:0;transform:scale(.94) rotate(-3deg)}
+.lupa{position:absolute;width:190px;height:190px;border-radius:50%;overflow:hidden;pointer-events:none;box-shadow:0 0 0 2px #fff,0 18px 40px rgba(0,0,0,.28);background:var(--gris);opacity:0;transform:scale(.6);transition:opacity .25s,transform .25s var(--curva)}
+.lupa.vis{opacity:1;transform:none}
+.lupa div{position:absolute;left:0;top:0;transform-origin:0 0}
+.lupa svg{display:block;width:100%;height:auto}
+.f-esc .nota{position:absolute;left:14px;bottom:12px;font:600 20px/1 var(--mano);color:var(--suave)}
+.precio-f{font:400 40px/1 var(--titulo);margin:0 0 4px}
+.precio-f s{font:500 16px var(--texto);color:var(--suave);margin-left:8px}
+.ahorro{display:inline-block;background:#000;color:#fff;font-size:11px;font-weight:800;letter-spacing:.12em;padding:4px 8px;margin-bottom:18px}
+.campo{margin:22px 0 0}
+.campo-t{display:flex;justify-content:space-between;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+.campo-t span{font-weight:500;letter-spacing:.04em;text-transform:none;color:var(--suave)}
+.colores{display:flex;gap:10px;flex-wrap:wrap}
+.colores button{width:42px;height:42px;border-radius:50%;border:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2);outline-offset:3px;padding:0}
+.colores button.activo{outline:2px solid #000}
+.tallas{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px}
+.tallas button{height:46px;border:1.5px solid var(--linea);background:#fff;font-weight:700;transition:border-color .2s,background .2s,color .2s}
+.tallas button:hover{border-color:#000}
+.tallas button.activo{background:#000;color:#fff;border-color:#000}
+.tallas.sacude{animation:sacude .45s}
+@keyframes sacude{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.cant{display:flex;align-items:center;border:1.5px solid var(--linea);width:max-content}
+.cant button{width:44px;height:44px;border:0;background:#fff;font-size:18px}
+.cant span{min-width:36px;text-align:center;font-weight:700}
+.acciones{display:grid;gap:10px;margin-top:22px}
+.garantias{display:grid;gap:8px;margin-top:18px;font-size:13px;color:#333}
+.garantias div{display:flex;gap:10px;align-items:center}
+.garantias svg{width:18px;height:18px;flex:none}
+.cerca{position:relative;height:360vh;background:#0b0b0b;color:#fff}
+.cerca-in{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid}
+.cerca-tit{position:absolute;left:clamp(16px,3vw,40px);top:clamp(70px,10vh,110px);z-index:3;margin:0;font:400 clamp(44px,8vw,110px)/.86 var(--titulo);text-transform:uppercase;transition:opacity .5s}
+.cerca-esc{position:absolute;inset:0;overflow:hidden}
+.cerca-svg{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.cerca-svg svg{display:block;width:100%;height:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
+.cerca-dato{position:absolute;left:clamp(16px,3vw,40px);bottom:clamp(28px,6vh,60px);z-index:3;max-width:min(420px,80vw)}
+.cerca-dato .num{font:400 20px/1 var(--titulo);opacity:.6}
+.cerca-dato p{margin:6px 0 0;font:400 clamp(28px,4vw,46px)/1 var(--titulo);text-transform:uppercase;transition:opacity .35s,transform .45s var(--curva)}
+.cerca-dato p.fuera{opacity:0;transform:translateY(16px)}
+.cerca-barra{position:absolute;right:clamp(16px,3vw,40px);top:50%;transform:translateY(-50%);z-index:3;display:grid;gap:10px}
+.cerca-barra i{width:3px;height:36px;background:rgba(255,255,255,.25);transition:background .3s}
+.cerca-barra i.activo{background:#fff}
+.mira{position:absolute;z-index:2;width:70px;height:70px;margin:-35px 0 0 -35px;border:1.5px solid rgba(255,255,255,.85);border-radius:50%;left:50%;top:50%;opacity:0;transition:opacity .4s}
+.mira.vis{opacity:1}
+.mira::before,.mira::after{content:"";position:absolute;background:#fff;left:50%;top:50%}
+.mira::before{width:12px;height:1.5px;margin:-.75px 0 0 -6px}
+.mira::after{width:1.5px;height:12px;margin:-6px 0 0 -.75px}
+.f-mas{padding:clamp(48px,7vw,90px) clamp(16px,3vw,40px)}
+.f-mas h3{margin:0 0 20px;font:400 clamp(36px,5vw,64px)/.9 var(--titulo);text-transform:uppercase}
+
+/* bolsa */
+.velo{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.45);opacity:0;transition:opacity .4s}
+.velo.vis{opacity:1}
+.bolsa{position:fixed;top:0;right:0;bottom:0;z-index:71;width:min(440px,100%);background:#fff;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .55s var(--curva)}
+.bolsa.abierta{transform:none}
+.b-cab{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--linea)}
+.b-cab h2{margin:0;font:400 30px/1 var(--titulo);text-transform:uppercase}
+.x{width:44px;height:44px;border:0;background:none;font-size:26px;line-height:1}
+.envio{padding:14px 22px;border-bottom:1px solid var(--linea);font-size:13px}
+.envio .barra-e{height:4px;background:var(--gris2);margin-top:8px;overflow:hidden}
+.envio .barra-e i{display:block;height:100%;background:#000;transition:width .6s var(--curva)}
+.b-lista{flex:1;overflow:auto;padding:6px 22px}
+.b-item{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--linea);animation:pop2 .4s var(--curva)}
+.b-item .mini{width:84px;height:100px}
+.b-item h4{margin:0;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.b-item .op{color:var(--suave);font-size:13px;margin:2px 0 8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.b-item select{border:1px solid var(--linea);background:#fff;padding:4px 6px;font-size:13px}
+.b-fila{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.b-item .cant button{width:34px;height:34px}
+.quitar{border:0;background:none;color:var(--suave);font-size:12px;text-decoration:underline;padding:4px}
+.vacia{text-align:center;padding:60px 10px;color:var(--suave)}
+.vacia b{display:block;font:400 34px/1 var(--titulo);color:#000;text-transform:uppercase;margin-bottom:8px}
+.b-pie{padding:18px 22px calc(18px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--linea);display:grid;gap:8px}
+.b-pie .fila{display:flex;justify-content:space-between;font-size:14px}
+.b-pie .fila.t{font-weight:800;font-size:16px}
+.b-pie small{color:var(--suave);text-align:center}
+
+/* volador y aviso */
+.volador{position:fixed;z-index:120;pointer-events:none;left:0;top:0}
+.volador svg{display:block;width:100%;height:auto}
+.aviso{position:fixed;left:50%;bottom:90px;z-index:130;transform:translate(-50%,20px);background:#000;color:#fff;padding:13px 20px;font-size:14px;font-weight:600;opacity:0;transition:.4s var(--curva);pointer-events:none;max-width:calc(100% - 32px);text-align:center}
+.aviso.vis{opacity:1;transform:translate(-50%,0)}
+
+body.capa #asis-boton,body.capa .wa{opacity:0;pointer-events:none}
+body.en-intro #asis-boton{opacity:0;pointer-events:none}
+#asis-boton{transition:opacity .3s}
+
+@media (max-width:1024px){
+  .rejilla{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .f-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .f-esc{grid-column:1/-1;position:relative;top:0;aspect-ratio:4/3.6}
+  .f-info{order:2}.f-compra{order:3}
+}
+@media (max-width:820px){
+  .menu{display:none}
+  .cab{justify-content:space-between}
+  .look{grid-template-columns:1fr}
+  .confianza{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .confianza div:nth-child(2){border-right:0}
+  .confianza div:nth-child(-n+2){border-bottom:1px solid var(--linea)}
+  .rejilla{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .club-in{grid-template-columns:1fr}
+  .pie-grid{grid-template-columns:1fr 1fr}
+  .pie-grid>div:first-child{grid-column:1/-1}
+  .f-grid{grid-template-columns:1fr}
+  .f-esc{aspect-ratio:1/1.05}
+  .f-compra{order:2}.f-info{order:3}
+  .f-nombre-m{display:block;font-size:44px;margin-bottom:12px}
+  .f-info .f-nombre{display:none}
+  .lupa{display:none}
+  .wa .txt{display:none}
+  .wa{padding:14px}
+  .rack{height:clamp(400px,58vh,520px)}
+  .colg{width:clamp(150px,44vw,210px)}
+  .hoja{margin-top:-26vh;border-radius:22px 22px 0 0}
+  .confianza div{padding:22px 14px}
+  .cerca-tit{top:auto;bottom:50%;transform:translateY(-120%)}
+}
+@media (max-width:600px){.intro-pie{justify-content:center}.intro-pie>.eti:not(.baja){display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.logo img,.marca-ico img{width:auto;height:30px;display:block}
+.marca-ico{display:inline-flex}
+.marca-grande{display:block}
+.marca-grande svg{width:clamp(110px,16vw,190px);height:auto;filter:drop-shadow(0 10px 30px rgba(0,0,0,.6))}
+.marca-grande img{display:block;max-width:clamp(140px,24vw,280px);max-height:clamp(90px,16vw,190px);width:auto;height:auto;filter:drop-shadow(0 10px 30px rgba(0,0,0,.6))}
+.fondo{position:absolute;inset:0;transform-origin:50% 60%}
+.medio{position:absolute;inset:0}
+.medio img,.medio video{width:100%;height:100%;object-fit:cover;display:block;animation:acerca 24s ease-in-out infinite alternate}
+@keyframes acerca{to{transform:scale(1.08)}}
+.oscuro{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+.foto{display:block;width:100%;height:auto;aspect-ratio:200/240;object-fit:contain;-webkit-user-drag:none;user-select:none}
+.mini .foto,.a-mini .foto{width:auto;height:100%}
+.pie-admin{background:none;border:0;padding:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit}
+
+/* panel admin */
+.admin{position:fixed;inset:0;z-index:90;background:#f3f3f3;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .6s var(--curva)}
+.admin.abierta{transform:none}
+body.en-admin #cursor{display:none}
+body.en-admin.con-cursor .admin,body.en-admin.con-cursor .admin *{cursor:auto}
+body.en-admin.con-cursor .admin button,body.en-admin.con-cursor .admin label.a-btn{cursor:pointer}
+.a-top{display:flex;align-items:center;gap:14px;padding:12px clamp(16px,3vw,32px);background:#0b0b0b;color:#fff}
+.a-top h2{margin:0;font:400 24px/1 var(--titulo);letter-spacing:.04em;text-transform:uppercase}
+.a-estado{margin-left:auto;font-size:12px;opacity:.8;white-space:nowrap}
+.a-top .x{color:#fff}
+.a-cuerpo{flex:1;display:grid;grid-template-columns:220px minmax(0,1fr);min-height:0}
+.a-tabs{background:#fff;border-right:1px solid var(--linea);padding:14px 10px;display:flex;flex-direction:column;gap:4px;overflow:auto}
+.a-tabs button{border:0;background:none;text-align:left;padding:12px 14px;font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.a-tabs button:hover{background:var(--gris)}
+.a-tabs button.activo{background:#000;color:#fff}
+.a-cont{overflow:auto;padding:clamp(14px,3vw,34px);-webkit-overflow-scrolling:touch}
+.a-caja{background:#fff;border:1px solid var(--linea);padding:clamp(16px,2.4vw,24px);margin:0 0 16px;max-width:920px}
+.a-caja h3{margin:0 0 4px;font:400 26px/1 var(--titulo);text-transform:uppercase}
+.a-caja>p{margin:0 0 16px;color:var(--suave);font-size:14px}
+.a-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.a-grid .todo{grid-column:1/-1}
+.a-campo{display:grid;gap:6px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;align-content:start}
+.a-campo input,.a-campo textarea,.a-campo select,.a-sel{border:1.5px solid var(--linea);background:#fff;padding:11px 12px;font:500 15px/1.4 var(--texto);letter-spacing:0;text-transform:none;width:100%;border-radius:0}
+.a-campo input:focus,.a-campo textarea:focus,.a-campo select:focus,.a-sel:focus{outline:none;border-color:#000}
+.a-campo textarea{resize:vertical;min-height:84px}
+.a-campo small{font-weight:500;letter-spacing:0;text-transform:none;color:var(--suave)}
+.a-campo input[type=range]{padding:0;border:0;accent-color:#000}
+.a-check{display:flex;gap:10px;align-items:center;font-size:14px;font-weight:600}
+.a-check input{width:20px;height:20px;accent-color:#000}
+.a-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid #000;background:#fff;color:#000;padding:10px 14px;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer;min-height:42px}
+.a-btn:hover{background:var(--gris)}
+.a-btn.negro{background:#000;color:#fff}
+.a-btn.negro:hover{background:#333}
+.a-btn.peligro{border-color:#b3261e;color:#b3261e}
+.a-btn.chico{padding:6px 10px;min-height:34px;font-size:11px}
+.a-btn input[type=file]{display:none}
+.a-fila{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.a-opciones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.a-opcion{border:1.5px solid var(--linea);background:#fff;padding:14px;text-align:left;font-weight:700;font-size:14px}
+.a-opcion small{display:block;font-weight:500;color:var(--suave);margin-top:4px}
+.a-opcion.activo{border-color:#000;box-shadow:inset 0 0 0 1px #000}
+.a-prev{width:100%;max-width:360px;aspect-ratio:16/10;background:#111;display:grid;place-items:center;color:#888;font-size:13px;overflow:hidden;margin-bottom:12px}
+.a-prev img,.a-prev video{width:100%;height:100%;object-fit:cover}
+.a-logo{width:120px;height:70px;background:#111;display:grid;place-items:center;padding:8px}
+.a-logo img,.a-logo svg{max-width:100%;max-height:100%;width:auto;height:auto}
+.a-prods{display:grid;gap:8px}
+.a-prod{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--linea);padding:8px 10px}
+.a-prod.apagado{opacity:.55}
+.a-mini{width:56px;height:64px;background:var(--gris);display:grid;place-items:center;padding:4px}
+.a-mini svg{width:100%;height:100%}
+.a-prod b{display:block;font-size:14px}
+.a-prod small{color:var(--suave)}
+.a-colores{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.a-color{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--linea);padding:5px 6px 5px 8px;font-size:13px;font-weight:600}
+.a-color i{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.a-color button{border:0;background:none;font-size:18px;line-height:1;width:24px;height:24px}
+.a-fotos{display:grid;gap:10px}
+.a-foto{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;border:1px solid var(--linea);padding:8px}
+.a-foto .a-mini{width:72px;height:84px}
+.a-foto b{display:block;font-size:13px;margin-bottom:6px}
+.a-per{display:grid;grid-template-columns:48px minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:center;border:1px solid var(--linea);background:#fff;padding:6px 8px}
+.a-per .a-mini{width:48px;height:56px}
+.a-mover{display:flex;gap:4px}
+.a-mover button{width:34px;height:34px;border:1.5px solid var(--linea);background:#fff;font-weight:800}
+.a-mover button:hover{border-color:#000}
+.a-aviso{background:#fff8e1;border:1px solid #f0d58a;padding:12px 14px;font-size:14px;margin:0 0 16px;max-width:920px}
+.a-pin{max-width:380px;margin:8vh auto 0;background:#fff;border:1px solid var(--linea);padding:28px;text-align:center}
+.a-pin h3{margin:0 0 6px;font:400 34px/1 var(--titulo);text-transform:uppercase}
+.a-pin input{width:100%;text-align:center;font-size:26px;letter-spacing:.4em;border:1.5px solid var(--linea);padding:12px;margin:16px 0 10px}
+.a-pin .error{color:#b3261e;font-size:14px;min-height:20px}
+.a-volver{border:0;background:none;font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:6px 0;margin-bottom:12px}
+@media (max-width:820px){
+  .a-cuerpo{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+  .a-tabs{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--linea);padding:8px}
+  .a-tabs button{white-space:nowrap;padding:10px 12px;flex:0 0 auto}
+  .a-grid,.a-opciones{grid-template-columns:1fr}
+  .a-per{grid-template-columns:44px minmax(0,1fr) auto;grid-template-areas:"m p v" "m c v"}
+  .a-per .a-mini{grid-area:m}.a-per select:nth-of-type(1){grid-area:p}.a-per select:nth-of-type(2){grid-area:c}.a-per .a-mover{grid-area:v;flex-direction:column}
+  .a-estado{display:none}
+}
+</style>
+
+<div id="tienda">
+<div id="cursor" aria-hidden="true"><i></i><span></span></div>
+
+<header class="cab" id="cab">
+  <a class="logo" href="#intro" aria-label="Inicio"><span class="marca-ico"></span><span data-t="marca"></span></a>
+  <nav class="menu" aria-label="Secciones"><a href="#perchero">El perchero</a><a href="#look">El look</a><a href="#coleccion">Colección</a><a href="#club">Club</a></nav>
+  <button class="icono" id="abrirBolsa" aria-label="Abrir bolsa de compras" data-cursor="Bolsa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cuenta" id="cuenta">0</span></button>
+</header>
+
+<main>
+<section id="intro" aria-label="Portada">
+  <div class="intro-in" data-cursor="Revela">
+    <div class="fondo" id="fondo"><canvas id="escena" aria-hidden="true"></canvas><div class="medio" id="medio"></div><div class="oscuro" id="oscuro"></div></div>
+    <canvas id="velo" aria-hidden="true"></canvas>
+    <div class="intro-logo">
+      <span class="marca-grande" id="marcaGrande"></span>
+      <h1 id="introMarca"></h1>
+      <div class="pista" id="pista">(Mueve el ratón)</div>
+    </div>
+    <div class="intro-pie"><span class="eti" data-t="coleccion"></span><span class="baja eti"><i></i>Desliza</span><span class="eti" data-t="ciudad"></span></div>
+  </div>
+</section>
+
+<div class="hoja">
+<section class="seccion" id="perchero">
+  <div class="envoltura cabeza">
+    <div><span class="eti" id="percheroEti"></span><h2 class="gigante" data-letras="textos.percheroTit"></h2></div>
+    <p class="sub rev" data-t="textos.percheroSub"></p>
+  </div>
+  <div class="rack" id="rack" data-cursor="Arrastra">
+    <span class="soporte" style="left:3%"></span><span class="soporte" style="right:3%"></span>
+    <div class="barra"></div>
+    <div class="riel" id="riel"></div>
+  </div>
+  <div class="envoltura rack-pie">
+    <span class="ayuda" id="ayudaRack">← arrastra →</span>
+    <div class="progreso"><i id="progRack"></i></div>
+    <div class="flechas"><button class="flecha" id="rackIzq" aria-label="Ver prendas anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button><button class="flecha" id="rackDer" aria-label="Ver más prendas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  </div>
+</section>
+
+<div class="cinta" aria-hidden="true"><div class="cinta-in" id="cinta"></div></div>
+
+<section class="seccion" id="look">
+  <div class="envoltura">
+    <div class="cabeza"><div><span class="eti" data-t="textos.lookEti"></span><h2 class="gigante" data-letras="textos.lookTit"></h2></div><p class="sub rev" data-t="textos.lookSub"></p></div>
+    <div class="look">
+      <div class="look-esc rev" id="lookEsc" data-cursor="Explora"></div>
+      <div class="rev">
+        <ul class="lista" id="lookLista"></ul>
+        <div class="total-look"><span>Total del look</span><b id="lookTotal">$0</b></div>
+        <button class="btn ancho" id="lookAgregar">Agregar el look a la bolsa <span class="fl">→</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="envoltura" aria-label="Por qué comprar con nosotros">
+  <div class="confianza rev" id="confianza"></div>
+</section>
+
+<section class="seccion" id="coleccion">
+  <div class="envoltura">
+    <div class="cabeza"><div><span class="eti" data-t="textos.colEti"></span><h2 class="gigante" data-letras="textos.colTit"></h2></div><div class="filtros" id="filtros" role="group" aria-label="Filtrar por categoría"></div></div>
+    <div class="rejilla" id="rejilla"></div>
+  </div>
+</section>
+
+<section class="seccion club" id="club">
+  <div class="envoltura club-in">
+    <div><span class="eti" data-t="textos.clubEti"></span><h2 class="gigante" data-letras="textos.clubTit"></h2></div>
+    <div class="rev">
+      <p data-t="textos.clubTxt"></p>
+      <form id="clubForm"><label for="clubCorreo" style="position:absolute;left:-9999px">Correo</label><input id="clubCorreo" type="email" required placeholder="Tu correo electrónico" autocomplete="email"><button>Unirme →</button></form>
+      <div id="clubCodigo" hidden><p style="margin:16px 0 0">¡Bienvenido! Usa este código en tu pedido por WhatsApp:</p><div class="codigo" data-t="club.codigo"></div></div>
+    </div>
+  </div>
+</section>
+</div>
+</main>
+
+<footer class="pie">
+  <div class="envoltura">
+    <div class="pie-grid">
+      <div><a class="logo" href="#intro" style="color:#000"><span class="marca-ico"></span><span data-t="marca"></span></a><p style="color:var(--suave);max-width:340px" id="pieSobre"></p></div>
+      <div><h4>Tienda</h4><ul><li><a href="#perchero">El perchero</a></li><li><a href="#look">El look</a></li><li><a href="#coleccion">Colección</a></li></ul></div>
+      <div><h4>Ayuda</h4><ul><li><a href="#" data-acc="envios">Envíos</a></li><li><a href="#" data-acc="cambios">Cambios y devoluciones</a></li><li><a href="#" data-acc="tallas">Guía de tallas</a></li></ul></div>
+      <div><h4>Contacto</h4><ul id="pieContacto"></ul></div>
+    </div>
+    <div class="marca-pie" aria-hidden="true" data-t="marca"></div>
+    <div class="legal"><span id="pieCopy"></span><span>Derecho de retracto (Ley 1480 de 2011)</span><span>Tratamiento de datos (Ley 1581 de 2012)</span><a href="https://www.sic.gov.co" target="_blank" rel="noopener">SIC</a><button class="pie-admin" id="irAdmin">Administrar tienda</button></div>
+  </div>
+</footer>
+
+<a class="wa" id="wa" href="#" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.6-.3z"/></svg><span class="txt">Escríbenos</span></a>
+
+<div class="ficha" id="ficha" hidden role="dialog" aria-modal="true" aria-labelledby="fNombre">
+  <div class="f-top"><button class="volver" id="fVolver"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg>Volver</button><span class="migas" id="fMigas"></span><button class="icono" data-bolsa aria-label="Abrir bolsa de compras"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cuenta" data-cuenta>0</span></button></div>
+  <div class="f-grid">
+    <div class="f-info">
+      <h2 class="f-nombre" id="fNombre"></h2>
+      <p class="f-ref" id="fRef"></p>
+      <div class="acordeon" id="fAcordeon"></div>
+    </div>
+    <div class="f-esc" id="fEsc" data-cursor="Lupa"><div class="grande" id="fGrande"></div><div class="lupa" id="lupa"><div id="lupaIn"></div></div><span class="nota">Míralo de cerca ↓</span></div>
+    <div class="f-compra">
+      <h2 class="f-nombre f-nombre-m" id="fNombreM" aria-hidden="true"></h2>
+      <p class="precio-f" id="fPrecio"></p>
+      <span class="ahorro" id="fAhorro" hidden></span>
+      <p style="margin:0;color:#333" id="fDesc"></p>
+      <div class="campo"><div class="campo-t">Color <span id="fColorTxt"></span></div><div class="colores" id="fColores"></div></div>
+      <div class="campo"><div class="campo-t">Talla <span id="fTallaTxt">Elige tu talla</span></div><div class="tallas" id="fTallas"></div></div>
+      <div class="campo"><div class="campo-t">Cantidad</div><div class="cant"><button id="fMenos" aria-label="Menos">−</button><span id="fCant">1</span><button id="fMas" aria-label="Más">+</button></div></div>
+      <div class="acciones"><button class="btn ancho" id="fAgregar">Agregar a la bolsa <span class="fl">→</span></button><a class="btn borde ancho" id="fWa" target="_blank" rel="noopener">Pedir por WhatsApp</a></div>
+      <div class="garantias" id="fGar"></div>
+    </div>
+  </div>
+  <section class="cerca" id="cerca" aria-label="Detalles de la prenda">
+    <div class="cerca-in">
+      <h3 class="cerca-tit" id="cercaTit">Míralo<br>de cerca</h3>
+      <div class="cerca-esc"><div class="cerca-svg" id="cercaSvg"></div><span class="mira" id="mira"></span></div>
+      <div class="cerca-dato"><span class="num" id="cercaNum">01 / 03</span><p id="cercaTxt" class="fuera"></p></div>
+      <div class="cerca-barra" id="cercaBarra"></div>
+    </div>
+  </section>
+  <section class="f-mas"><h3>Completa el look</h3><div class="rejilla" id="fRel"></div></section>
+</div>
+
+<div class="velo" id="veloBolsa" hidden></div>
+<aside class="bolsa" id="bolsa" hidden aria-label="Bolsa de compras">
+  <div class="b-cab"><h2>Tu bolsa</h2><button class="x" id="cerrarBolsa" aria-label="Cerrar bolsa">×</button></div>
+  <div class="envio" id="envio"></div>
+  <div class="b-lista" id="bLista"></div>
+  <div class="b-pie" id="bPie"></div>
+</aside>
+
+<div class="admin" id="admin" hidden role="dialog" aria-modal="true" aria-label="Panel de administración">
+  <div class="a-top"><h2>Panel admin</h2><span class="a-estado" id="aEstado"></span><a class="a-btn chico" id="aVer" href="#intro" style="background:#fff">Ver tienda</a><button class="x" id="aCerrar" aria-label="Cerrar panel">×</button></div>
+  <div class="a-cuerpo"><nav class="a-tabs" id="aTabs" aria-label="Secciones del panel"></nav><div class="a-cont" id="aCont"></div></div>
+</div>
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+</div>
+
+<script type="application/json" id="datos">
+[
+ {"id":"puffer","nombre":"Puffer Medellín","cat":"Chaquetas","tipo":"puffer","precio":259900,"colores":["Negro","Naranja","Hueso"],"tallas":["S","M","L","XL"],"nuevo":true,"desc":"Chaqueta acolchada de cuello alto, relleno térmico liviano y exterior repelente al agua.","detalles":["Relleno sintético térmico de 180 g","Exterior repelente al agua","Cuello alto con cremallera hasta arriba","Bolsillos laterales con cierre"]},
+ {"id":"track","nombre":"Track Jacket Camo","cat":"Chaquetas","tipo":"track","precio":219900,"colores":["Camo","Negro"],"tallas":["S","M","L","XL"],"nuevo":true,"desc":"Chaqueta deportiva de media cremallera con estampado camuflado y franjas en las mangas.","detalles":["Poliéster técnico liviano","Media cremallera metálica","Franjas tejidas en las mangas","Parche bordado en el pecho"]},
+ {"id":"hoodie","nombre":"Hoodie Pesado 420","cat":"Buzos","tipo":"hoodie","precio":179900,"oferta":149900,"colores":["Gris jaspe","Negro","Oliva"],"tallas":["S","M","L","XL"],"desc":"Buzo con capota en algodón perchado de 420 g, corte amplio y caída pesada.","detalles":["Algodón perchado de 420 g","Capota doble con cordón plano","Bolsillo canguro","Puños y pretina en rib"]},
+ {"id":"bomber","nombre":"Bomber Satín Noche","cat":"Chaquetas","tipo":"bomber","precio":239900,"colores":["Azul noche","Negro","Oliva"],"tallas":["S","M","L","XL"],"desc":"Bomber en satín con brillo suave, forro acolchado y bolsillo utilitario en la manga.","detalles":["Satín con forro acolchado","Cuello, puños y pretina en rib con franjas","Bolsillo utilitario en la manga","Cremallera metálica"]},
+ {"id":"boxy","nombre":"Camiseta Boxy","cat":"Camisetas","tipo":"camiseta","precio":79900,"colores":["Blanco","Negro","Arena"],"tallas":["S","M","L","XL"],"desc":"Camiseta de algodón pesado, corte cuadrado y hombro caído. No se deforma con las lavadas.","detalles":["Algodón peinado de 240 g","Cuello en rib reforzado","Hombro caído, corte boxy","Preencogida"]},
+ {"id":"cargo","nombre":"Cargo Baggy","cat":"Pantalones","tipo":"cargo","precio":189900,"colores":["Negro","Oliva","Arena"],"tallas":["28","30","32","34","36"],"desc":"Pantalón cargo de bota ancha en dril resistente, con bolsillos de fuelle.","detalles":["Dril de algodón de 12 oz","Bolsillos cargo con fuelle","Pretina con pasadores reforzados","Bota amplia con cordón ajustable"]},
+ {"id":"jean","nombre":"Jean Baggy Lavado","cat":"Pantalones","tipo":"jean","precio":199900,"oferta":169900,"colores":["Azul lavado","Negro"],"tallas":["28","30","32","34","36"],"desc":"Jean de bota ancha con lavado a mano y costuras en contraste.","detalles":["Denim 100 % algodón de 13 oz","Lavado a mano, efecto desgaste","Costuras en contraste","Bota ancha baggy"]},
+ {"id":"tenis","nombre":"Tenis Paso Blanco","cat":"Calzado","tipo":"tenis","precio":289900,"colores":["Blanco","Negro"],"tallas":["37","38","39","40","41","42","43"],"nuevo":true,"desc":"Tenis de caña baja con paneles de cuero sintético y suela de caucho antideslizante.","detalles":["Capellada en cuero sintético","Plantilla acolchada removible","Suela de caucho antideslizante","Cordones planos de algodón"]},
+ {"id":"gorra","nombre":"Gorra 5 Paneles","cat":"Accesorios","tipo":"gorra","precio":69900,"colores":["Negro","Hueso"],"tallas":["Única"],"desc":"Gorra estructurada de cinco paneles con visera curva y cierre ajustable.","detalles":["Dril de algodón","Cinco paneles estructurados","Visera curva preformada","Cierre ajustable atrás"]},
+ {"id":"bolso","nombre":"Bolso Cruzado","cat":"Accesorios","tipo":"bolso","precio":99900,"colores":["Negro","Gris"],"tallas":["Única"],"desc":"Bolso cruzado compacto, resistente al agua, con correa ajustable.","detalles":["Nylon resistente al agua","Cremallera de doble cursor","Bolsillo interno para el celular","Correa ajustable"]}
+]
+</script>
+<script type="application/json" id="ajustes">null</script>
+
+<script>
+(() => {
+"use strict";
+const $ = (s, c = document) => c.querySelector(s);
+const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+/* Copia intacta de la página, para que el panel pueda descargarla con los cambios. */
+const ESTE_SCRIPT = document.currentScript;
+const FUENTE = {tienda: $("#tienda").outerHTML, estilo: ($("#estilo") || $("style")).textContent, datos: $("#datos").textContent, codigo: ESTE_SCRIPT ? ESTE_SCRIPT.textContent : ""};
+const FINO = matchMedia("(pointer:fine)").matches;
+const QUIETO = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const precio = n => "$" + Math.round(Number(n) || 0).toLocaleString("es-CO");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const limita = (v, a, b) => Math.max(a, Math.min(b, v));
+const suave = t => t * t * (3 - 2 * t);
+const clon = o => JSON.parse(JSON.stringify(o));
+const leer = (o, p) => p.split(".").reduce((a, k) => a == null ? a : a[k], o);
+const poner = (o, p, v) => { const k = p.split("."); let a = o; for (let i = 0; i < k.length - 1; i++) { if (a[k[i]] == null || typeof a[k[i]] !== "object") a[k[i]] = {}; a = a[k[i]]; } a[k[k.length - 1]] = v; };
+const seguroURL = u => /^(https:\/\/|data:image\/|data:video\/|blob:)/i.test(String(u || "")) ? String(u) : "";
+
+/* ───────── Prendas dibujadas ───────── */
+const COL = {Negro:"#1c1c1e", Hueso:"#ebe5d8", Naranja:"#e2601a", Gris:"#8b8b90", "Gris jaspe":"#a8a8ac", Oliva:"#5b5f40", Arena:"#cbb791", "Azul lavado":"#6f8aab", "Azul noche":"#252f48", Blanco:"#f4f4f2", Camo:"#77776d", Rojo:"#b8262d", Vinotinto:"#5e1a24", Beige:"#d8c7a8", Café:"#5a3e2b", Rosado:"#e7a3b4", Lila:"#a993c9", Celeste:"#8fb8dc", "Verde menta":"#9fd1b5", Amarillo:"#e8c33a"};
+const hexDe = c => COL[c] || (T && T.coloresExtra && T.coloresExtra[c]) || (/^#[0-9a-f]{6}$/i.test(c) ? c : "#777777");
+const luz = hex => { const n = parseInt(hex.slice(1), 16); return (.299 * (n >> 16) + .587 * ((n >> 8) & 255) + .114 * (n & 255)) / 255; };
+const fondoColor = c => c === "Camo" ? "repeating-linear-gradient(45deg,#4b4b44 0 5px,#a3a195 5px 10px,#77776d 10px 15px)" : hexDe(c);
+function tono(hex, f) {
+  const n = parseInt(hex.slice(1), 16); const t = f < 0 ? 0 : 255, p = Math.abs(f);
+  const c = [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.round((t - v) * p + v));
+  return `rgb(${c.join(",")})`;
+}
+let UID = 0;
+const ARRIBA = new Set(["puffer", "track", "hoodie", "bomber", "camiseta"]);
+const ajusta = (tipo, x, y) => ARRIBA.has(tipo) ? [x * 1.08 - 8, y * .84 + 8] : [x, y];
+const TIPOS = {puffer: "Chaqueta acolchada", track: "Chaqueta deportiva", bomber: "Bomber", hoodie: "Buzo con capota", camiseta: "Camiseta", cargo: "Pantalón cargo", jean: "Jean", tenis: "Tenis", gorra: "Gorra", bolso: "Bolso"};
+const MANGA = "M70 18 L88 12 Q100 22 112 12 L130 18 Q150 24 156 44 L172 150 Q173 158 166 160 L156 161 Q150 160 149 152 L138 80 L139 214 Q100 222 61 214 L62 80 L51 152 Q50 160 44 161 L34 160 Q27 158 28 150 L44 44 Q50 24 70 18 Z";
+const PUFFER = "M68 18 L88 12 Q100 22 112 12 L132 18 Q156 24 162 46 L178 148 Q180 160 170 162 L156 163 Q148 162 147 152 L140 86 L142 212 Q100 224 58 212 L60 86 L53 152 Q52 162 44 163 L30 162 Q20 160 22 148 L38 46 Q44 24 68 18 Z";
+const CORTA = "M68 18 L88 12 Q100 24 112 12 L132 18 L168 48 L151 72 L137 62 L138 214 Q100 220 62 214 L63 62 L49 72 L32 48 Z";
+const PANTALON = "M62 14 H138 L150 226 Q130 232 110 226 L100 90 L90 226 Q70 232 50 226 Z";
+function prenda(tipo, color) {
+  const id = "p" + (++UID);
+  const hex = hexDe(color);
+  const base = color === "Camo" ? `url(#${id}c)` : hex;
+  const l = luz(hex);
+  const oscuro = l < .22;
+  const borde = oscuro ? "#000" : color === "Camo" ? "#3a3a34" : tono(hex, -.38);
+  const contraste = l > .6 ? "#1c1c1e" : "#f4f4f2";
+  const defs = `<defs><linearGradient id="${id}s" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".30"/><stop offset=".28" stop-color="#fff" stop-opacity="${oscuro ? .16 : .13}"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset=".82" stop-color="#000" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></linearGradient><linearGradient id="${id}v" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient><linearGradient id="${id}q" gradientUnits="userSpaceOnUse" x1="0" y1="18" x2="0" y2="46" spreadMethod="repeat"><stop offset="0" stop-color="#fff" stop-opacity="${oscuro ? .14 : .2}"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>${color === "Camo" ? `<pattern id="${id}c" patternUnits="userSpaceOnUse" width="70" height="70"><rect width="70" height="70" fill="#7a7a70"/><path d="M5 10q12-8 22 2t18 6q4 12-10 12t-20-4q-14-2-10-16z" fill="#4b4b44"/><path d="M40 40q10-6 20 4t-4 18q-12 4-18-6t2-16z" fill="#a3a195"/><path d="M8 46q8-4 14 4t-2 12q-8 2-12-4z" fill="#2f2f2b"/><path d="M50 4q8 0 10 8t-8 8q-8-2-6-8z" fill="#2f2f2b"/><path d="M22 30q8-2 10 6t-8 6q-6-2-2-12z" fill="#a3a195"/><path d="M58 52q6 0 8 6t-6 6q-6-2-2-12z" fill="#4b4b44"/></pattern>` : ""}<clipPath id="${id}k"><path d="${tipo === "puffer" ? PUFFER : MANGA}"/></clipPath></defs>`;
+  const cuerpo = (d, extra = "") => `<path d="${d}" fill="${base}"/>${extra}<path d="${d}" fill="url(#${id}s)"/><path d="${d}" fill="url(#${id}v)"/><path d="${d}" fill="none" stroke="${borde}" stroke-width="1.6" stroke-linejoin="round"/>`;
+  const L = (d, o = .22, w = 1.4, c = "#000") => `<path d="${d}" fill="none" stroke="${c}" stroke-opacity="${o}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const B = (d, o = .25, w = 1.2) => L(d, o, w, "#fff");
+  const f = {
+    puffer: () => {
+      let q = ""; for (let y = 46; y < 214; y += 28) q += L(`M18 ${y} Q100 ${y + 7} 182 ${y}`, .32, 1.6);
+      return cuerpo(PUFFER, `<path d="${PUFFER}" fill="url(#${id}q)"/>`) + `<g clip-path="url(#${id}k)">${q}</g>` +
+        cuerpo("M78 8 Q100 0 122 8 L124 32 Q100 38 76 32 Z") + L("M100 34 V216", .55, 2.2) + B("M101.6 34 V216", .22, 1) +
+        L("M64 120 L74 150", .35, 1.6) + L("M136 120 L126 150", .35, 1.6) + `<rect x="96" y="30" width="8" height="12" rx="2" fill="#c9c9c9" stroke="#555"/>`;
+    },
+    track: () => cuerpo(MANGA) + L("M47 40 L31 150", .9, 4.5, contraste) + L("M53 42 L37 151", .9, 2, contraste) + L("M153 40 L169 150", .9, 4.5, contraste) + L("M147 42 L163 151", .9, 2, contraste) +
+      cuerpo("M80 8 Q100 0 120 8 L121 28 Q100 34 79 28 Z") + L("M100 28 V98", .6, 2.4) + `<rect x="96.5" y="96" width="7" height="13" rx="2" fill="#cfcfcf" stroke="#444"/>` +
+      `<rect x="117" y="50" width="12" height="9" rx="1" fill="${contraste}" opacity=".85"/>` + L("M62 204 Q100 212 139 204", .35, 1.4) + L("M30 142 L52 147", .35) + L("M170 142 L148 147", .35) + L("M62 80 Q65 50 70 20", .18) + L("M138 80 Q135 50 130 20", .18),
+    hoodie: () => cuerpo("M72 24 Q70 -8 100 -10 Q130 -8 128 24 Q114 36 100 36 Q86 36 72 24 Z") + cuerpo(MANGA) +
+      `<path d="M84 14 Q100 34 116 14 Q100 24 84 14 Z" fill="#000" opacity=".45"/>` + L("M94 24 V66", .6, 2.2, contraste) + L("M106 24 V60", .6, 2.2, contraste) +
+      L("M70 148 H130 L138 192 H62 Z", .3, 1.5) + L("M61 200 Q100 208 139 200", .3) + L("M30 140 L52 146", .3) + L("M170 140 L148 146", .3) + L("M84 100 Q90 130 82 170", .1, 1.2),
+    bomber: () => cuerpo(MANGA) + B("M50 60 Q46 100 40 140", .22, 3) + B("M128 40 Q134 90 132 150", .15, 5) +
+      cuerpo("M80 9 Q100 2 120 9 L121 26 Q100 31 79 26 Z") + L("M82 14 Q100 9 118 14", .9, 1.6, contraste) + L("M80 20 Q100 15 120 20", .9, 1.6, contraste) +
+      L("M61 200 Q100 208 139 200", .5, 1.2) + L("M61 206 Q100 214 139 206", .9, 1.4, contraste) + L("M100 28 V214", .55, 2.2) + L("M140 66 h14 l2 20 h-14 z", .4, 1.4) + L("M139 66 h16", .5) + L("M30 142 L52 147", .35) + L("M170 142 L148 147", .35),
+    camiseta: () => cuerpo(CORTA) + L("M88 12 Q100 25 112 12", .35, 3) + L("M35 52 L52 69", .25) + L("M165 52 L148 69", .25) + L("M80 110 Q86 160 76 206", .1, 1.4) + L("M122 90 Q114 150 124 206", .08, 1.4),
+    cargo: () => cuerpo(PANTALON) + L("M62 28 H138", .35, 1.4) + L("M74 14 v14 M100 14 v14 M126 14 v14", .35, 2) + L("M100 28 V80", .3) +
+      `<path d="M54 116 h32 v46 h-32 z" fill="${base}" stroke="${borde}" stroke-width="1.2"/><path d="M54 116 h32 v46 h-32 z" fill="url(#${id}s)"/>` + L("M53 116 h34 v12 h-34 z", .4, 1.4) +
+      `<path d="M114 116 h32 v46 h-32 z" fill="${base}" stroke="${borde}" stroke-width="1.2"/><path d="M114 116 h32 v46 h-32 z" fill="url(#${id}s)"/>` + L("M113 116 h34 v12 h-34 z", .4, 1.4) +
+      L("M70 180 Q76 190 68 200", .15) + L("M130 180 Q124 190 132 200", .15) + L("M52 220 Q70 224 88 220", .3) + L("M112 220 Q130 224 148 220", .3),
+    jean: () => cuerpo(PANTALON, `<ellipse cx="78" cy="120" rx="10" ry="36" fill="#fff" opacity=".14"/><ellipse cx="122" cy="120" rx="10" ry="36" fill="#fff" opacity=".14"/>`) +
+      `<path d="M62 28 H138 M64 32 Q72 52 88 48 M136 32 Q128 52 112 48 M100 30 V82 Q100 88 94 90 M56 222 Q70 226 88 222 M112 222 Q130 226 146 222" fill="none" stroke="#d9a441" stroke-width="1.2" stroke-dasharray="3 3"/>` +
+      L("M74 14 v14 M126 14 v14", .4, 2) + `<circle cx="100" cy="21" r="3" fill="#c9a34a" stroke="#6b5420"/>`,
+    tenis: () => `<path d="M16 162 H188 Q190 178 178 182 H28 Q16 182 16 170 Z" fill="#f2f2ef" stroke="#8a8a8a" stroke-width="1.4"/>` + L("M18 170 H188", .2) +
+      cuerpo("M22 158 Q20 128 44 122 L86 100 Q98 116 124 120 L162 128 Q184 134 184 154 L184 162 H22 Z") +
+      L("M60 152 Q100 130 160 146", .9, 4, contraste) + L("M66 158 Q104 138 166 152", .6, 1.6, contraste) +
+      L("M92 104 L104 116 M98 102 L112 114 M104 104 L118 118 M88 112 L100 108 M96 116 L108 110", .55, 2, contraste) +
+      L("M40 124 Q60 112 86 101", .4, 2) + L("M150 132 Q170 136 176 150", .25, 1.4) + L("M22 158 Q28 136 40 124", .3, 1.4),
+    gorra: () => cuerpo("M38 150 Q38 82 102 80 Q160 82 162 148 Q100 156 38 150 Z") + `<path d="M148 142 Q196 140 198 158 Q172 170 120 156 Z" fill="${base}" stroke="${borde}" stroke-width="1.6"/><path d="M148 142 Q196 140 198 158 Q172 170 120 156 Z" fill="#000" opacity=".22"/>` +
+      L("M102 82 Q92 110 86 152", .25) + L("M102 82 Q120 112 126 154", .25) + `<circle cx="102" cy="80" r="5" fill="${base}" stroke="${borde}"/>` + `<rect x="88" y="110" width="22" height="12" rx="1" fill="${contraste}" opacity=".85"/>`,
+    bolso: () => L("M46 128 Q100 10 154 128", .9, 7, oscuro ? "#000" : tono(hex, -.5)) +
+      cuerpo("M44 122 H156 Q170 122 170 136 V184 Q170 198 156 198 H44 Q30 198 30 184 V136 Q30 122 44 122 Z") + L("M40 140 H160", .5, 2) + `<rect x="140" y="136" width="9" height="16" rx="2" fill="#cfcfcf" stroke="#444"/>` + `<rect x="86" y="160" width="28" height="14" rx="1" fill="${contraste}" opacity=".85"/>`
+  };
+  const dibujo = (f[tipo] || f.camiseta)();
+  return `<svg viewBox="0 0 200 240" aria-hidden="true">${defs}${ARRIBA.has(tipo) ? `<g transform="translate(-8 8) scale(1.08 .84)">${dibujo}</g>` : dibujo}</svg>`;
+}
+const GANCHO = `<svg viewBox="0 0 120 46" aria-hidden="true"><path d="M60 24 V18 C60 14 70 14 70 8 C70 2 62 0 58 2 C54 4 54 8 55 9" fill="none" stroke="#8d8d8d" stroke-width="3" stroke-linecap="round"/><path d="M60 22 L8 40 Q3 42 8 45 H112 Q117 42 112 40 Z" fill="#141414"/><path d="M60 22 L12 39" stroke="#fff" stroke-opacity=".18"/></svg>`;
+const MARCA_SVG = (grueso = 5) => `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 35 20 5l15 30" fill="none" stroke="currentColor" stroke-width="${grueso}"/><path d="M11 25h18" stroke="currentColor" stroke-width="${grueso * .8}"/><path d="M20 15v20" stroke="currentColor" stroke-width="${grueso * .5}"/></svg>`;
+
+const CERCA = {
+  puffer: [[100, 22, 2.8, "Cuello alto que corta el viento"], [100, 132, 2.4, "Cremallera metálica de doble vía"], [154, 104, 2.3, "Acolchado en canales térmicos"]],
+  track: [[100, 40, 2.6, "Media cremallera con tirador metálico"], [42, 100, 2.3, "Franjas tejidas en las mangas"], [123, 55, 3.2, "Parche bordado"]],
+  hoodie: [[100, 12, 2.4, "Capota doble con cordón plano"], [100, 170, 2.3, "Bolsillo canguro amplio"], [160, 148, 2.6, "Puños en rib elástico"]],
+  bomber: [[100, 18, 2.8, "Cuello en rib con franjas"], [148, 78, 2.8, "Bolsillo utilitario en la manga"], [100, 206, 2.4, "Pretina elástica con franja"]],
+  camiseta: [[100, 18, 2.8, "Cuello en rib reforzado"], [152, 60, 2.5, "Hombro caído, corte boxy"], [100, 170, 2.2, "Algodón pesado de 240 g"]],
+  cargo: [[100, 22, 2.6, "Pretina con pasadores reforzados"], [70, 140, 2.6, "Bolsillos cargo con fuelle"], [128, 214, 2.4, "Bota amplia, caída baggy"]],
+  jean: [[100, 30, 2.6, "Costuras en contraste"], [78, 120, 2.2, "Lavado a mano, efecto desgaste"], [128, 212, 2.4, "Bota ancha baggy"]],
+  tenis: [[110, 140, 2.4, "Panel lateral en cuero sintético"], [104, 110, 3, "Cordones planos de algodón"], [60, 174, 2.6, "Suela de caucho antideslizante"]],
+  gorra: [[102, 82, 3.2, "Botón superior forrado"], [99, 116, 2.6, "Cinco paneles estructurados"], [170, 154, 2.6, "Visera curva preformada"]],
+  bolso: [[144, 142, 3, "Cremallera de doble cursor"], [100, 64, 2.2, "Correa ajustable"], [100, 167, 2.8, "Nylon resistente al agua"]]
+};
+const CERCA_FOTO = [[100, 70, 2.2], [100, 130, 2.2], [100, 190, 2.2]];
+const LOOK_POS = [{x: 6, y: 5, w: 26}, {x: 29, y: 3, w: 44}, {x: 72, y: 20, w: 25}, {x: 30, y: 47, w: 36}, {x: 64, y: 64, w: 32}];
+const ICONOS = [
+  '<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>',
+  '<path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/>',
+  '<rect x="4" y="10" width="16" height="11" rx="1"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+  '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'
+];
+
+/* ───────── Configuración de la tienda (lo que edita el panel) ───────── */
+const PROD_BASE = JSON.parse($("#datos").textContent);
+const DEF = {
+  version: 1, pin: "1234",
+  marca: "ALMA URBANA", logo: null,
+  coleccion: "Colección 01 — Calle", ciudad: "Medellín · CO", mural: "CALLE 01",
+  portada: {tipo: "dibujo", foto: null, videoData: null, oscuridad: .25, revelar: true},
+  textos: {
+    percheroEti: "Lo nuevo", percheroTit: "El perchero", percheroSub: "Arrastra el perchero, pasa por encima de la ropa y toca la prenda que quieras ver de cerca.",
+    lookEti: "Arma tu outfit", lookTit: "El look", lookSub: "Piezas que van juntas. Toca los puntos para ver cada una o llévate el look completo.",
+    colEti: "Toda la tienda", colTit: "Colección",
+    clubEti: "Club Alma", clubTit: "10% en tu primera compra", clubTxt: "Únete al club y recibe lanzamientos antes que nadie, preventas y descuentos solo para miembros.",
+    cinta: "Nueva colección · Hecho en Medellín · Envío a toda Colombia · Calle 01",
+    sobre: "Ropa urbana diseñada en Medellín."
+  },
+  confianza: [["Envío gratis", "Desde $199.900 a toda Colombia."], ["Cambios fáciles", "30 días para cambiar tu talla."], ["Pago seguro", "Contraentrega, Nequi, Daviplata, PSE y tarjeta."], ["Entrega rápida", "1 a 4 días hábiles con guía."]],
+  contacto: {whatsapp: "573005550123", direccion: "Calle 10 # 43-25, local 104, El Poblado, Medellín", horario: "Lunes a sábado 10:00 a. m. – 8:00 p. m.", instagram: "", tiktok: ""},
+  envio: {gratis: 199900, costo: 12900},
+  club: {codigo: "ALMA10"},
+  coloresExtra: {},
+  productos: PROD_BASE.map(p => ({...p, oferta: p.oferta || null, nuevo: !!p.nuevo, activo: true, fotos: {}, cerca: (CERCA[p.tipo] || []).map(c => c[3])})),
+  perchero: [["puffer","Negro"],["track","Camo"],["hoodie","Gris jaspe"],["puffer","Naranja"],["boxy","Blanco"],["bomber","Azul noche"],["cargo","Negro"],["hoodie","Negro"],["jean","Azul lavado"],["track","Negro"],["puffer","Hueso"],["boxy","Negro"]],
+  look: [{id: "gorra", color: "Negro"}, {id: "track", color: "Camo"}, {id: "bolso", color: "Negro"}, {id: "cargo", color: "Negro"}, {id: "tenis", color: "Blanco"}]
+};
+function mezclar(base, extra) {
+  if (!extra || typeof extra !== "object") return base;
+  for (const k of Object.keys(extra)) {
+    const v = extra[k];
+    if (v && typeof v === "object" && !Array.isArray(v) && base[k] && typeof base[k] === "object" && !Array.isArray(base[k])) mezclar(base[k], v);
+    else base[k] = v;
+  }
+  return base;
+}
+let HORNEADO = null;
+try { HORNEADO = JSON.parse(($("#ajustes") || {}).textContent || "null"); } catch (e) { HORNEADO = null; }
+let T = mezclar(clon(DEF), HORNEADO);
+let videoBlob = null;
+
+/* Productos y datos derivados */
+let PRODUCTOS = [], porId = {}, WA = "", ENVIO_GRATIS = 0, ENVIO = 0;
+function normal(p) {
+  p.colores = (p.colores || []).filter(Boolean); if (!p.colores.length) p.colores = ["Negro"];
+  p.tallas = (p.tallas || []).filter(Boolean); if (!p.tallas.length) p.tallas = ["Única"];
+  p.precio = Number(p.precio) || 0; p.oferta = Number(p.oferta) > 0 && Number(p.oferta) < p.precio ? Number(p.oferta) : null;
+  p.fotos = p.fotos || {}; p.detalles = p.detalles || []; p.cerca = p.cerca || [];
+  if (!TIPOS[p.tipo]) p.tipo = "camiseta";
+  return p;
+}
+function derivar() {
+  T.productos.forEach(normal);
+  porId = Object.fromEntries(T.productos.map(p => [p.id, p]));
+  PRODUCTOS = T.productos.filter(p => p.activo !== false);
+  WA = String(T.contacto.whatsapp || "").replace(/\D/g, "");
+  ENVIO_GRATIS = Number(T.envio.gratis) || 0; ENVIO = Number(T.envio.costo) || 0;
+}
+derivar();
+const valor = p => p.oferta || p.precio;
+const fotoDe = (p, color) => { const f = p.fotos || {}; return seguroURL(f[color] || f[p.colores[0]] || Object.values(f).find(Boolean)); };
+const visual = (p, color) => { const f = fotoDe(p, color); return f ? `<img class="foto" src="${esc(f)}" alt="${esc(p.nombre)}" draggable="false">` : prenda(p.tipo, color); };
+const nombreMarca = () => String(T.marca || "").trim();
+
+/* ───────── Almacenamiento del panel (en este navegador) ───────── */
+const DB = (() => {
+  let abierta = null;
+  const abrir = () => abierta || (abierta = new Promise((ok, mal) => {
+    try { const r = indexedDB.open("tienda-admin", 1); r.onupgradeneeded = () => r.result.createObjectStore("kv"); r.onsuccess = () => ok(r.result); r.onerror = () => mal(r.error); } catch (e) { mal(e); }
+  }));
+  const pedir = async (modo, f) => { const db = await abrir(); return new Promise((ok, mal) => { const t = db.transaction("kv", modo), r = f(t.objectStore("kv")); t.oncomplete = () => ok(r && r.result); t.onerror = () => mal(t.error); t.onabort = () => mal(t.error); }); };
+  return {leer: k => pedir("readonly", s => s.get(k)), guardar: (k, v) => pedir("readwrite", s => s.put(v, k)), borrar: k => pedir("readwrite", s => s.delete(k))};
+})();
+const CLAVE_DB = "config:" + (location.pathname || "/");
+const espera = ms => new Promise(r => setTimeout(r, ms));
+
+/* ───────── Bolsa (guardada en este navegador) ───────── */
+const CLAVE = "alma-coleccion-bolsa";
+let bolsa = [];
+try { bolsa = JSON.parse(localStorage.getItem(CLAVE)) || []; } catch (e) { bolsa = []; }
+const guardarBolsa = () => { try { localStorage.setItem(CLAVE, JSON.stringify(bolsa)); } catch (e) {} };
+const subtotal = () => bolsa.reduce((s, i) => s + valor(porId[i.id]) * i.cant, 0);
+const unidades = () => bolsa.reduce((s, i) => s + i.cant, 0);
+
+let avisoT;
+function aviso(txt) { const a = $("#aviso"); a.textContent = txt; a.classList.add("vis"); clearTimeout(avisoT); avisoT = setTimeout(() => a.classList.remove("vis"), 2600); }
+
+function agregar(id, color, talla, cant = 1, desde) {
+  const ya = bolsa.find(i => i.id === id && i.color === color && i.talla === talla);
+  if (ya) ya.cant += cant; else bolsa.push({id, color, talla, cant});
+  guardarBolsa(); pintarBolsa();
+  if (desde) volar(desde, id, color); else saltar();
+}
+function saltar() { $$(".cuenta").forEach(c => { c.classList.remove("salto"); void c.offsetWidth; c.classList.add("salto"); }); }
+function volar(desde, id, color) {
+  const destino = [...$$("[data-bolsa], #abrirBolsa")].find(b => b.offsetParent !== null && b.getBoundingClientRect().width) || $("#abrirBolsa");
+  const a = desde.getBoundingClientRect(), b = destino.getBoundingClientRect();
+  if (QUIETO || !a.width) { saltar(); return; }
+  const v = document.createElement("div"); v.className = "volador"; v.innerHTML = visual(porId[id], color);
+  const w = Math.min(a.width, 220); v.style.width = w + "px";
+  document.body.appendChild(v);
+  const x0 = a.left + a.width / 2 - w / 2, y0 = a.top + a.height / 2 - w * .6, x1 = b.left + b.width / 2 - w / 2, y1 = b.top + b.height / 2 - w * .6;
+  const anim = v.animate([
+    {transform: `translate(${x0}px,${y0}px) scale(1)`, opacity: 1},
+    {transform: `translate(${(x0 + x1) / 2}px,${Math.min(y0, y1) - 120}px) scale(.55) rotate(-14deg)`, opacity: 1, offset: .5},
+    {transform: `translate(${x1}px,${y1}px) scale(.08) rotate(-30deg)`, opacity: .4}
+  ], {duration: 850, easing: "cubic-bezier(.5,0,.3,1)"});
+  anim.onfinish = () => { v.remove(); saltar(); };
+}
+
+function mensajeWA(items) {
+  let t = `Hola ${nombreMarca() || "equipo"} 👋 quiero hacer este pedido:\n\n`;
+  let s = 0;
+  for (const i of items) { const p = porId[i.id]; if (!p) continue; s += valor(p) * i.cant; t += `• ${p.nombre} (color ${i.color}${i.talla && i.talla !== "Única" ? ", talla " + i.talla : ""}) x${i.cant} — ${precio(valor(p) * i.cant)}\n`; }
+  const env = s >= ENVIO_GRATIS ? 0 : ENVIO;
+  t += `\nSubtotal: ${precio(s)}\nEnvío: ${env ? precio(env) : "Gratis"}\nTotal: ${precio(s + env)}\n\nMi nombre:\nCiudad y dirección:\nForma de pago (contraentrega, Nequi, Daviplata, PSE o tarjeta):`;
+  return "https://wa.me/" + WA + "?text=" + encodeURIComponent(t);
+}
+
+function pintarBolsa() {
+  bolsa = bolsa.filter(i => porId[i.id]);
+  const n = unidades();
+  $$("#cuenta, [data-cuenta]").forEach(c => c.textContent = n);
+  const s = subtotal(), falta = ENVIO_GRATIS - s;
+  $("#envio").innerHTML = (s === 0 ? "Envío gratis en compras desde <b>" + precio(ENVIO_GRATIS) + "</b>" : falta > 0 ? `Te faltan <b>${precio(falta)}</b> para el envío gratis` : "<b>¡Tienes envío gratis!</b> 🎉") + `<div class="barra-e"><i style="width:${ENVIO_GRATIS ? limita(s / ENVIO_GRATIS * 100, 0, 100) : 100}%"></i></div>`;
+  const lista = $("#bLista");
+  if (!bolsa.length) {
+    lista.innerHTML = `<div class="vacia"><b>Tu bolsa está vacía</b>Date una vuelta por el perchero.</div>`;
+    $("#bPie").innerHTML = `<button class="btn ancho" data-cerrar-bolsa data-ir="#perchero">Ir al perchero <span class="fl">→</span></button>`;
+    return;
+  }
+  lista.innerHTML = bolsa.map((i, k) => {
+    const p = porId[i.id];
+    const tallas = p.tallas.length > 1 ? `<select data-talla="${k}" aria-label="Talla">${p.tallas.map(t => `<option${t === i.talla ? " selected" : ""}>${esc(t)}</option>`).join("")}</select>` : "";
+    return `<div class="b-item"><div class="mini">${visual(p, i.color)}</div><div><h4>${esc(p.nombre)}</h4><div class="op">${esc(i.color)}${tallas ? " · Talla " + tallas : ""}</div><div class="b-fila"><div class="cant"><button data-menos="${k}" aria-label="Menos">−</button><span>${i.cant}</span><button data-mas="${k}" aria-label="Más">+</button></div><b>${precio(valor(p) * i.cant)}</b></div><button class="quitar" data-quitar="${k}">Quitar</button></div></div>`;
+  }).join("");
+  const env = s >= ENVIO_GRATIS ? 0 : ENVIO;
+  $("#bPie").innerHTML = `<div class="fila"><span>Subtotal</span><span>${precio(s)}</span></div><div class="fila"><span>Envío</span><span>${env ? precio(env) : "Gratis"}</span></div><div class="fila t"><span>Total</span><span>${precio(s + env)}</span></div><a class="btn ancho" href="${esc(mensajeWA(bolsa))}" target="_blank" rel="noopener">Finalizar pedido por WhatsApp <span class="fl">→</span></a><small>Pagas contraentrega, Nequi, Daviplata, PSE o tarjeta.</small>`;
+}
+$("#bLista").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const k = +(b.dataset.menos ?? b.dataset.mas ?? b.dataset.quitar);
+  if (b.dataset.mas !== undefined) bolsa[k].cant++;
+  else if (b.dataset.menos !== undefined) { bolsa[k].cant--; if (bolsa[k].cant < 1) bolsa.splice(k, 1); }
+  else if (b.dataset.quitar !== undefined) bolsa.splice(k, 1);
+  guardarBolsa(); pintarBolsa();
+});
+$("#bLista").addEventListener("change", e => {
+  const s = e.target.closest("[data-talla]"); if (!s) return;
+  const i = bolsa[+s.dataset.talla]; i.talla = s.value;
+  const igual = bolsa.findIndex(o => o !== i && o.id === i.id && o.color === i.color && o.talla === i.talla);
+  if (igual >= 0) { bolsa[igual].cant += i.cant; bolsa.splice(bolsa.indexOf(i), 1); }
+  guardarBolsa(); pintarBolsa();
+});
+const capaAbierta = () => !$("#ficha").hidden || !$("#bolsa").hidden || !$("#admin").hidden;
+function soltarCapa() { if (!capaAbierta()) document.body.classList.remove("trabado", "capa"); }
+function abrirBolsa() {
+  const b = $("#bolsa"), v = $("#veloBolsa");
+  b.hidden = v.hidden = false; document.body.classList.add("trabado", "capa");
+  requestAnimationFrame(() => requestAnimationFrame(() => { b.classList.add("abierta"); v.classList.add("vis"); }));
+  setTimeout(() => $("#cerrarBolsa").focus(), 60);
+}
+function cerrarBolsa() {
+  const b = $("#bolsa"), v = $("#veloBolsa");
+  b.classList.remove("abierta"); v.classList.remove("vis");
+  setTimeout(() => { b.hidden = v.hidden = true; soltarCapa(); }, 550);
+}
+$("#abrirBolsa").addEventListener("click", abrirBolsa);
+$$("[data-bolsa]").forEach(b => b.addEventListener("click", abrirBolsa));
+$("#cerrarBolsa").addEventListener("click", cerrarBolsa);
+$("#veloBolsa").addEventListener("click", cerrarBolsa);
+$("#bPie").addEventListener("click", e => { const b = e.target.closest("[data-cerrar-bolsa]"); if (!b) return; cerrarBolsa(); if (!$("#ficha").hidden) cerrarFicha(); setTimeout(() => $(b.dataset.ir)?.scrollIntoView({behavior: "smooth"}), 300); });
+
+/* ───────── Portada: calle que se revela, o foto/video del dueño ───────── */
+function portada() {
+  const sec = $("#intro"), cont = $(".intro-in"), esc2 = $("#escena"), velo = $("#velo"), fondo = $("#fondo"), medio = $("#medio");
+  const ctx = esc2.getContext("2d"), v = velo.getContext("2d");
+  let W = 0, H = 0, dpr = 1, lejos = [], cerca = [], gente = [], granoPat = null, ultimo = null, ultMov = -1e9, fantasma = null, activo = true, t0 = performance.now(), antes = 0, conMedio = false, urlVideo = null;
+  if (!FINO) $("#pista").textContent = "(Pasa el dedo)";
+  const nueva = (azar, d = Math.random()) => { const dir = Math.random() < .5 ? -1 : 1; return {d, dir, x: azar ? Math.random() * W : (dir > 0 ? -60 : W + 60), v: 16 + Math.random() * 20, f: Math.random() * 6.28, gris: Math.random(), bolso: Math.random() < .3, capota: Math.random() < .45}; };
+  function armar() {
+    lejos = []; let x = -20;
+    while (x < W + 20) { const w = 40 + Math.random() * 90; lejos.push({x, w, h: H * (.12 + Math.random() * .26)}); x += w + 4; }
+    cerca = []; x = -40;
+    while (x < W + 40) {
+      const w = 90 + Math.random() * 170, h = H * (.26 + Math.random() * .3), cols = Math.max(2, Math.floor(w / 26)), filas = Math.max(2, Math.floor(h / 30)), ven = [];
+      for (let i = 0; i < cols; i++) for (let j = 0; j < filas; j++) if (Math.random() < .85) ven.push({i, j, on: Math.random() < .3, f: Math.random()});
+      cerca.push({x, w, h, cols, filas, ven}); x += w + 10 + Math.random() * 40;
+    }
+    const n = Math.round(limita(W / 45, 10, 30)); gente = [];
+    for (let i = 0; i < n; i++) gente.push(nueva(true));
+    const g = document.createElement("canvas"); g.width = g.height = 160; const gc = g.getContext("2d"), im = gc.createImageData(160, 160);
+    for (let i = 0; i < im.data.length; i += 4) { const c = Math.random() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = c; im.data[i + 3] = Math.random() * 55; }
+    gc.putImageData(im, 0, 0); granoPat = ctx.createPattern(g, "repeat");
+  }
+  function cubrir() { v.globalCompositeOperation = "source-over"; v.fillStyle = "#0a0a0a"; v.fillRect(0, 0, W, H); }
+  function medir(forzar) {
+    const r = cont.getBoundingClientRect();
+    if (!forzar && Math.abs(r.width - W) < 2 && Math.abs(r.height - H) < 140) return;
+    W = r.width; H = r.height; dpr = Math.min(devicePixelRatio || 1, FINO ? 1.5 : 1.25);
+    for (const c of [esc2, velo]) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); v.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cubrir(); armar();
+  }
+  const radio = () => Math.max(W, H) * (FINO ? .11 : .17);
+  function pincel(x, y, previo) {
+    if (!T.portada.revelar) return;
+    const r = radio(), pasos = previo ? Math.ceil(Math.hypot(x - previo.x, y - previo.y) / (r * .25)) : 1;
+    v.globalCompositeOperation = "destination-out";
+    for (let s = 1; s <= pasos; s++) {
+      const px = previo ? previo.x + (x - previo.x) * s / pasos : x, py = previo ? previo.y + (y - previo.y) * s / pasos : y;
+      const g = v.createRadialGradient(px, py, 0, px, py, r);
+      g.addColorStop(0, "rgba(0,0,0,.9)"); g.addColorStop(.55, "rgba(0,0,0,.45)"); g.addColorStop(1, "rgba(0,0,0,0)");
+      v.fillStyle = g; v.beginPath(); v.arc(px, py, r, 0, 6.2832); v.fill();
+    }
+  }
+  function persona(p, x, y, h) {
+    const k = Math.round(72 - p.d * 64 + p.gris * 12), col = `rgb(${k},${k},${k})`, sw = Math.sin(p.f) * .42;
+    ctx.save(); ctx.translate(x, y);
+    ctx.fillStyle = "rgba(0,0,0,.35)"; ctx.beginPath(); ctx.ellipse(0, 0, h * .16, h * .035, 0, 0, 6.2832); ctx.fill();
+    ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.lineWidth = h * .085; const cad = -h * .47;
+    for (const sg of [1, -1]) { const a = sw * sg, kx = Math.sin(a) * h * .24, ky = cad + Math.cos(a) * h * .24; ctx.beginPath(); ctx.moveTo(0, cad); ctx.lineTo(kx, ky); ctx.lineTo(kx + Math.sin(a - Math.max(0, -a) * .8) * h * .22, ky + h * .23 * Math.cos(a * .5)); ctx.stroke(); }
+    ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(-h * .125, -h * .86, h * .25, h * .43, h * .07); else ctx.rect(-h * .125, -h * .86, h * .25, h * .43); ctx.fill();
+    ctx.lineWidth = h * .07;
+    for (const sg of [1, -1]) { const a = -sw * sg * .8; ctx.beginPath(); ctx.moveTo(0, -h * .8); ctx.lineTo(Math.sin(a) * h * .3, -h * .8 + Math.cos(a) * h * .33); ctx.stroke(); }
+    ctx.beginPath(); ctx.arc(0, -h * .94, h * .075, 0, 6.2832); ctx.fill();
+    if (p.capota) { ctx.beginPath(); ctx.arc(0, -h * .92, h * .1, Math.PI * .95, Math.PI * 2.05); ctx.fill(); }
+    if (p.bolso) ctx.fillRect(p.dir > 0 ? -h * .2 : h * .1, -h * .62, h * .1, h * .13);
+    ctx.strokeStyle = "rgba(255,255,255,.13)"; ctx.lineWidth = Math.max(1, h * .012);
+    ctx.beginPath(); ctx.moveTo(-p.dir * h * .125, -h * .83); ctx.lineTo(-p.dir * h * .125, -h * .47); ctx.stroke();
+    ctx.restore();
+  }
+  function calle(t, dt) {
+    const hz = H * .5;
+    let g = ctx.createLinearGradient(0, 0, 0, hz); g.addColorStop(0, "#111"); g.addColorStop(1, "#4a4a4a");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, hz + 1);
+    ctx.fillStyle = "#303030"; for (const b of lejos) ctx.fillRect(b.x, hz - b.h, b.w, b.h);
+    for (const b of cerca) {
+      const y = hz - b.h; ctx.fillStyle = "#191919"; ctx.fillRect(b.x, y, b.w, b.h);
+      ctx.fillStyle = "rgba(255,255,255,.06)"; ctx.fillRect(b.x, y, b.w, 2);
+      const cw = b.w / b.cols, ch = b.h / b.filas;
+      for (const w of b.ven) {
+        if (Math.random() < .0006) w.on = !w.on;
+        ctx.fillStyle = w.on ? `rgba(236,234,226,${.42 + .08 * Math.sin(t * 3 + w.f * 20)})` : "rgba(255,255,255,.035)";
+        ctx.fillRect(b.x + w.i * cw + cw * .25, y + w.j * ch + ch * .3, cw * .5, ch * .45);
+      }
+    }
+    if (T.mural) { ctx.save(); ctx.font = `400 ${Math.round(Math.min(W * .22, H * .17))}px Anton, Impact, sans-serif`; ctx.textAlign = "center"; ctx.strokeStyle = "rgba(255,255,255,.2)"; ctx.lineWidth = 1.5; ctx.strokeText(String(T.mural).toUpperCase(), W / 2, hz - H * .07); ctx.restore(); }
+    for (const [lx, ly] of [[W * .14, hz - H * .2], [W * .86, hz - H * .24]]) {
+      const lg = ctx.createRadialGradient(lx, ly, 0, lx, ly, H * .28); lg.addColorStop(0, "rgba(255,255,240,.34)"); lg.addColorStop(1, "rgba(255,255,240,0)");
+      ctx.fillStyle = lg; ctx.fillRect(lx - H * .3, ly - H * .3, H * .6, H * .6);
+      ctx.fillStyle = "#1a1a1a"; ctx.fillRect(lx - 2, ly, 4, hz - ly + H * .1);
+      ctx.fillStyle = "rgba(255,255,235,.9)"; ctx.beginPath(); ctx.arc(lx, ly, 4, 0, 6.2832); ctx.fill();
+    }
+    g = ctx.createLinearGradient(0, hz, 0, H); g.addColorStop(0, "#2c2c2c"); g.addColorStop(1, "#080808");
+    ctx.fillStyle = g; ctx.fillRect(0, hz, W, H - hz);
+    ctx.strokeStyle = "rgba(255,255,255,.06)"; ctx.lineWidth = 1;
+    for (let i = -9; i <= 9; i++) { ctx.beginPath(); ctx.moveTo(W / 2 + i * W * .02, hz); ctx.lineTo(W / 2 + i * W * .22, H); ctx.stroke(); }
+    const cy = hz + (H - hz) * .5, ch = (H - hz) * .17;
+    ctx.fillStyle = "rgba(235,235,235,.13)";
+    for (let i = -2; i < 18; i++) { const x0 = i * W / 14, d0 = (x0 - W / 2) * .14; ctx.beginPath(); ctx.moveTo(x0, cy); ctx.lineTo(x0 + W * .032, cy); ctx.lineTo(x0 + W * .032 + d0 + W * .006, cy + ch); ctx.lineTo(x0 + d0 - W * .006, cy + ch); ctx.fill(); }
+    gente.sort((a, b) => a.d - b.d);
+    for (const p of gente) {
+      const s = (.45 + p.d * 1.3) * H / 900;
+      if (!QUIETO) { p.x += p.dir * p.v * s * dt * 2.4; p.f += dt * 6.5; }
+      if (p.x < -90 || p.x > W + 90) Object.assign(p, nueva(false, p.d));
+      persona(p, p.x, hz + (H - hz) * (.1 + p.d * .84), 150 * s);
+    }
+    if (granoPat) { ctx.save(); ctx.globalAlpha = .55; ctx.translate(-Math.random() * 160, -Math.random() * 160); ctx.fillStyle = granoPat; ctx.fillRect(0, 0, W + 160, H + 160); ctx.restore(); }
+    g = ctx.createRadialGradient(W / 2, H * .55, H * .2, W / 2, H * .55, Math.max(W, H) * .75); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,.65)");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  }
+  function cuadro(ahora) {
+    if (!activo) return;
+    requestAnimationFrame(cuadro);
+    const t = (ahora - t0) / 1000, dt = Math.min(.05, (ahora - (antes || ahora)) / 1000); antes = ahora;
+    if (!conMedio) calle(t, dt);
+    if (!T.portada.revelar) return;
+    v.globalCompositeOperation = "source-over"; v.fillStyle = "rgba(10,10,10,.035)"; v.fillRect(0, 0, W, H);
+    if (ahora - ultMov > 1600 && !QUIETO) {
+      const p = {x: W / 2 + Math.sin(t * .62) * W * .3, y: H * .5 + Math.sin(t * 1.07) * H * .17};
+      pincel(p.x, p.y, fantasma); fantasma = p;
+    } else fantasma = null;
+  }
+  function mover(x, y) { const r = cont.getBoundingClientRect(); const p = {x: x - r.left, y: y - r.top}; pincel(p.x, p.y, ultimo); ultimo = p; ultMov = performance.now(); }
+  cont.addEventListener("pointermove", e => { if (e.pointerType === "mouse" || e.pointerType === "pen") mover(e.clientX, e.clientY); });
+  cont.addEventListener("pointerleave", () => ultimo = null);
+  cont.addEventListener("touchstart", e => { ultimo = null; const t = e.touches[0]; mover(t.clientX, t.clientY); }, {passive: true});
+  cont.addEventListener("touchmove", e => { const t = e.touches[0]; mover(t.clientX, t.clientY); }, {passive: true});
+  cont.addEventListener("touchend", () => ultimo = null, {passive: true});
+  medir(true);
+  addEventListener("resize", () => medir(false));
+  new IntersectionObserver(([e]) => { const era = activo; activo = e.isIntersecting; if (activo && !era) { antes = 0; requestAnimationFrame(cuadro); } }).observe(sec);
+  requestAnimationFrame(cuadro);
+  const logo = $(".intro-logo"), pie = $(".intro-pie");
+  let firma = "";
+  return {
+    scroll() {
+      const q = limita(scrollY / Math.max(1, sec.offsetHeight - innerHeight), 0, 1);
+      logo.style.transform = `translateY(${-q * 90}px) scale(${1 - q * .12})`; logo.style.opacity = 1 - q * 1.4;
+      pie.style.opacity = 1 - q * 2; fondo.style.transform = `scale(${1 + q * .14})`;
+    },
+    aplicar() {
+      const P = T.portada;
+      $("#oscuro").style.opacity = P.tipo === "dibujo" ? 0 : limita(Number(P.oscuridad) || 0, 0, .9);
+      velo.style.display = P.revelar ? "" : "none";
+      $("#pista").hidden = !P.revelar;
+      cont.dataset.cursor = P.revelar ? "Revela" : "";
+      const nuevaFirma = P.tipo + "|" + (P.tipo === "foto" ? (P.foto || "").length + (P.foto || "").slice(-40) : P.tipo === "video" ? (videoBlob ? videoBlob.size : (P.videoData || "").length) : "");
+      if (nuevaFirma === firma) return;
+      firma = nuevaFirma;
+      if (urlVideo) { URL.revokeObjectURL(urlVideo); urlVideo = null; }
+      medio.innerHTML = ""; conMedio = false;
+      if (P.tipo === "foto" && seguroURL(P.foto)) {
+        const im = new Image(); im.alt = ""; im.src = seguroURL(P.foto); medio.appendChild(im); conMedio = true;
+      } else if (P.tipo === "video" && (videoBlob || seguroURL(P.videoData))) {
+        const vd = document.createElement("video"); vd.muted = true; vd.defaultMuted = true; vd.loop = true; vd.playsInline = true; vd.autoplay = true;
+        vd.setAttribute("muted", ""); vd.setAttribute("playsinline", ""); vd.setAttribute("aria-hidden", "true");
+        vd.src = videoBlob ? (urlVideo = URL.createObjectURL(videoBlob)) : seguroURL(P.videoData);
+        medio.appendChild(vd); vd.play().catch(() => {}); conMedio = true;
+      }
+      esc2.style.visibility = conMedio ? "hidden" : "";
+      cubrir();
+    }
+  };
+}
+
+/* ───────── Perchero con física ───────── */
+const RACK = {items: []};
+function pintarPerchero() {
+  const riel = $("#riel");
+  const lista = T.perchero.filter(([id, c]) => porId[id] && porId[id].activo !== false && porId[id].colores.includes(c));
+  riel.innerHTML = lista.map(([id, color]) => { const p = porId[id]; return `<button class="colg" data-id="${esc(id)}" data-color="${esc(color)}" aria-label="${esc(p.nombre)}, ${esc(color)}, ${precio(valor(p))}"><span class="gancho">${GANCHO}</span><span class="ropa">${visual(p, color)}</span><span class="etq">${esc(p.nombre)}<b>${precio(valor(p))}</b></span></button>`; }).join("");
+  RACK.items = $$(".colg", riel).map((el, i) => ({el, a: (Math.random() - .5) * .2, w: 0, i}));
+  $("#percheroEti").textContent = `${T.textos.percheroEti} · ${lista.length} ${lista.length === 1 ? "pieza" : "piezas"}`;
+  RACK.x = 0;
+}
+function perchero() {
+  const rack = $("#rack"), riel = $("#riel");
+  let vx = 0, prevX = 0, prevV = 0, arrastra = false, inicio = null, movido = false, objetivo = null, ultT = 0, ultPx = 0, visible = false;
+  RACK.x = 0;
+  const minX = () => Math.min(0, rack.clientWidth - riel.scrollWidth);
+  rack.addEventListener("pointerdown", e => { if (e.button > 0) return; inicio = {x: e.clientX, y: e.clientY, rx: RACK.x}; movido = false; objetivo = null; ultPx = e.clientX; ultT = performance.now(); });
+  addEventListener("pointermove", e => {
+    if (inicio) {
+      const dx = e.clientX - inicio.x, dy = e.clientY - inicio.y;
+      if (!arrastra && Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(dy)) { arrastra = true; movido = true; rack.classList.add("arrastrando"); $("#ayudaRack").style.opacity = .3; }
+      if (arrastra) {
+        let nx = inicio.rx + dx; const m = minX();
+        if (nx > 0) nx *= .35; if (nx < m) nx = m + (nx - m) * .35;
+        const ahora = performance.now(); vx = (e.clientX - ultPx) / Math.max(8, ahora - ultT) * 16; ultPx = e.clientX; ultT = ahora; RACK.x = nx;
+      }
+    } else if (visible && e.pointerType === "mouse") {
+      const r = rack.getBoundingClientRect(); if (e.clientY < r.top || e.clientY > r.bottom) return;
+      for (const it of RACK.items) { const b = it.el.getBoundingClientRect(); if (e.clientX > b.left && e.clientX < b.right) it.w += limita(e.movementX || 0, -40, 40) * .0012; }
+    }
+  });
+  const soltar = () => { if (!inicio) return; inicio = null; if (arrastra) { arrastra = false; rack.classList.remove("arrastrando"); } };
+  addEventListener("pointerup", soltar); addEventListener("pointercancel", () => { inicio = null; arrastra = false; rack.classList.remove("arrastrando"); });
+  rack.addEventListener("wheel", e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); objetivo = null; vx = -e.deltaX * .6; } }, {passive: false});
+  riel.addEventListener("click", e => { const c = e.target.closest(".colg"); if (!c || movido) { movido = false; return; } abrirFicha(c.dataset.id, c.dataset.color); });
+  const paso = () => (RACK.items[0]?.el.offsetWidth || 200) * 2.2;
+  $("#rackIzq").addEventListener("click", () => objetivo = limita(RACK.x + paso(), minX(), 0));
+  $("#rackDer").addEventListener("click", () => objetivo = limita(RACK.x - paso(), minX(), 0));
+  new IntersectionObserver(([e]) => visible = e.isIntersecting).observe(rack);
+  const prog = $("#progRack");
+  (function bucle(t) {
+    requestAnimationFrame(bucle);
+    if (!visible) return;
+    const m = minX();
+    if (!arrastra) {
+      if (objetivo !== null) { const d = objetivo - RACK.x; vx = d * .12; if (Math.abs(d) < .5) { RACK.x = objetivo; vx = 0; objetivo = null; } }
+      else vx *= .94;
+      RACK.x += vx;
+      if (RACK.x > 0) { RACK.x += (0 - RACK.x) * .15; vx *= .5; } if (RACK.x < m) { RACK.x += (m - RACK.x) * .15; vx *= .5; }
+    }
+    const vel = RACK.x - prevX, acel = vel - prevV; prevX = RACK.x; prevV = vel;
+    riel.style.transform = `translate3d(${RACK.x}px,0,0)`;
+    const total = riel.scrollWidth || 1, ancho = rack.clientWidth;
+    prog.style.width = limita(ancho / total * 100, 8, 100) + "%"; prog.style.transform = `translateX(${m ? (RACK.x / m) * (100 / limita(ancho / total, .08, 1) - 100) : 0}%)`;
+    for (const it of RACK.items) {
+      const brisa = QUIETO ? 0 : Math.sin(t / 1300 + it.i * 1.7) * .0006;
+      it.w += -it.a * .012 - limita(acel, -30, 30) * .0042 + brisa; it.w *= .955; it.a = limita(it.a + it.w, -.7, .7);
+      it.el.style.transform = `rotate(${(it.a * 57.3).toFixed(2)}deg)`;
+    }
+  })(0);
+}
+
+/* ───────── El look ───────── */
+let lookPop = null;
+const lookItems = () => T.look.map((l, k) => l && porId[l.id] && porId[l.id].activo !== false ? {...l, color: porId[l.id].colores.includes(l.color) ? l.color : porId[l.id].colores[0], k, pos: LOOK_POS[k] || LOOK_POS[0]} : null).filter(Boolean);
+function pintarLook() {
+  const escena = $("#lookEsc"), lista = $("#lookLista"), items = lookItems();
+  $("#look").hidden = !items.length;
+  escena.innerHTML = items.map(l => { const p = porId[l.id], o = l.pos; return `<div class="pieza" data-k="${l.k}" style="left:${o.x}%;top:${o.y}%;width:${o.w}%"><span class="flota" style="animation-delay:${-l.k * 1.3}s">${visual(p, l.color)}</span></div><button class="punto" data-k="${l.k}" style="left:${o.x + o.w * .5}%;top:${o.y + o.w * (p.tipo === "gorra" || p.tipo === "tenis" ? .45 : .5)}%" aria-label="Ver ${esc(p.nombre)}">${items.indexOf(l) + 1}</button>`; }).join("");
+  lista.innerHTML = items.map(l => { const p = porId[l.id]; return `<li data-k="${l.k}"><input type="checkbox" checked aria-label="Incluir ${esc(p.nombre)}"><div class="mini">${visual(p, l.color)}</div><div class="n">${esc(p.nombre)}<small>${esc(l.color)}</small></div><b>${precio(valor(p))}</b></li>`; }).join("");
+  lookTotal(); lookPop = null;
+}
+function lookTotal() {
+  const lista = $("#lookLista"), items = lookItems(); let s = 0, n = 0;
+  $$("li", lista).forEach(li => { if ($("input", li).checked) { const l = items.find(i => i.k === +li.dataset.k); if (l) { s += valor(porId[l.id]); n++; } } });
+  $("#lookTotal").textContent = precio(s);
+  $("#lookAgregar").innerHTML = n ? `Agregar ${n === items.length ? "el look completo" : n + (n === 1 ? " pieza" : " piezas")} <span class="fl">→</span>` : "Elige al menos una pieza";
+  $("#lookAgregar").disabled = !n;
+}
+function elLook() {
+  const escena = $("#lookEsc"), lista = $("#lookLista");
+  lista.addEventListener("change", lookTotal);
+  lista.addEventListener("click", e => { if (e.target.closest("input")) return; const li = e.target.closest("li"); if (li) mostrar(+li.dataset.k); });
+  function mostrar(k) {
+    lookPop?.remove(); $$(".punto", escena).forEach(p => p.classList.toggle("activo", +p.dataset.k === k));
+    $$("li", lista).forEach(li => li.classList.toggle("luz", +li.dataset.k === k));
+    const l = lookItems().find(i => i.k === k); if (!l) return;
+    const p = porId[l.id], punto = $(`.punto[data-k="${k}"]`, escena);
+    lookPop = document.createElement("div"); lookPop.className = "pop";
+    const arriba = parseFloat(punto.style.top);
+    lookPop.style.left = limita(parseFloat(punto.style.left), 22, 78) + "%"; lookPop.style.top = arriba + "%"; if (arriba < 45) lookPop.classList.add("abajo");
+    lookPop.innerHTML = `<b>${esc(p.nombre)}</b>${esc(l.color)} · ${precio(valor(p))}<button>Ver prenda</button>`;
+    $("button", lookPop).onclick = () => abrirFicha(l.id, l.color);
+    escena.appendChild(lookPop);
+  }
+  escena.addEventListener("click", e => { const b = e.target.closest(".punto, .pieza"); if (b) mostrar(+b.dataset.k); else { lookPop?.remove(); lookPop = null; $$(".punto", escena).forEach(p => p.classList.remove("activo")); } });
+  if (FINO && !QUIETO) {
+    escena.addEventListener("pointermove", e => { const r = escena.getBoundingClientRect(), nx = (e.clientX - r.left) / r.width - .5, ny = (e.clientY - r.top) / r.height - .5; $$(".pieza", escena).forEach((p, i) => { const d = 10 + i * 7; p.style.transform = `translate(${-nx * d}px,${-ny * d}px)`; }); });
+    escena.addEventListener("pointerleave", () => $$(".pieza", escena).forEach(p => p.style.transform = ""));
+  }
+  $("#lookAgregar").addEventListener("click", () => {
+    let n = 0; const items = lookItems();
+    $$("li", lista).forEach(li => { if (!$("input", li).checked) return; const l = items.find(i => i.k === +li.dataset.k); if (!l) return; const p = porId[l.id]; const t = p.tallas.length > 1 ? p.tallas[Math.floor((p.tallas.length - 1) / 2)] : p.tallas[0]; agregar(l.id, l.color, t, 1, $(`.pieza[data-k="${l.k}"]`, escena)); n++; });
+    if (n) aviso("Agregamos el look a tu bolsa. Revisa las tallas antes de pedir.");
+  });
+}
+
+/* ───────── Colección ───────── */
+const tarjeta = p => `<article class="card" data-cat="${esc(p.cat)}" data-id="${esc(p.id)}">
+  <div class="card-img" data-cursor="Ver" tabindex="0" role="button" aria-label="Ver ${esc(p.nombre)}">${p.oferta ? `<span class="badge">-${Math.round((1 - p.oferta / p.precio) * 100)}%</span>` : p.nuevo ? `<span class="badge blanca">Nuevo</span>` : ""}
+    <div class="card-svg">${visual(p, p.colores[0])}</div>
+    <button class="rapido" aria-label="Agregar ${esc(p.nombre)} a la bolsa"><span class="txt">+ Agregar rápido</span><span class="mas">+</span></button>
+  </div>
+  <div class="card-info"><h3>${esc(p.nombre)}</h3><div class="pr">${precio(valor(p))}${p.oferta ? `<s>${precio(p.precio)}</s>` : ""}</div>
+  <div class="dots">${p.colores.map((c, i) => `<button class="dot${i ? "" : " activo"}" data-color="${esc(c)}" style="background:${fondoColor(c)}" aria-label="Color ${esc(c)}"></button>`).join("")}</div></div>
+</article>`;
+function enlazarTarjetas(caja) {
+  caja.addEventListener("click", e => {
+    const card = e.target.closest(".card"); if (!card) return;
+    const p = porId[card.dataset.id]; if (!p) return;
+    const color = $(".dot.activo", card)?.dataset.color || p.colores[0];
+    const dot = e.target.closest(".dot");
+    if (dot) { $$(".dot", card).forEach(d => d.classList.toggle("activo", d === dot)); const s = $(".card-svg", card); s.animate([{opacity: 1}, {opacity: 0, transform: "scale(.94)"}], {duration: 160}).onfinish = () => { s.innerHTML = visual(p, dot.dataset.color); s.animate([{opacity: 0, transform: "scale(.94)"}, {opacity: 1}], {duration: 260}); }; return; }
+    const talla = e.target.closest("[data-t]");
+    if (talla) { agregar(p.id, color, talla.dataset.t, 1, $(".card-svg", card)); aviso(`${p.nombre} (${color}, talla ${talla.dataset.t}) en tu bolsa`); talla.parentElement.remove(); return; }
+    if (e.target.closest(".rapido")) {
+      e.stopPropagation();
+      if (p.tallas.length === 1) { agregar(p.id, color, p.tallas[0], 1, $(".card-svg", card)); aviso(`${p.nombre} en tu bolsa`); return; }
+      const img = $(".card-img", card); $(".card-tallas", img)?.remove();
+      img.insertAdjacentHTML("beforeend", `<div class="card-tallas"><small>Elige tu talla</small>${p.tallas.map(t => `<button data-t="${esc(t)}">${esc(t)}</button>`).join("")}</div>`);
+      return;
+    }
+    if (e.target.closest(".card-tallas")) return;
+    if (e.target.closest(".card-img")) abrirFicha(p.id, color);
+  });
+  caja.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches(".card-img")) { e.preventDefault(); const card = e.target.closest(".card"); abrirFicha(card.dataset.id, $(".dot.activo", card)?.dataset.color); } });
+}
+function pintarColeccion() {
+  const rej = $("#rejilla");
+  rej.innerHTML = PRODUCTOS.map(tarjeta).join("") || `<p style="color:var(--suave)">Todavía no hay productos. Agrégalos desde el panel admin.</p>`;
+  const cats = ["Todo", ...new Set(PRODUCTOS.map(p => p.cat).filter(Boolean))];
+  $("#filtros").innerHTML = cats.map((c, i) => `<button class="chip${i ? "" : " activo"}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
+}
+function coleccion() {
+  const rej = $("#rejilla");
+  enlazarTarjetas(rej);
+  $("#filtros").addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    $$(".chip").forEach(c => c.classList.toggle("activo", c === b));
+    const cards = $$(".card", rej), antes = new Map(cards.map(c => [c, c.hidden ? null : c.getBoundingClientRect()]));
+    cards.forEach(c => c.hidden = b.dataset.cat !== "Todo" && c.dataset.cat !== b.dataset.cat);
+    if (QUIETO) return;
+    cards.forEach(c => {
+      if (c.hidden) return; const a = antes.get(c), d = c.getBoundingClientRect();
+      if (!a) c.animate([{opacity: 0, transform: "scale(.92) translateY(20px)"}, {opacity: 1, transform: "none"}], {duration: 500, easing: "cubic-bezier(.2,.8,.2,1)"});
+      else if (a.left !== d.left || a.top !== d.top) c.animate([{transform: `translate(${a.left - d.left}px,${a.top - d.top}px)`}, {transform: "none"}], {duration: 600, easing: "cubic-bezier(.2,.8,.2,1)"});
+    });
+  });
+}
+
+/* ───────── Ficha de producto ───────── */
+const F = {p: null, color: null, talla: null, cant: 1};
+const TABLA_TALLAS = `<table class="tabla"><tr><th>Talla</th><th>Pecho</th><th>Largo</th></tr><tr><td>S</td><td>104 cm</td><td>68 cm</td></tr><tr><td>M</td><td>110 cm</td><td>70 cm</td></tr><tr><td>L</td><td>116 cm</td><td>72 cm</td></tr><tr><td>XL</td><td>122 cm</td><td>74 cm</td></tr></table><p style="margin:10px 0 0">Corte amplio: si te gusta más ajustado, pide una talla menos.</p>`;
+const TABLA_PANT = `<table class="tabla"><tr><th>Talla</th><th>Cintura</th><th>Largo</th></tr><tr><td>28</td><td>72 cm</td><td>104 cm</td></tr><tr><td>30</td><td>77 cm</td><td>105 cm</td></tr><tr><td>32</td><td>82 cm</td><td>106 cm</td></tr><tr><td>34</td><td>87 cm</td><td>107 cm</td></tr><tr><td>36</td><td>92 cm</td><td>108 cm</td></tr></table>`;
+const TABLA_CALZADO = `<table class="tabla"><tr><th>Talla</th><th>Pie</th></tr>${[37,38,39,40,41,42,43].map((t, i) => `<tr><td>${t}</td><td>${(23.5 + i * .5).toFixed(1)} cm</td></tr>`).join("")}</table>`;
+function pintarGrande(animar) {
+  const g = $("#fGrande");
+  const poner2 = () => { g.innerHTML = visual(F.p, F.color); $("#cercaSvg").innerHTML = visual(F.p, F.color); };
+  if (!animar || QUIETO) { poner2(); return; }
+  g.classList.add("cambia"); setTimeout(() => { poner2(); g.classList.remove("cambia"); }, 220);
+}
+function pintarCompra() {
+  const p = F.p;
+  $("#fColorTxt").textContent = F.color;
+  $("#fColores").innerHTML = p.colores.map(c => `<button class="${c === F.color ? "activo" : ""}" data-c="${esc(c)}" style="background:${fondoColor(c)}" aria-label="Color ${esc(c)}" aria-pressed="${c === F.color}"></button>`).join("");
+  $("#fTallas").innerHTML = p.tallas.map(t => `<button class="${t === F.talla ? "activo" : ""}" data-t="${esc(t)}" aria-pressed="${t === F.talla}">${esc(t)}</button>`).join("");
+  $("#fTallaTxt").textContent = F.talla ? (F.talla === "Única" ? "Talla única" : "Talla " + F.talla) : "Elige tu talla";
+  $("#fCant").textContent = F.cant;
+  $("#fWa").href = mensajeWA([{id: p.id, color: F.color, talla: F.talla || "por definir", cant: F.cant}]);
+}
+function puntosCerca(p) {
+  const textos = (p.cerca || []).map(s => String(s || "").trim());
+  const pos = fotoDe(p, F.color) ? CERCA_FOTO : (CERCA[p.tipo] || CERCA_FOTO);
+  return pos.map((q, i) => [q[0], q[1], q[2], textos[i]]).filter(q => q[3]);
+}
+function abrirFicha(id, color, sinHistoria) {
+  const p = porId[id]; if (!p || p.activo === false) return;
+  if (!$("#admin").hidden) cerrarAdmin(true);
+  F.p = p; F.color = p.colores.includes(color) ? color : p.colores[0]; F.talla = p.tallas.length === 1 ? p.tallas[0] : null; F.cant = 1;
+  $("#fNombre").textContent = p.nombre; $("#fNombreM").textContent = p.nombre; $("#fMigas").textContent = (nombreMarca() || "Tienda") + " / " + p.cat;
+  $("#fRef").textContent = "Ref. " + String(p.id).toUpperCase();
+  $("#fPrecio").innerHTML = precio(valor(p)) + (p.oferta ? `<s>${precio(p.precio)}</s>` : "");
+  $("#fAhorro").hidden = !p.oferta; if (p.oferta) $("#fAhorro").textContent = "Ahorras " + precio(p.precio - p.oferta);
+  $("#fDesc").textContent = p.desc || "";
+  const tabla = p.tallas.length === 1 ? "<p style='margin:0'>Talla única.</p>" : /^\d+$/.test(p.tallas[0]) ? (Number(p.tallas[0]) < 37 ? TABLA_PANT : TABLA_CALZADO) : TABLA_TALLAS;
+  $("#fAcordeon").innerHTML = `<details open><summary>Detalles del producto</summary><div class="cont"><ul>${p.detalles.map(d => `<li>${esc(d)}</li>`).join("") || "<li>" + esc(p.desc || "") + "</li>"}</ul></div></details><details id="acc-tallas"><summary>Guía de tallas</summary><div class="cont">${tabla}</div></details><details id="acc-envios"><summary>Envíos</summary><div class="cont">Enviamos a toda Colombia con guía de rastreo. Ciudades principales: 1 a 2 días hábiles; resto del país: 2 a 4. Envío ${precio(ENVIO)}${ENVIO_GRATIS ? ", gratis desde " + precio(ENVIO_GRATIS) : ""}.</div></details><details id="acc-cambios"><summary>Cambios y devoluciones</summary><div class="cont">Tienes 30 días para cambiar tu talla o color (prenda sin uso y con etiquetas). Derecho de retracto de 5 días hábiles según la Ley 1480 de 2011.</div></details><details><summary>Cuidado</summary><div class="cont">Lava a máquina en agua fría, al revés y con colores similares. No uses blanqueador ni secadora.</div></details>`;
+  pintarGrande(false); pintarCompra();
+  const pts = puntosCerca(p);
+  $("#cerca").hidden = !pts.length;
+  $("#cercaBarra").innerHTML = pts.map(() => "<i></i>").join("");
+  $("#fRel").innerHTML = PRODUCTOS.filter(o => o.id !== p.id && o.cat !== p.cat).slice(0, 4).map(tarjeta).join("");
+  const f = $("#ficha");
+  if (f.hidden) { f.hidden = false; document.body.classList.add("trabado", "capa"); requestAnimationFrame(() => requestAnimationFrame(() => f.classList.add("abierta"))); }
+  f.scrollTo({top: 0}); acercar();
+  if (!sinHistoria) { try { history.pushState({ficha: id}, "", "#p-" + encodeURIComponent(id) + "-" + encodeURIComponent(F.color)); } catch (e) {} }
+  setTimeout(() => $("#fVolver").focus({preventScroll: true}), 80);
+}
+function cerrarFicha() {
+  const f = $("#ficha"); if (f.hidden) return;
+  f.classList.remove("abierta");
+  setTimeout(() => { f.hidden = true; soltarCapa(); }, 650);
+}
+$("#fVolver").addEventListener("click", () => { if (history.state && history.state.ficha) history.back(); else { limpiarHash(); cerrarFicha(); } });
+function limpiarHash() { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }
+addEventListener("popstate", ruta);
+addEventListener("hashchange", ruta);
+function ruta() {
+  if (location.hash === "#admin") { abrirAdmin(); return; }
+  if (!$("#admin").hidden) cerrarAdmin(true);
+  const m = location.hash.match(/^#p-([^-]+)(?:-(.+))?$/);
+  const id = m ? decodeURIComponent(m[1]) : null;
+  if (id && porId[id]) { if (!(F.p && F.p.id === id && !$("#ficha").hidden)) abrirFicha(id, m[2] ? decodeURIComponent(m[2]) : null, true); } else cerrarFicha();
+}
+$("#fColores").addEventListener("click", e => { const b = e.target.closest("[data-c]"); if (!b || b.dataset.c === F.color) return; F.color = b.dataset.c; pintarCompra(); pintarGrande(true); });
+$("#fTallas").addEventListener("click", e => { const b = e.target.closest("[data-t]"); if (!b) return; F.talla = b.dataset.t; pintarCompra(); });
+$("#fMenos").addEventListener("click", () => { F.cant = Math.max(1, F.cant - 1); pintarCompra(); });
+$("#fMas").addEventListener("click", () => { F.cant = Math.min(10, F.cant + 1); pintarCompra(); });
+$("#fAgregar").addEventListener("click", () => {
+  if (!F.talla) { const t = $("#fTallas"); t.classList.remove("sacude"); void t.offsetWidth; t.classList.add("sacude"); $("#fTallaTxt").textContent = "← Elige tu talla primero"; return; }
+  agregar(F.p.id, F.color, F.talla, F.cant, $("#fGrande"));
+  aviso(`${F.p.nombre} (${F.color}${F.talla !== "Única" ? ", talla " + F.talla : ""}) en tu bolsa`);
+});
+enlazarTarjetas($("#fRel"));
+
+/* lupa */
+(() => {
+  const escn = $("#fEsc"), lupa = $("#lupa"), dentro = $("#lupaIn"), Z = 2.6;
+  if (!FINO) return;
+  escn.addEventListener("pointerenter", () => { dentro.innerHTML = visual(F.p, F.color); lupa.classList.add("vis"); });
+  escn.addEventListener("pointerleave", () => lupa.classList.remove("vis"));
+  escn.addEventListener("pointermove", e => {
+    const r = escn.getBoundingClientRect(), g = $("#fGrande").getBoundingClientRect();
+    lupa.style.left = e.clientX - r.left - 95 + "px"; lupa.style.top = e.clientY - r.top - 95 + "px";
+    dentro.style.width = g.width + "px";
+    dentro.style.transform = `translate(${95 - (e.clientX - g.left) * Z}px,${95 - (e.clientY - g.top) * Z}px) scale(${Z})`;
+  });
+})();
+
+/* míralo de cerca: zoom guiado por el scroll */
+function acercar() {
+  const f = $("#ficha"), sec = $("#cerca"), cont = $(".cerca-esc"), caja = $("#cercaSvg"), txt = $("#cercaTxt"), num = $("#cercaNum"), mira = $("#mira"), tit = $("#cercaTit");
+  if (!F.p || sec.hidden) return;
+  const puntos = puntosCerca(F.p), foto = !!fotoDe(F.p, F.color);
+  const r = sec.getBoundingClientRect(), fr = f.getBoundingClientRect();
+  const q = limita((fr.top - r.top) / Math.max(1, sec.offsetHeight - f.clientHeight), 0, 1);
+  const W = cont.clientWidth, H = cont.clientHeight;
+  const base = Math.min(W * .78, H * .78 * 200 / 240), alto = base * 240 / 200;
+  caja.style.width = base + "px";
+  const arriba = !foto && ARRIBA.has(F.p.tipo);
+  const centro = arriba ? [100, 108, 1] : [100, 120, 1];
+  const claves = [centro, ...puntos.map(p => [...(arriba ? ajusta(F.p.tipo, p[0], p[1]) : [p[0], p[1]]), p[2]]), centro];
+  const n = claves.length - 1, pos = q * n, i = Math.min(n - 1, Math.floor(pos));
+  const tt = suave(limita((pos - i - .18) / .64, 0, 1));
+  const a = claves[i], b = claves[i + 1];
+  const fx = a[0] + (b[0] - a[0]) * tt, fy = a[1] + (b[1] - a[1]) * tt, s = Math.exp(Math.log(a[2]) + (Math.log(b[2]) - Math.log(a[2])) * tt);
+  const px = fx / 200 * base, py = fy / 240 * alto;
+  caja.style.transform = `translate(${W / 2 - px * s}px,${H / 2 - py * s}px) scale(${s})`;
+  const cerca = Math.round(pos);
+  const activo = cerca >= 1 && cerca <= puntos.length && Math.abs(pos - cerca) < .35 ? cerca : 0;
+  tit.style.opacity = q < .06 || q > .94 ? 1 : 0;
+  mira.classList.toggle("vis", !!activo);
+  $$("#cercaBarra i").forEach((el, k) => el.classList.toggle("activo", k + 1 === activo));
+  if (activo) { if (txt.dataset.k !== String(activo)) { txt.classList.add("fuera"); setTimeout(() => { txt.textContent = puntos[activo - 1][3]; txt.classList.remove("fuera"); }, 180); txt.dataset.k = activo; } num.textContent = String(activo).padStart(2, "0") + " / " + String(puntos.length).padStart(2, "0"); }
+  else { txt.classList.add("fuera"); txt.dataset.k = ""; num.textContent = q > .9 ? "Hecho para la calle" : "Desliza para acercarte"; }
+}
+$("#ficha").addEventListener("scroll", acercar, {passive: true});
+addEventListener("resize", () => { if (!$("#ficha").hidden) acercar(); });
+
+/* ───────── Textos, logo, cinta, cabecera ───────── */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("vis"); io.unobserve(e.target); } }), {threshold: .15, rootMargin: "0px 0px -8% 0px"});
+function partir(h, txt) {
+  const palabras = String(txt || "").trim().split(/\s+/).filter(Boolean); let k = 0;
+  h.innerHTML = palabras.map(w => `<span class="l">${[...w].map(c => `<span style="transition-delay:${(k++) * 35}ms">${esc(c)}</span>`).join("")}</span>`).join(" ");
+  h.setAttribute("aria-label", palabras.join(" "));
+}
+function pintarTextos() {
+  $$("[data-t]").forEach(el => el.textContent = leer(T, el.dataset.t) ?? "");
+  $$("[data-letras]").forEach(h => { const nuevo = leer(T, h.dataset.letras) || ""; if (h.getAttribute("aria-label") !== nuevo) partir(h, nuevo); });
+  const marca = nombreMarca();
+  $("#introMarca").innerHTML = marca.split(/\s+/).filter(Boolean).map((w, i) => `<span style="animation-delay:${i * .12}s">${esc(w)}</span>`).join(" ");
+  $("#introMarca").setAttribute("aria-label", marca);
+  const logo = seguroURL(T.logo);
+  $$(".marca-ico").forEach(el => el.innerHTML = logo ? `<img src="${esc(logo)}" alt="">` : MARCA_SVG(5));
+  $("#marcaGrande").innerHTML = logo ? `<img src="${esc(logo)}" alt="">` : MARCA_SVG(3.2).replace(/currentColor/g, "#fff");
+  $("#confianza").innerHTML = T.confianza.map((c, i) => `<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">${ICONOS[i % 4]}</svg><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p></div>`).join("");
+  const C = T.contacto;
+  $("#pieSobre").textContent = [T.textos.sobre, C.direccion, C.horario].filter(Boolean).join(" ");
+  const wa = "https://wa.me/" + WA;
+  $("#wa").href = wa;
+  $("#pieContacto").innerHTML = `<li><a href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp ${esc(WA.replace(/^57/, "").replace(/(\d{3})(\d{3})(\d+)/, "$1 $2 $3"))}</a></li>` +
+    (seguroURL(C.instagram) ? `<li><a href="${esc(seguroURL(C.instagram))}" target="_blank" rel="noopener">Instagram</a></li>` : "") +
+    (seguroURL(C.tiktok) ? `<li><a href="${esc(seguroURL(C.tiktok))}" target="_blank" rel="noopener">TikTok</a></li>` : "");
+  $("#pieCopy").textContent = `© ${new Date().getFullYear()} ${marca}`;
+  $("#fGar").innerHTML = `<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/></svg>${ENVIO_GRATIS ? "Envío gratis desde " + precio(ENVIO_GRATIS) : "Envío a toda Colombia"}</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/></svg>Cambios gratis por 30 días</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="10" width="16" height="11" rx="1"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Paga contraentrega o con Nequi</div>`;
+  const partes = String(T.textos.cinta || "").split("·").map(s => s.trim()).filter(Boolean);
+  const sep = `<svg viewBox="0 0 40 40"><path d="M5 35 20 5l15 30" fill="none" stroke="#fff" stroke-width="5"/></svg>`;
+  const frase = `<span>${partes.map(s => esc(s) + " " + sep).join(" ")}</span>`;
+  $("#cinta").innerHTML = partes.length ? frase + frase + frase : "";
+  $(".cinta").hidden = !partes.length;
+  document.title = [marca, T.coleccion].filter(Boolean).join(" · ");
+}
+let cx = 0, ultScroll = scrollY, velScroll = 0;
+(function mover() {
+  requestAnimationFrame(mover);
+  const d = scrollY - ultScroll; ultScroll = scrollY; velScroll += (d - velScroll) * .1;
+  if (QUIETO) return;
+  const cinta = $("#cinta"), w = cinta.firstElementChild ? cinta.firstElementChild.offsetWidth : 0;
+  cx -= 1 + Math.abs(velScroll) * .5; if (w && cx < -w) cx += w;
+  cinta.style.transform = `translateX(${cx}px) skewX(${limita(-velScroll * .4, -12, 12)}deg)`;
+})();
+
+let PORTADA = null;
+const cab = $("#cab"), secIntro = $("#intro");
+function alScroll() {
+  PORTADA && PORTADA.scroll();
+  const claro = scrollY > secIntro.offsetHeight - innerHeight * 1.05;
+  cab.classList.toggle("claro", claro);
+  document.body.classList.toggle("en-intro", !claro);
+}
+addEventListener("scroll", alScroll, {passive: true});
+
+$("#clubForm").addEventListener("submit", e => { e.preventDefault(); $("#clubForm").hidden = true; $("#clubCodigo").hidden = false; });
+$$("[data-acc]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); const p = PRODUCTOS[0]; if (!p) return; abrirFicha(p.id, p.colores[0]); setTimeout(() => { const d = $("#acc-" + a.dataset.acc); if (d) { d.open = true; d.scrollIntoView({behavior: "smooth", block: "center"}); } }, 700); }));
+addEventListener("keydown", e => { if (e.key !== "Escape") return; if (!$("#bolsa").hidden) cerrarBolsa(); else if (!$("#ficha").hidden) $("#fVolver").click(); else if (!$("#admin").hidden) $("#aCerrar").click(); });
+
+/* cursor */
+if (FINO && !QUIETO) {
+  document.body.classList.add("con-cursor");
+  const c = $("#cursor"), lbl = $("span", c); let x = -100, y = -100, px = x, py = y;
+  addEventListener("pointermove", e => {
+    x = e.clientX; y = e.clientY;
+    const el = e.target.closest && e.target.closest("[data-cursor]");
+    const link = e.target.closest && e.target.closest("a,button,select,input,summary,label");
+    const txt = el && el.dataset.cursor && !(link && el.contains(link) && link !== el) ? el.dataset.cursor : "";
+    c.classList.toggle("grande", !!txt);
+    c.classList.toggle("link", !txt && !!link);
+    if (txt) lbl.textContent = txt;
+  });
+  document.addEventListener("pointerleave", () => { x = y = -100; });
+  (function seguir() { px += (x - px) * .22; py += (y - py) * .22; c.style.transform = `translate(${px}px,${py}px)`; requestAnimationFrame(seguir); })();
+}
+
+/* ───────── Aplicar toda la configuración ───────── */
+function aplicar() {
+  derivar();
+  pintarTextos();
+  PORTADA && PORTADA.aplicar();
+  pintarPerchero(); pintarLook(); pintarColeccion(); pintarBolsa();
+  $$(".rev, [data-letras]").forEach(el => { if (!el.classList.contains("vis")) io.observe(el); });
+  if (F.p && !$("#ficha").hidden) { if (porId[F.p.id] && porId[F.p.id].activo !== false) abrirFicha(F.p.id, F.color, true); else cerrarFicha(); }
+}
+
+/* ═════════ PANEL ADMIN ═════════ */
+let descargas = null;
+try { const u = window.claude && window.claude.use && window.claude.use("downloads"); if (u && u.then) u.then(d => { descargas = d; }).catch(() => {}); } catch (e) {}
+const A = {tab: "inicio", prod: null, ok: false, nuevoColor: false};
+try { A.ok = sessionStorage.getItem("tienda-admin") === "1"; } catch (e) {}
+const TABS = [["inicio", "Inicio"], ["textos", "Textos"], ["productos", "Productos"], ["perchero", "Perchero"], ["look", "El look"], ["tienda", "Contacto y envíos"], ["publicar", "Publicar"]];
+let guardarT = null;
+function estado(txt) { $("#aEstado").textContent = txt; }
+function programar(rapido) {
+  estado("Guardando…");
+  clearTimeout(guardarT);
+  guardarT = setTimeout(async () => {
+    aplicar();
+    try { await DB.guardar(CLAVE_DB, T); estado("Cambios guardados en este dispositivo ✓"); }
+    catch (e) { estado("Cambios aplicados (este navegador no permite guardarlos)"); if (!A.avisado) { A.avisado = true; aviso("Este navegador no deja guardar los cambios: descarga la página en Publicar para no perderlos."); } }
+  }, rapido ? 30 : 450);
+}
+function abrirAdmin() {
+  const a = $("#admin");
+  if (!$("#ficha").hidden) { $("#ficha").hidden = true; $("#ficha").classList.remove("abierta"); }
+  if (!$("#bolsa").hidden) cerrarBolsa();
+  if (a.hidden) { a.hidden = false; document.body.classList.add("trabado", "capa", "en-admin"); requestAnimationFrame(() => requestAnimationFrame(() => a.classList.add("abierta"))); }
+  pintarAdmin();
+}
+function cerrarAdmin(sinHash) {
+  const a = $("#admin"); if (a.hidden) return;
+  a.classList.remove("abierta"); document.body.classList.remove("en-admin");
+  if (!sinHash && location.hash === "#admin") limpiarHash();
+  setTimeout(() => { a.hidden = true; soltarCapa(); }, 600);
+}
+$("#irAdmin").addEventListener("click", () => { try { history.pushState({admin: 1}, "", "#admin"); } catch (e) {} abrirAdmin(); });
+$("#aCerrar").addEventListener("click", () => { if (history.state && history.state.admin) history.back(); else cerrarAdmin(); });
+$("#aVer").addEventListener("click", e => { e.preventDefault(); $("#aCerrar").click(); setTimeout(() => scrollTo({top: 0, behavior: "smooth"}), 300); });
+
+const campo = (k, etiqueta, o = {}) => {
+  const val = leer(T, k);
+  const ctl = o.area ? `<textarea data-k="${k}" rows="${o.filas || 3}" placeholder="${esc(o.ph || "")}">${esc(val ?? "")}</textarea>` : `<input type="${o.tipo || "text"}" data-k="${k}" value="${esc(val ?? "")}" placeholder="${esc(o.ph || "")}"${o.tipo === "number" ? ' inputmode="numeric" min="0"' : ""}>`;
+  return `<label class="a-campo${o.todo ? " todo" : ""}"><span>${etiqueta}</span>${ctl}${o.ayuda ? `<small>${o.ayuda}</small>` : ""}</label>`;
+};
+const caja = (titulo, intro, cuerpo) => `<section class="a-caja"><h3>${titulo}</h3>${intro ? `<p>${intro}</p>` : ""}${cuerpo}</section>`;
+const subir = (que, txt, acepta = "image/*") => `<label class="a-btn"><input type="file" accept="${acepta}" data-subir="${esc(que)}">${txt}</label>`;
+const opcionesProd = sel => PRODUCTOS.map(p => `<option value="${esc(p.id)}"${p.id === sel ? " selected" : ""}>${esc(p.nombre)}</option>`).join("");
+const opcionesColor = (p, sel) => p ? p.colores.map(c => `<option${c === sel ? " selected" : ""}>${esc(c)}</option>`).join("") : "";
+
+const VISTAS = {
+  inicio() {
+    const P = T.portada;
+    const prev = P.tipo === "foto" && seguroURL(P.foto) ? `<img src="${esc(seguroURL(P.foto))}" alt="">` : P.tipo === "video" && (videoBlob || P.videoData) ? `<video src="${esc(videoBlob ? URL.createObjectURL(videoBlob) : seguroURL(P.videoData))}" muted autoplay loop playsinline></video>` : "Calle animada (dibujo)";
+    return `<div class="a-aviso">Los cambios se guardan solos en este dispositivo y se ven al instante en la tienda. Para que tus clientes los vean, ve a <b>Publicar</b> y descarga la página.</div>` +
+      caja("Portada", "Lo primero que ven tus clientes al entrar.",
+        `<div class="a-opciones">${[["dibujo", "Calle animada", "La escena dibujada con gente caminando"], ["foto", "Foto", "Sube una foto horizontal de tu marca"], ["video", "Video", "Un video corto, sin sonido, en bucle"]].map(([v, t, s]) => `<button class="a-opcion${P.tipo === v ? " activo" : ""}" data-a="portada" data-v="${v}">${t}<small>${s}</small></button>`).join("")}</div>
+        <div class="a-prev">${prev}</div>
+        <div class="a-fila" style="margin-bottom:16px">${P.tipo === "foto" ? subir("portada", "Subir foto") : P.tipo === "video" ? subir("video", "Subir video", "video/mp4,video/webm,video/quicktime") + `<small style="color:var(--suave)">MP4 de máximo 25 MB. Mejor si dura menos de 15 segundos.</small>` : ""}</div>
+        <div class="a-grid">
+          <label class="a-check todo"><input type="checkbox" data-k="portada.revelar"${P.revelar ? " checked" : ""}> Efecto revelar (la portada se descubre al mover el ratón o el dedo)</label>
+          ${P.tipo !== "dibujo" ? `<label class="a-campo todo"><span>Oscurecer la foto o el video: <b id="aOsc">${Math.round(P.oscuridad * 100)}%</b></span><input type="range" min="0" max=".8" step=".05" data-k="portada.oscuridad" value="${P.oscuridad}"><small>Ayuda a que el nombre se lea bien encima.</small></label>` : campo("mural", "Texto pintado en la calle", {ayuda: "Aparece en la pared de la escena. Déjalo vacío para quitarlo."})}
+        </div>`) +
+      caja("Marca", "Nombre y logo que aparecen arriba, en la portada y al final de la página.",
+        `<div class="a-grid">${campo("marca", "Nombre de la marca")}${campo("coleccion", "Nombre de la colección", {ayuda: "Abajo a la izquierda de la portada."})}${campo("ciudad", "Ciudad", {ayuda: "Abajo a la derecha de la portada."})}
+        <div class="a-campo"><span>Logo</span><div class="a-fila"><div class="a-logo">${seguroURL(T.logo) ? `<img src="${esc(seguroURL(T.logo))}" alt="">` : `<span style="color:#fff">${MARCA_SVG(4)}</span>`}</div>${subir("logo", "Subir logo")}${T.logo ? `<button class="a-btn chico" data-a="quitar-logo">Quitar</button>` : ""}</div><small>Mejor un PNG con fondo transparente.</small></div></div>`);
+  },
+  textos() {
+    const t = k => "textos." + k;
+    return caja("Perchero", "", `<div class="a-grid">${campo(t("percheroEti"), "Etiqueta pequeña")}${campo(t("percheroTit"), "Título")}${campo(t("percheroSub"), "Descripción", {area: true, todo: true})}</div>`) +
+      caja("Cinta en movimiento", "La franja negra con texto que se desliza.", campo(t("cinta"), "Frases", {ayuda: "Separa cada frase con un punto medio ( · ). Déjalo vacío para quitar la cinta.", todo: true})) +
+      caja("El look", "", `<div class="a-grid">${campo(t("lookEti"), "Etiqueta pequeña")}${campo(t("lookTit"), "Título")}${campo(t("lookSub"), "Descripción", {area: true, todo: true})}</div>`) +
+      caja("Franja de confianza", "Los cuatro beneficios debajo de El look.", `<div class="a-grid">${T.confianza.map((c, i) => campo(`confianza.${i}.0`, `Beneficio ${i + 1}`) + campo(`confianza.${i}.1`, "Texto")).join("")}</div>`) +
+      caja("Colección", "", `<div class="a-grid">${campo(t("colEti"), "Etiqueta pequeña")}${campo(t("colTit"), "Título")}</div>`) +
+      caja("Club", "La sección negra para dejar el correo.", `<div class="a-grid">${campo(t("clubEti"), "Etiqueta pequeña")}${campo(t("clubTit"), "Título")}${campo(t("clubTxt"), "Texto", {area: true, todo: true})}${campo("club.codigo", "Código de descuento", {ayuda: "Lo ve el cliente al unirse al club."})}</div>`) +
+      caja("Pie de página", "", campo(t("sobre"), "Sobre la marca", {area: true, ayuda: "Se muestra junto a la dirección y el horario."}));
+  },
+  productos() {
+    if (A.prod !== null && T.productos[A.prod]) return editorProducto(T.productos[A.prod], A.prod);
+    return caja("Productos", `${T.productos.length} productos. Toca uno para editarlo; usa las flechas para cambiar el orden en la tienda.`,
+      `<div class="a-fila" style="margin-bottom:14px"><button class="a-btn negro" data-a="prod-nuevo">+ Agregar producto</button></div>
+      <div class="a-prods">${T.productos.map((p, i) => `<div class="a-prod${p.activo === false ? " apagado" : ""}"><div class="a-mini">${visual(p, p.colores[0])}</div><button style="border:0;background:none;text-align:left;padding:0" data-a="prod-editar" data-i="${i}"><b>${esc(p.nombre)}</b><small>${esc(p.cat)} · ${precio(valor(p))}${p.oferta ? " (oferta)" : ""}${p.activo === false ? " · Oculto" : ""}</small></button><div class="a-mover"><button data-a="prod-subir" data-i="${i}" aria-label="Subir">↑</button><button data-a="prod-bajar" data-i="${i}" aria-label="Bajar">↓</button><button data-a="prod-editar" data-i="${i}" aria-label="Editar">✎</button></div></div>`).join("")}</div>`);
+  },
+  perchero() {
+    const filas = T.perchero.map(([id, c], i) => { const p = porId[id]; return `<div class="a-per"><div class="a-mini">${p ? visual(p, c) : ""}</div><select class="a-sel" data-per="${i}" data-campo="id">${opcionesProd(id)}</select><select class="a-sel" data-per="${i}" data-campo="color">${opcionesColor(p, c)}</select><div class="a-mover"><button data-a="per-subir" data-i="${i}" aria-label="Subir">↑</button><button data-a="per-bajar" data-i="${i}" aria-label="Bajar">↓</button><button data-a="per-quitar" data-i="${i}" aria-label="Quitar">×</button></div></div>`; }).join("");
+    return caja("Perchero", "Las prendas que cuelgan en la barra, en este orden. Una prenda puede aparecer varias veces en colores distintos.",
+      `<div class="a-prods">${filas}</div><div class="a-fila" style="margin-top:14px"><button class="a-btn negro" data-a="per-agregar">+ Colgar otra prenda</button></div>`);
+  },
+  look() {
+    const nombres = ["Arriba a la izquierda (gorra, accesorio)", "Centro arriba (chaqueta o buzo)", "Derecha (bolso, accesorio)", "Centro abajo (pantalón)", "Abajo a la derecha (calzado)"];
+    return caja("El look", "Cinco lugares para armar el outfit. Deja un lugar vacío si no lo necesitas.",
+      `<div class="a-prods">${LOOK_POS.map((_, i) => { const l = T.look[i] || {}; const p = porId[l.id]; return `<div class="a-per"><div class="a-mini">${p ? visual(p, l.color) : ""}</div><label class="a-campo" style="grid-column:span 2"><span>${nombres[i]}</span><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><select class="a-sel" data-look="${i}" data-campo="id"><option value="">— Vacío —</option>${opcionesProd(l.id)}</select><select class="a-sel" data-look="${i}" data-campo="color">${opcionesColor(p, l.color)}</select></div></label></div>`; }).join("")}</div>`);
+  },
+  tienda() {
+    return caja("Contacto", "", `<div class="a-grid">${campo("contacto.whatsapp", "WhatsApp para pedidos", {ayuda: "Con el indicativo del país, sin espacios. Ej: 573001234567", tipo: "tel"})}${campo("contacto.direccion", "Dirección")}${campo("contacto.horario", "Horario")}${campo("contacto.instagram", "Enlace de Instagram", {ph: "https://instagram.com/tumarca"})}${campo("contacto.tiktok", "Enlace de TikTok", {ph: "https://tiktok.com/@tumarca"})}</div>`) +
+      caja("Envíos", "", `<div class="a-grid">${campo("envio.costo", "Costo del envío ($)", {tipo: "number"})}${campo("envio.gratis", "Envío gratis desde ($)", {tipo: "number", ayuda: "Pon 0 si no ofreces envío gratis."})}</div>`) +
+      caja("Clave del panel", `La clave actual es de 4 o más números. No es una seguridad fuerte: protege el panel de miradas curiosas, pero cualquiera que cambie algo aquí solo lo cambia en su propio dispositivo.`,
+        `<div class="a-fila"><input class="a-sel" style="max-width:200px" id="aPinNuevo" inputmode="numeric" placeholder="Nueva clave"><button class="a-btn negro" data-a="pin">Cambiar clave</button></div>`);
+  },
+  publicar() {
+    return `<div class="a-aviso">Todo lo que cambias aquí se guarda <b>solo en este dispositivo</b>. Para que tus clientes vean los cambios, descarga la página y súbela a tu hosting (por ejemplo, arrastrándola a <b>app.netlify.com/drop</b>).</div>` +
+      caja("Descargar la tienda", "Un solo archivo con todo: textos, productos, fotos, video y diseño.", `<div class="a-fila"><button class="a-btn negro" data-a="exportar">Descargar página con mis cambios (.html)</button></div><p style="color:var(--suave);font-size:13px;margin:12px 0 0">Si la subes a Netlify, cámbiale el nombre a <b>index.html</b>.</p>`) +
+      caja("Respaldo", "Guarda una copia de tus ajustes para pasarlos a otro dispositivo o recuperarlos.", `<div class="a-fila"><button class="a-btn" data-a="respaldo">Descargar respaldo (.json)</button><label class="a-btn"><input type="file" accept="application/json,.json" data-subir="respaldo">Cargar respaldo</label></div>`) +
+      caja("Empezar de nuevo", "Borra los cambios de este dispositivo y vuelve a la tienda como estaba publicada.", `<button class="a-btn peligro" data-a="restablecer">Deshacer todos mis cambios</button>`);
+  }
+};
+function editorProducto(p, i) {
+  const libres = Object.keys(COL).concat(Object.keys(T.coloresExtra || {})).filter(c => !p.colores.includes(c));
+  const pk = (k, etiqueta, o = {}) => {
+    const v = o.lista ? (p[k] || []).join(o.lista === "n" ? "\n" : ", ") : leer(p, k);
+    const ctl = o.area ? `<textarea data-pk="${k}"${o.lista ? ` data-lista="${o.lista}"` : ""} rows="${o.filas || 3}">${esc(v ?? "")}</textarea>` : `<input type="${o.tipo || "text"}" data-pk="${k}"${o.lista ? ` data-lista="${o.lista}"` : ""} value="${esc(v ?? "")}"${o.tipo === "number" ? ' inputmode="numeric" min="0"' : ""} placeholder="${esc(o.ph || "")}">`;
+    return `<label class="a-campo${o.todo ? " todo" : ""}"><span>${etiqueta}</span>${ctl}${o.ayuda ? `<small>${o.ayuda}</small>` : ""}</label>`;
+  };
+  const cats = [...new Set(T.productos.map(x => x.cat).filter(Boolean))];
+  return `<button class="a-volver" data-a="prod-lista">← Todos los productos</button>` +
+    caja(esc(p.nombre || "Producto"), "",
+      `<div class="a-grid">${pk("nombre", "Nombre")}${pk("cat", "Categoría", {ayuda: "Escribe una existente (" + esc(cats.join(", ")) + ") o una nueva."})}
+      ${pk("precio", "Precio ($)", {tipo: "number"})}${pk("oferta", "Precio en oferta ($)", {tipo: "number", ayuda: "Déjalo vacío si no está en oferta."})}
+      ${pk("desc", "Descripción corta", {area: true, todo: true})}
+      ${pk("detalles", "Detalles (uno por línea)", {area: true, lista: "n", filas: 4})}
+      ${pk("tallas", "Tallas (separadas por comas)", {lista: ",", ayuda: "Ej: S, M, L, XL · 28, 30, 32 · Única"})}
+      <label class="a-check"><input type="checkbox" data-pk="nuevo"${p.nuevo ? " checked" : ""}> Mostrar etiqueta «Nuevo»</label>
+      <label class="a-check"><input type="checkbox" data-pk="activo"${p.activo !== false ? " checked" : ""}> Visible en la tienda</label></div>`) +
+    caja("Colores y fotos", "Sube una foto por color. Si no subes fotos, la tienda usa un dibujo de la prenda. Las fotos con fondo transparente (PNG) se ven mejor en el perchero.",
+      `<div class="a-colores">${p.colores.map(c => `<span class="a-color"><i style="background:${fondoColor(c)}"></i>${esc(c)}${p.colores.length > 1 ? `<button data-a="color-quitar" data-c="${esc(c)}" aria-label="Quitar ${esc(c)}">×</button>` : ""}</span>`).join("")}</div>
+      <div class="a-fila" style="margin-bottom:16px"><select class="a-sel" id="aColorNuevo" style="max-width:220px"><option value="">Agregar color…</option>${libres.map(c => `<option>${esc(c)}</option>`).join("")}<option value="__otro">Otro color…</option></select>
+      <span id="aOtro" hidden style="display:contents"><input class="a-sel" id="aOtroNombre" placeholder="Nombre" style="max-width:150px"><input type="color" id="aOtroHex" value="#7a5c3e" style="width:48px;height:44px;border:1.5px solid var(--linea);padding:2px"></span>
+      <button class="a-btn" data-a="color-agregar">Agregar</button></div>
+      <div class="a-fotos">${p.colores.map(c => { const f = seguroURL((p.fotos || {})[c]); return `<div class="a-foto"><div class="a-mini">${f ? `<img class="foto" src="${esc(f)}" alt="">` : prenda(p.tipo, c)}</div><div><b>${esc(c)}</b><div class="a-fila">${subir("foto:" + c, f ? "Cambiar foto" : "Subir foto")}${f ? `<button class="a-btn chico" data-a="foto-quitar" data-c="${esc(c)}">Quitar foto</button>` : ""}</div></div></div>`; }).join("")}</div>`) +
+    caja("Dibujo y «Míralo de cerca»", "El dibujo se usa cuando no hay foto. Los tres textos aparecen al hacer zoom en la ficha del producto.",
+      `<div class="a-grid"><label class="a-campo"><span>Tipo de dibujo</span><select data-pk="tipo">${Object.entries(TIPOS).map(([k, n]) => `<option value="${k}"${p.tipo === k ? " selected" : ""}>${n}</option>`).join("")}</select></label><span></span>
+      ${[0, 1, 2].map(k => pk("cerca." + k, "Detalle " + (k + 1), {ph: (CERCA[p.tipo] || [])[k] ? CERCA[p.tipo][k][3] : ""})).join("")}</div>`) +
+    `<div class="a-fila" style="max-width:920px;justify-content:space-between"><button class="a-btn" data-a="prod-lista">← Listo</button><div class="a-fila"><button class="a-btn" data-a="prod-ver" data-i="${i}">Ver en la tienda</button><button class="a-btn peligro" data-a="prod-borrar" data-i="${i}">Eliminar producto</button></div></div>`;
+}
+function pintarAdmin() {
+  const tabs = $("#aTabs"), cont = $("#aCont");
+  if (!A.ok) {
+    tabs.hidden = true;
+    cont.innerHTML = `<div class="a-pin"><h3>Panel admin</h3><p style="color:var(--suave);margin:0">Escribe la clave para administrar la tienda.</p><form id="aPinForm"><input id="aPin" type="password" inputmode="numeric" autocomplete="off" aria-label="Clave"><div class="error" id="aPinError"></div><button class="a-btn negro" style="width:100%">Entrar</button></form><p style="color:var(--suave);font-size:13px;margin:14px 0 0">Clave de demostración: <b>1234</b></p></div>`;
+    $("#aPinForm").addEventListener("submit", e => { e.preventDefault(); if ($("#aPin").value === String(T.pin || "1234")) { A.ok = true; try { sessionStorage.setItem("tienda-admin", "1"); } catch (er) {} pintarAdmin(); } else { $("#aPinError").textContent = "Clave incorrecta"; $("#aPin").select(); } });
+    setTimeout(() => $("#aPin")?.focus(), 400);
+    estado("");
+    return;
+  }
+  tabs.hidden = false;
+  tabs.innerHTML = TABS.map(([k, n]) => `<button class="${k === A.tab ? "activo" : ""}" data-tab="${k}">${n}</button>`).join("");
+  const scroll = cont.scrollTop;
+  cont.innerHTML = VISTAS[A.tab]();
+  cont.scrollTop = scroll;
+}
+$("#aTabs").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (!b) return; A.tab = b.dataset.tab; A.prod = null; $("#aCont").scrollTop = 0; pintarAdmin(); });
+const aCont = $("#aCont");
+aCont.addEventListener("input", e => {
+  const el = e.target;
+  if (el.dataset.k) {
+    const v = el.type === "checkbox" ? el.checked : el.type === "number" || el.type === "range" ? (el.value === "" ? 0 : Number(el.value)) : el.value;
+    poner(T, el.dataset.k, v);
+    if (el.dataset.k === "portada.oscuridad") $("#aOsc").textContent = Math.round(v * 100) + "%";
+    programar();
+  } else if (el.dataset.pk && A.prod !== null) {
+    const p = T.productos[A.prod]; let v = el.type === "checkbox" ? el.checked : el.value;
+    if (el.dataset.lista) v = String(v).split(el.dataset.lista === "n" ? "\n" : ",").map(s => s.trim()).filter(Boolean);
+    if (el.type === "number") v = el.value === "" ? null : Number(el.value);
+    poner(p, el.dataset.pk, v);
+    programar();
+    if (el.tagName === "SELECT") pintarAdmin();
+  } else if (el.dataset.per !== undefined) {
+    const fila = T.perchero[+el.dataset.per];
+    if (el.dataset.campo === "id") { fila[0] = el.value; fila[1] = porId[el.value].colores[0]; pintarAdmin(); } else { fila[1] = el.value; pintarAdmin(); }
+    programar(true);
+  } else if (el.dataset.look !== undefined) {
+    const i = +el.dataset.look; T.look[i] = T.look[i] || {};
+    if (el.dataset.campo === "id") { if (!el.value) T.look[i] = null; else T.look[i] = {id: el.value, color: porId[el.value].colores[0]}; } else T.look[i].color = el.value;
+    for (let k = 0; k < LOOK_POS.length; k++) if (T.look[k] === undefined) T.look[k] = null;
+    pintarAdmin(); programar(true);
+  } else if (el.id === "aColorNuevo") {
+    $("#aOtro").hidden = el.value !== "__otro";
+  }
+});
+aCont.addEventListener("change", async e => {
+  const el = e.target; if (!el.dataset.subir || !el.files || !el.files[0]) return;
+  const archivo = el.files[0], que = el.dataset.subir;
+  try {
+    if (que === "respaldo") {
+      const datos = JSON.parse(await archivo.text());
+      if (!datos || !Array.isArray(datos.productos)) throw new Error("Ese archivo no es un respaldo de la tienda.");
+      T = mezclar(clon(DEF), datos); videoBlob = null; programar(true); pintarAdmin(); aviso("Respaldo cargado"); return;
+    }
+    if (que === "video") {
+      if (!/^video\//.test(archivo.type)) throw new Error("Elige un archivo de video.");
+      if (archivo.size > 25 * 1024 * 1024) throw new Error("El video pesa más de 25 MB. Usa uno más corto o más liviano.");
+      videoBlob = archivo; T.portada.videoData = null;
+      try { await DB.guardar(CLAVE_DB + ":video", archivo); } catch (er) {}
+      programar(true); pintarAdmin(); aviso("Video listo"); return;
+    }
+    if (!/^image\//.test(archivo.type)) throw new Error("Elige un archivo de imagen.");
+    estado("Procesando imagen…");
+    if (que === "portada") { T.portada.foto = await comprimir(archivo, 2000, .82, false); }
+    else if (que === "logo") { T.logo = await comprimir(archivo, 600, .9, true); }
+    else if (que.startsWith("foto:")) { const p = T.productos[A.prod]; p.fotos = p.fotos || {}; p.fotos[que.slice(5)] = await comprimir(archivo, 1000, .85, true); }
+    programar(true); pintarAdmin();
+  } catch (er) { aviso(er.message || "No se pudo cargar el archivo"); estado(""); }
+  el.value = "";
+});
+function comprimir(archivo, max, calidad, transparente) {
+  return new Promise((ok, mal) => {
+    const url = URL.createObjectURL(archivo), img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+      const c = document.createElement("canvas"); c.width = Math.max(1, Math.round(img.naturalWidth * k)); c.height = Math.max(1, Math.round(img.naturalHeight * k));
+      const x = c.getContext("2d"); if (!transparente) { x.fillStyle = "#000"; x.fillRect(0, 0, c.width, c.height); }
+      x.drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      let d = c.toDataURL("image/webp", calidad);
+      if (!d.startsWith("data:image/webp")) d = transparente ? c.toDataURL("image/png") : c.toDataURL("image/jpeg", calidad);
+      ok(d);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); mal(new Error("No se pudo leer esa imagen. Prueba con JPG o PNG.")); };
+    img.src = url;
+  });
+}
+const mover2 = (lista, i, d) => { const j = i + d; if (j < 0 || j >= lista.length) return; [lista[i], lista[j]] = [lista[j], lista[i]]; };
+aCont.addEventListener("click", async e => {
+  const b = e.target.closest("[data-a]"); if (!b) return;
+  const a = b.dataset.a, i = +b.dataset.i;
+  const p = A.prod !== null ? T.productos[A.prod] : null;
+  switch (a) {
+    case "portada": T.portada.tipo = b.dataset.v; programar(true); pintarAdmin(); break;
+    case "quitar-logo": T.logo = null; programar(true); pintarAdmin(); break;
+    case "prod-nuevo": {
+      const id = "p" + Date.now().toString(36);
+      T.productos.unshift(normal({id, nombre: "Nuevo producto", cat: T.productos[0]?.cat || "Novedades", tipo: "camiseta", precio: 99900, oferta: null, colores: ["Negro"], tallas: ["S", "M", "L", "XL"], nuevo: true, activo: true, desc: "Describe tu producto en una o dos frases.", detalles: [], fotos: {}, cerca: ["", "", ""]}));
+      A.prod = 0; programar(true); pintarAdmin(); aCont.scrollTop = 0; setTimeout(() => $('[data-pk="nombre"]')?.select(), 50); break;
+    }
+    case "prod-editar": A.prod = i; aCont.scrollTop = 0; pintarAdmin(); break;
+    case "prod-lista": A.prod = null; pintarAdmin(); break;
+    case "prod-subir": mover2(T.productos, i, -1); programar(true); pintarAdmin(); break;
+    case "prod-bajar": mover2(T.productos, i, 1); programar(true); pintarAdmin(); break;
+    case "prod-ver": { const q = T.productos[i]; aplicar(); cerrarAdmin(); setTimeout(() => abrirFicha(q.id, q.colores[0]), 400); break; }
+    case "prod-borrar": {
+      const q = T.productos[i];
+      if (!confirm(`¿Eliminar «${q.nombre}»? Esta acción no se puede deshacer.`)) return;
+      T.productos.splice(i, 1);
+      T.perchero = T.perchero.filter(([id]) => id !== q.id);
+      T.look = T.look.map(l => l && l.id === q.id ? null : l);
+      A.prod = null; programar(true); pintarAdmin(); break;
+    }
+    case "color-agregar": {
+      const sel = $("#aColorNuevo"); let c = sel.value;
+      if (c === "__otro") { c = $("#aOtroNombre").value.trim(); if (!c) { aviso("Escribe el nombre del color"); return; } T.coloresExtra = T.coloresExtra || {}; T.coloresExtra[c] = $("#aOtroHex").value; }
+      if (!c || p.colores.includes(c)) return;
+      p.colores.push(c); programar(true); pintarAdmin(); break;
+    }
+    case "color-quitar": {
+      const c = b.dataset.c; if (p.colores.length < 2) return;
+      p.colores = p.colores.filter(x => x !== c); if (p.fotos) delete p.fotos[c];
+      programar(true); pintarAdmin(); break;
+    }
+    case "foto-quitar": delete p.fotos[b.dataset.c]; programar(true); pintarAdmin(); break;
+    case "per-subir": mover2(T.perchero, i, -1); programar(true); pintarAdmin(); break;
+    case "per-bajar": mover2(T.perchero, i, 1); programar(true); pintarAdmin(); break;
+    case "per-quitar": T.perchero.splice(i, 1); programar(true); pintarAdmin(); break;
+    case "per-agregar": { const q = PRODUCTOS[0]; if (!q) return; T.perchero.push([q.id, q.colores[0]]); programar(true); pintarAdmin(); aCont.scrollTop = aCont.scrollHeight; break; }
+    case "pin": { const n = $("#aPinNuevo").value.trim(); if (!/^\d{4,8}$/.test(n)) { aviso("La clave debe tener de 4 a 8 números"); return; } T.pin = n; programar(true); aviso("Clave cambiada"); $("#aPinNuevo").value = ""; break; }
+    case "exportar": await exportar(); break;
+    case "respaldo": { const datos = await configParaGuardar(); await bajar("respaldo-tienda.json", JSON.stringify(datos), "application/json"); break; }
+    case "restablecer": {
+      if (!confirm("¿Deshacer todos los cambios hechos en este dispositivo?")) return;
+      try { await DB.borrar(CLAVE_DB); await DB.borrar(CLAVE_DB + ":video"); } catch (er) {}
+      T = mezclar(clon(DEF), HORNEADO); videoBlob = null; A.prod = null; aplicar(); pintarAdmin(); estado(""); aviso("Listo: la tienda volvió a como estaba"); break;
+    }
+  }
+});
+
+/* Descargar la página con los cambios */
+const leerComoURL = blob => new Promise((ok, mal) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => mal(r.error); r.readAsDataURL(blob); });
+async function configParaGuardar() {
+  const c = clon(T);
+  if (c.portada.tipo === "video" && videoBlob) c.portada.videoData = await leerComoURL(videoBlob);
+  if (c.portada.tipo !== "video") c.portada.videoData = null;
+  if (c.portada.tipo !== "foto") c.portada.foto = c.portada.foto || null;
+  return c;
+}
+async function bajar(nombre, datos, tipo) {
+  if (descargas) {
+    try { await descargas.save({filename: nombre, data: datos}); aviso("Archivo listo"); return; }
+    catch (e) { if (e && e.code === "declined") return; }
+  }
+  const url = URL.createObjectURL(new Blob([datos], {type: tipo}));
+  const a = document.createElement("a"); a.href = url; a.download = nombre; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+  aviso("Descarga iniciada");
+}
+async function exportar() {
+  estado("Preparando la página…");
+  const c = await configParaGuardar();
+  const json = JSON.stringify(c).replace(/</g, "\\u003c");
+  const despues = $$("script").filter(s => ESTE_SCRIPT && (ESTE_SCRIPT.compareDocumentPosition(s) & Node.DOCUMENT_POSITION_FOLLOWING) && !s.src && /ASISTENTE/.test(s.textContent)).map(s => s.outerHTML).join("\n");
+  const titulo = [nombreMarca(), T.coleccion].filter(Boolean).join(" · ");
+  const desc = `${nombreMarca()}: ${PRODUCTOS.map(p => p.cat).filter((x, i, a) => a.indexOf(x) === i).join(", ").toLowerCase()}. Pedidos por WhatsApp y envíos a toda Colombia.`;
+  const html = `<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${esc(titulo)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style id="estilo">${FUENTE.estilo}<\/style>
+<\/head>
+<body>
+${FUENTE.tienda}
+<script type="application/json" id="datos">${FUENTE.datos}<\/script>
+<script type="application/json" id="ajustes">${json}<\/script>
+<script>${FUENTE.codigo}<\/script>
+${despues}
+<\/body>
+<\/html>
+`;
+  const slug = (nombreMarca() || "tienda").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "tienda";
+  await bajar(slug + ".html", html, "text/html");
+  estado("Cambios guardados en este dispositivo ✓");
+}
+
+/* ───────── Arranque ───────── */
+perchero(); elLook(); coleccion();
+PORTADA = portada();
+aplicar(); alScroll();
+(async () => {
+  try {
+    const guardado = await Promise.race([DB.leer(CLAVE_DB), espera(1500).then(() => undefined)]);
+    if (guardado && Array.isArray(guardado.productos)) {
+      T = mezclar(clon(DEF), guardado);
+      if (T.portada.tipo === "video" && !T.portada.videoData) { try { videoBlob = await DB.leer(CLAVE_DB + ":video") || null; } catch (e) {} }
+      aplicar();
+    }
+  } catch (e) {}
+  if (location.hash) ruta();
+})();
+})();
+</script>

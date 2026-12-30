@@ -56,7 +56,9 @@ class AudioEscena:
 async def _edge(texto: str, voz: str, rate: str, pitch: str, destino: Path) -> list[Palabra]:
     import edge_tts
 
-    com = edge_tts.Communicate(texto, voz, rate=rate, pitch=pitch, boundary="WordBoundary")
+    proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy") or None
+    com = edge_tts.Communicate(texto, voz, rate=rate, pitch=pitch, boundary="WordBoundary",
+                               proxy=proxy)
     palabras: list[Palabra] = []
     with open(destino, "wb") as f:
         async for trozo in com.stream():

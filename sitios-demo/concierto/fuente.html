@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eclipse Tour boletas</title>
+<meta name="claude:search" content="Vista previa interactiva en 3D de un estadio para comprar boletas de concierto. Se gira el estadio, se elige una zona y una sección, se ve cómo se ve el escenario desde ese asiento, se escogen sillas en un mapa y se genera una boleta de demostración. Estilo nocturno con luces de escenario, parecido a las páginas de venta de entradas de grandes giras.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#05040c;--panel:rgba(14,12,30,.86);--linea:rgba(255,255,255,.12);--ink:#f3f1ff;--gris:#a19dbd;--acento:#ff3d8b;--vip:#ff3d8b;--pista:#ff9a3d;--platea:#a259ff;--pref:#3d8bff;--alta:#2ad4c4;--display:Unbounded,"Arial Black",sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;line-height:1.05}
+#escena{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#escena.mano{cursor:pointer}
+.cargando{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);z-index:50;transition:opacity .8s}
+.cargando.listo{opacity:0;pointer-events:none}
+.cargando div{text-align:center}
+.cargando b{font-family:var(--display);font-size:clamp(28px,6vw,54px);letter-spacing:.02em;background:linear-gradient(90deg,#ff3d8b,#a259ff,#3d8bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cargando span{display:block;color:var(--gris);margin-top:8px}
+
+/* Barra superior */
+.top{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 14px;background:linear-gradient(180deg,rgba(5,4,12,.92),rgba(5,4,12,0));pointer-events:none}
+.top>*{pointer-events:auto}
+.evento small{display:block;font-size:12px;color:var(--gris);letter-spacing:.08em;text-transform:uppercase}
+.evento h1{font-size:clamp(20px,3.2vw,34px);margin:2px 0}
+.evento p{margin:0;font-size:13px;color:#d6d2f0}
+.cuenta{display:flex;gap:6px}
+.cuenta div{background:var(--panel);border:1px solid var(--linea);border-radius:12px;padding:6px 10px;text-align:center;min-width:52px;backdrop-filter:blur(8px)}
+.cuenta b{font-family:var(--display);font-size:18px;display:block;line-height:1.1}
+.cuenta span{font-size:11px;color:var(--gris)}
+@media(max-width:700px){.cuenta{flex:none}.cuenta div{min-width:44px;padding:5px 6px}.cuenta div:nth-child(3){display:none}.cuenta b{font-size:15px}.evento p{font-size:12px}}
+
+/* Controles de vista */
+.vistas{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:10;display:flex;gap:8px;flex-wrap:wrap}
+.vistas button{background:var(--panel);border:1px solid var(--linea);border-radius:999px;padding:0 14px;min-height:44px;font-weight:600;font-size:13px;backdrop-filter:blur(8px);display:flex;align-items:center;gap:6px}
+.vistas button.on{background:#fff;color:#05040c}
+.pista-uso{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9;background:var(--panel);border:1px solid var(--linea);padding:10px 16px;border-radius:999px;font-size:14px;pointer-events:none;transition:opacity .6s;white-space:nowrap}
+.tip{position:fixed;z-index:12;pointer-events:none;background:#fff;color:#05040c;border-radius:12px;padding:8px 12px;font-size:13px;transform:translate(-50%,calc(-100% - 14px));white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.tip b{display:block;font-size:14px}
+.tip i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+
+/* Panel */
+.panel{position:fixed;z-index:11;top:96px;right:16px;bottom:16px;width:380px;background:var(--panel);border:1px solid var(--linea);border-radius:24px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:flex;flex-direction:column;overflow:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.panel .asa{display:none}
+.p-cuerpo{overflow-y:auto;padding:18px;flex:1;overscroll-behavior:contain}
+.p-pie{border-top:1px solid var(--linea);padding:14px 18px calc(14px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:12px}
+.p-pie .tot small{display:block;color:var(--gris);font-size:12px}
+.p-pie .tot b{font-family:var(--display);font-size:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:14px;font-weight:700;background:linear-gradient(90deg,#ff3d8b,#a259ff);color:#fff;margin-left:auto}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.sec{background:rgba(255,255,255,.08);border:1px solid var(--linea);margin:0}
+.panel h2{font-size:18px;margin-bottom:12px}
+.zonas{display:grid;gap:8px;margin-bottom:6px}
+.zona{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;padding:12px 14px;border-radius:16px;border:1px solid var(--linea);background:rgba(255,255,255,.03);transition:background .2s,border-color .2s}
+.zona:hover{background:rgba(255,255,255,.07)}
+.zona.on{border-color:#fff;background:rgba(255,255,255,.1)}
+.zona i{width:14px;height:14px;border-radius:4px}
+.zona b{display:block;font-size:14px}
+.zona small{color:var(--gris);font-size:12px}
+.zona em{font-style:normal;font-weight:700;font-size:14px}
+.nota{color:var(--gris);font-size:12px;margin:12px 0 0}
+.sec-cab{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.sec-cab button{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center;flex:none}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08)}
+.chip i{width:8px;height:8px;border-radius:50%}
+.vista-txt{margin:10px 0 14px;padding:12px;border-radius:14px;background:rgba(255,255,255,.05);font-size:13px;color:#d6d2f0;display:flex;gap:10px;align-items:center}
+.vista-txt b{font-family:var(--display);font-size:22px;color:#fff}
+.escenario-mini{text-align:center;font-size:11px;letter-spacing:.3em;color:var(--gris);border-top:3px solid #fff;border-radius:50% 50% 0 0/14px 14px 0 0;padding-top:6px;margin:6px 10% 12px}
+.sillas{display:grid;gap:5px;overflow-x:auto;padding-bottom:6px;justify-content:safe center}
+.fila-s{display:flex;gap:4px;align-items:center;width:max-content}
+.silla{width:22px!important;height:22px!important}
+.fila-s span{width:18px;font-size:11px;color:var(--gris);text-align:center;flex:none}
+.silla{width:26px;height:26px;border-radius:7px 7px 4px 4px;flex:none;background:var(--c);opacity:.95;transition:transform .15s}
+.silla:hover{transform:scale(1.15)}
+.silla.ocupada{background:#2b2840;cursor:not-allowed;opacity:1}
+.silla.sel{background:#fff;box-shadow:0 0 0 3px var(--c)}
+.leyenda{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--gris);margin:8px 0 2px}
+.leyenda span{display:flex;align-items:center;gap:6px}
+.leyenda i{width:12px;height:12px;border-radius:3px}
+.cantidad{display:flex;align-items:center;gap:12px;margin:12px 0;background:rgba(255,255,255,.05);border-radius:14px;padding:8px}
+.cantidad button{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.08);font-size:22px;font-weight:700}
+.cantidad b{font-family:var(--display);font-size:22px;min-width:30px;text-align:center}
+.resumen{margin-top:14px;display:grid;gap:6px}
+.resumen div{display:flex;justify-content:space-between;font-size:13px}
+.resumen .x{width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,.08);display:grid;place-items:center;margin-left:8px}
+@media(max-width:820px){
+ .panel{top:auto;left:0;right:0;bottom:0;width:auto;border-radius:24px 24px 0 0;max-height:52vh;max-height:52dvh;transform:translateY(calc(100% - 172px))}
+ .panel.abierto{transform:none}
+ .panel .asa{display:block;width:100%;padding:10px 0 4px}
+ .panel .asa i{display:block;width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.3);margin:auto}
+ .vistas{bottom:180px}
+ .p-cuerpo{padding-top:6px}
+ .silla{width:19px!important;height:19px!important}
+ .fila-s{gap:3px}
+}
+
+/* Boletas */
+.modal{position:fixed;inset:0;z-index:40;background:rgba(5,4,12,.8);backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px;overflow-y:auto}
+.modal-in{width:min(460px,100%);display:grid;gap:14px;padding:10px 0}
+.modal-in>h2{font-size:22px;text-align:center}
+.boleta{position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(135deg,#1b1640,#2a0f3a);border:1px solid var(--linea);display:grid;grid-template-columns:minmax(0,1fr) 120px;animation:sale .7s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes sale{from{opacity:0;transform:translateY(40px) rotate(-4deg) scale(.9)}}
+.boleta::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 0 0,var(--c),transparent 55%);opacity:.45}
+.boleta .izq{position:relative;padding:16px}
+.boleta .izq small{color:#d6d2f0;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.boleta h3{font-size:18px;margin:2px 0 10px}
+.boleta .datos{display:grid;grid-template-columns:repeat(3,auto);gap:4px 14px;justify-content:start}
+.boleta .datos span{font-size:10px;color:var(--gris);text-transform:uppercase;letter-spacing:.08em}
+.boleta .datos b{font-family:var(--display);font-size:18px}
+.boleta .der{position:relative;border-left:2px dashed rgba(255,255,255,.25);display:grid;place-items:center;padding:10px;background:rgba(255,255,255,.04)}
+.boleta canvas{width:92px;height:92px;background:#fff;border-radius:8px;padding:5px}
+.boleta .demo{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-size:9px;letter-spacing:.15em;color:#ffb3cf}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="escena" aria-label="Estadio en 3D. Arrastra para girar, pellizca o usa la rueda para acercar, toca una sección para elegirla." role="img"></canvas>
+<div class="cargando" id="cargando"><div><b>ECLIPSE TOUR</b><span id="cargaTxt">Preparando el estadio…</span></div></div>
+
+<header class="top">
+  <div class="evento"><small>Luna Vega presenta</small><h1>Eclipse Tour 2027</h1><p id="fechaTxt">Sábado 20 de marzo de 2027 · 8:00 p. m. · Estadio Arena Nova</p></div>
+  <div class="cuenta" id="cuenta" aria-label="Cuenta regresiva"></div>
+</header>
+
+<div class="pista-uso" id="pistaUso">Arrastra para girar · toca una sección</div>
+<div class="tip" id="tip" hidden></div>
+
+<div class="vistas" id="vistas">
+  <button id="vEstadio" class="on">🏟 Estadio</button>
+  <button id="vArriba">⬆ Desde arriba</button>
+  <button id="vAsiento" hidden>👀 Vista desde mi silla</button>
+</div>
+
+<aside class="panel" id="panel" aria-label="Compra de boletas">
+  <button class="asa" id="asa" aria-label="Mostrar u ocultar panel"><i></i></button>
+  <div class="p-cuerpo" id="pCuerpo"></div>
+  <div class="p-pie"><div class="tot"><small id="totCant">0 boletas</small><b id="totVal">$0</b></div><button class="btn" id="comprar" disabled>Comprar</button></div>
+</aside>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-label="Tus boletas"><div class="modal-in" id="modalIn"></div></div>
+
+<script>{{THREE}}</script>
+<script>
+{
+const EVENTO = {fecha: new Date(2027, 2, 20, 20, 0), servicio: 0.12};
+const ZONAS = {
+  vip:    {nom: "Pista VIP",     precio: 650000, color: "#ff3d8b", txt: "De pie, frente al escenario"},
+  pista:  {nom: "Pista general", precio: 280000, color: "#ff9a3d", txt: "De pie, en la cancha"},
+  platea: {nom: "Platea",        precio: 450000, color: "#a259ff", txt: "Silla numerada, nivel bajo lateral"},
+  pref:   {nom: "Preferencial",  precio: 320000, color: "#3d8bff", txt: "Silla numerada, nivel bajo frontal"},
+  alta:   {nom: "Alta",          precio: 180000, color: "#2ad4c4", txt: "Silla numerada, nivel alto"}
+};
+const MAX = 6;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pesos = n => '$' + Math.round(n).toLocaleString('es-CO');
+const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const movil = () => innerWidth <= 820;
+let azar = 7; const rnd = () => (azar = (azar * 16807) % 2147483647) / 2147483647;
+
+// ── Cuenta regresiva ──
+function cuenta() {
+  let s = Math.max(0, (EVENTO.fecha - new Date()) / 1000);
+  const d = Math.floor(s / 86400); s -= d * 86400; const h = Math.floor(s / 3600); s -= h * 3600; const m = Math.floor(s / 60);
+  $('#cuenta').innerHTML = [[d, 'días'], [h, 'horas'], [m, 'min']].map(([v, t]) => `<div><b>${v}</b><span>${t}</span></div>`).join('');
+}
+cuenta(); setInterval(cuenta, 30000);
+
+// ══ Escena 3D ══
+const canvas = $('#escena');
+const R = new THREE.WebGLRenderer({canvas, antialias: true, powerPreference: 'high-performance'});
+R.setPixelRatio(Math.min(devicePixelRatio || 1, 1.6));
+R.outputEncoding = THREE.sRGBEncoding;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#05040c');
+scene.fog = new THREE.FogExp2('#05040c', 0.0042);
+const cam = new THREE.PerspectiveCamera(50, 1, 0.5, 900);
+scene.add(new THREE.HemisphereLight('#6b5cff', '#120a20', 0.55));
+const luzEsc = new THREE.PointLight('#ff4fa0', 2.2, 160); luzEsc.position.set(-62, 30, 0); scene.add(luzEsc);
+const luz2 = new THREE.PointLight('#4f8bff', 1.4, 200); luz2.position.set(40, 60, 0); scene.add(luz2);
+
+// Elipse del estadio
+const A = 58, B = 40, ESC = new THREE.Vector3(-64, 7, 0);
+const elip = (ang, k) => new THREE.Vector2(Math.cos(ang) * A * k, Math.sin(ang) * B * k);
+
+// Suelo y cancha
+{
+  const suelo = new THREE.Mesh(new THREE.CircleGeometry(220, 64), new THREE.MeshStandardMaterial({color: '#0a0816', roughness: 1}));
+  suelo.rotation.x = -Math.PI / 2; suelo.position.y = -0.1; scene.add(suelo);
+  const forma = new THREE.Shape(); for (let i = 0; i <= 64; i++) { const p = elip(i / 64 * Math.PI * 2, .96); i ? forma.lineTo(p.x, p.y) : forma.moveTo(p.x, p.y); }
+  const cancha = new THREE.Mesh(new THREE.ShapeGeometry(forma), new THREE.MeshStandardMaterial({color: '#141026', roughness: .9}));
+  cancha.rotation.x = -Math.PI / 2; scene.add(cancha);
+}
+
+// Secciones (pista + gradas)
+const secciones = [];   // {id, zona, malla, centro, vista, filas, cols, ocupadas:Set, sillasIdx:[]}
+const matBase = z => new THREE.MeshStandardMaterial({color: ZONAS[z].color, transparent: true, opacity: .26, roughness: .8, emissive: ZONAS[z].color, emissiveIntensity: .06, side: THREE.DoubleSide});
+function pista(id, zona, x0, x1, ancho) {
+  const g = new THREE.PlaneGeometry(x1 - x0, ancho); g.rotateX(-Math.PI / 2);
+  const m = new THREE.Mesh(g, matBase(zona)); m.position.set((x0 + x1) / 2, .05, 0); scene.add(m);
+  const borde = new THREE.LineSegments(new THREE.EdgesGeometry(g), new THREE.LineBasicMaterial({color: ZONAS[zona].color, transparent: true, opacity: .8})); borde.position.copy(m.position); scene.add(borde);
+  const s = {id, zona, malla: m, borde, de_pie: true, centro: m.position.clone(), vista: new THREE.Vector3((x0 + x1) / 2 + 4, 1.7, 0), cupo: Math.round((x1 - x0) * ancho * 1.2)};
+  m.userData.sec = s; secciones.push(s);
+}
+pista('PVIP', 'vip', -54, -36, 34);
+pista('PGEN', 'pista', -34, 6, 46);
+
+// Escenario
+{
+  const g = new THREE.Group();
+  const base = new THREE.Mesh(new THREE.BoxGeometry(14, 3, 40), new THREE.MeshStandardMaterial({color: '#18142c', roughness: .6})); base.position.set(-62, 1.5, 0); g.add(base);
+  const pasarela = new THREE.Mesh(new THREE.BoxGeometry(12, 2.6, 4), new THREE.MeshStandardMaterial({color: '#221c3d'})); pasarela.position.set(-50, 1.3, 0); g.add(pasarela);
+  const diamante = new THREE.Mesh(new THREE.CylinderGeometry(4.5, 4.5, 2.6, 6), new THREE.MeshStandardMaterial({color: '#2a2250', emissive: '#ff3d8b', emissiveIntensity: .25})); diamante.position.set(-43, 1.3, 0); g.add(diamante);
+  // Estructura
+  const mt = new THREE.MeshStandardMaterial({color: '#2b2645', metalness: .6, roughness: .4});
+  [[-66, -19], [-66, 19], [-58, -19], [-58, 19]].forEach(([x, z]) => { const t = new THREE.Mesh(new THREE.BoxGeometry(.8, 26, .8), mt); t.position.set(x, 13, z); g.add(t); });
+  const techo = new THREE.Mesh(new THREE.BoxGeometry(10, 1, 40), mt); techo.position.set(-62, 26, 0); g.add(techo);
+  scene.add(g);
+}
+// Pantallas LED con textura animada
+const led = document.createElement('canvas'); led.width = 512; led.height = 256; const lx = led.getContext('2d');
+const texLed = new THREE.CanvasTexture(led); texLed.encoding = THREE.sRGBEncoding;
+const pantallas = [];
+[[-67.5, 14, 0, 30, 14], [-62, 13, -27, 12, 16], [-62, 13, 27, 12, 16]].forEach(([x, y, z, w, h], i) => {
+  const p = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({map: texLed, toneMapped: false}));
+  p.position.set(x, y, z); p.rotation.y = i ? Math.PI / 2 : Math.PI / 2; scene.add(p); pantallas.push(p);
+});
+function pintarLed(t) {
+  const g = lx.createLinearGradient(0, 0, 512, 256); const h = (t / 40) % 360;
+  g.addColorStop(0, `hsl(${h},90%,45%)`); g.addColorStop(1, `hsl(${(h + 120) % 360},90%,35%)`);
+  lx.fillStyle = g; lx.fillRect(0, 0, 512, 256);
+  for (let i = 0; i < 9; i++) { const r = 30 + ((t / 8 + i * 40) % 260); lx.strokeStyle = `rgba(255,255,255,${.6 - r / 520})`; lx.lineWidth = 6; lx.beginPath(); lx.arc(256, 128, r, 0, 6.28); lx.stroke(); }
+  lx.fillStyle = '#fff'; lx.font = '800 54px Unbounded, Arial Black, sans-serif'; lx.textAlign = 'center'; lx.textBaseline = 'middle'; lx.fillText('ECLIPSE', 256, 128);
+  texLed.needsUpdate = true;
+}
+
+// Haces de luz
+const haces = [];
+for (let i = 0; i < 8; i++) {
+  const g = new THREE.ConeGeometry(4, 70, 24, 1, true); g.translate(0, -35, 0);
+  const col = ['#ff3d8b', '#a259ff', '#3d8bff', '#2ad4c4'][i % 4];
+  const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({color: col, transparent: true, opacity: .1, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide}));
+  m.position.set(-62, 26, -18 + i * 5.1); scene.add(m); haces.push(m);
+}
+
+// Gradas: dos niveles de secciones con sillas (InstancedMesh)
+const NIV = [
+  {pref: 1, k0: 1.02, k1: 1.36, y0: 1.2, y1: 9.5, filas: 10},
+  {pref: 2, k0: 1.44, k1: 1.86, y0: 13, y1: 27, filas: 12}
+];
+const NSEC = 18, HUECO = 0.42;   // hueco detrás del escenario (radianes a cada lado de π)
+const sillasPos = [], sillasCol = [], sillasSec = [];
+let nSec = 0;
+NIV.forEach(nv => {
+  for (let i = 0; i < NSEC; i++) {
+    const span = (Math.PI * 2 - HUECO * 2) / NSEC, a0 = -Math.PI + HUECO + i * span + 0.012, a1 = a0 + span - 0.024, am = (a0 + a1) / 2;
+    const lateral = Math.abs(Math.cos(am)) < .55 || Math.cos(am) < 0;
+    const zona = nv.pref === 2 ? 'alta' : (lateral ? 'platea' : 'pref');
+    // superficie inclinada para elegir la sección
+    const pos = [], idx = [], NA = 8;
+    for (let f = 0; f <= 1; f++) for (let j = 0; j <= NA; j++) { const a = a0 + (a1 - a0) * j / NA, k = f ? nv.k1 : nv.k0, p = elip(a, k); pos.push(p.x, f ? nv.y1 : nv.y0, p.y); }
+    for (let j = 0; j < NA; j++) { const a = j, b = j + 1, c = j + NA + 1, d = j + NA + 2; idx.push(a, c, b, b, c, d); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+    const m = new THREE.Mesh(g, matBase(zona)); scene.add(m);
+    const id = String(nv.pref * 100 + i + 1);
+    const cols = Math.round(10 + (nv.pref === 2 ? 4 : 2) + Math.abs(Math.sin(am)) * 4);
+    const s = {id, zona, malla: m, filas: nv.filas, cols, ocupadas: new Set(), sillas: [], am, nivel: nv.pref};
+    // sillas
+    for (let f = 0; f < nv.filas; f++) {
+      const t = (f + .5) / nv.filas, k = nv.k0 + (nv.k1 - nv.k0) * t, y = nv.y0 + (nv.y1 - nv.y0) * t + .35;
+      for (let c = 0; c < cols; c++) {
+        const a = a0 + (a1 - a0) * (c + .5) / cols, p = elip(a, k);
+        sillasPos.push([p.x, y, p.y, a]); sillasSec.push([s, f, c]); s.sillas.push(sillasPos.length - 1);
+        if (rnd() < .38 + (zona === 'platea' ? .2 : 0)) s.ocupadas.add(f + ':' + c);
+      }
+    }
+    const mid = elip(am, (nv.k0 + nv.k1) / 2); s.centro = new THREE.Vector3(mid.x, (nv.y0 + nv.y1) / 2, mid.y);
+    const v = elip(am, nv.k0 + (nv.k1 - nv.k0) * .45); s.vista = new THREE.Vector3(v.x, nv.y0 + (nv.y1 - nv.y0) * .45 + 1.6, v.y);
+    m.userData.sec = s; secciones.push(s); nSec++;
+  }
+});
+const geoSilla = new THREE.BoxGeometry(.62, .5, .55);
+const sillas = new THREE.InstancedMesh(geoSilla, new THREE.MeshStandardMaterial({roughness: .6}), sillasPos.length);
+const dummy = new THREE.Object3D(), colTmp = new THREE.Color();
+sillasPos.forEach(([x, y, z, a], i) => { dummy.position.set(x, y, z); dummy.rotation.set(0, -Math.atan2(Math.sin(a) * A, Math.cos(a) * B) + Math.PI / 2, 0); dummy.updateMatrix(); sillas.setMatrixAt(i, dummy.matrix); });
+scene.add(sillas);
+
+// Público en la cancha (luces de celular)
+const NP = 2600, pubPos = new Float32Array(NP * 3), pubCol = new Float32Array(NP * 3);
+for (let i = 0; i < NP; i++) { const x = -53 + rnd() * 58, z = (rnd() - .5) * (x < -36 ? 32 : 44); pubPos.set([x, 1 + rnd() * .5, z], i * 3); }
+const pubGeo = new THREE.BufferGeometry(); pubGeo.setAttribute('position', new THREE.BufferAttribute(pubPos, 3)); pubGeo.setAttribute('color', new THREE.BufferAttribute(pubCol, 3));
+const publico = new THREE.Points(pubGeo, new THREE.PointsMaterial({size: .55, vertexColors: true, transparent: true, opacity: .9, blending: THREE.AdditiveBlending, depthWrite: false}));
+scene.add(publico);
+// Estrellas
+{ const n = 900, p = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const a = rnd() * 6.28, e = rnd() * 1.2 + .15, r = 400; p.set([Math.cos(a) * Math.cos(e) * r, Math.sin(e) * r, Math.sin(a) * Math.cos(e) * r], i * 3); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); scene.add(new THREE.Points(g, new THREE.PointsMaterial({color: '#cfcaff', size: 1.3, sizeAttenuation: false}))); }
+
+// ══ Estado de compra ══
+let filtro = null, secSel = null, hover = null;
+let carrito = [];   // {sec, fila, col} o {sec, pie:true, cant}
+const enCarrito = (s, f, c) => carrito.some(x => x.sec === s && x.fila === f && x.col === c);
+const totalBoletas = () => carrito.reduce((n, x) => n + (x.pie ? x.cant : 1), 0);
+const subtotal = () => carrito.reduce((n, x) => n + ZONAS[x.sec.zona].precio * (x.pie ? x.cant : 1), 0);
+const letra = f => String.fromCharCode(65 + f);
+const disponibles = s => s.de_pie ? Math.round(s.cupo * .4) : s.filas * s.cols - s.ocupadas.size;
+
+function colorearSillas() {
+  sillasSec.forEach(([s, f, c], i) => {
+    const z = ZONAS[s.zona];
+    if (enCarrito(s, f, c)) colTmp.set('#ffffff');
+    else if (s.ocupadas.has(f + ':' + c)) colTmp.set('#1c1a2c');
+    else { colTmp.set(z.color); const apag = (filtro && s.zona !== filtro) || (secSel && secSel !== s); if (apag) colTmp.multiplyScalar(.22); }
+    sillas.setColorAt(i, colTmp);
+  });
+  sillas.instanceColor.needsUpdate = true;
+  secciones.forEach(s => {
+    const act = s === secSel || s === hover, apag = (filtro && s.zona !== filtro) || (secSel && s !== secSel);
+    s.malla.material.opacity = act ? .7 : apag ? .06 : .26;
+    s.malla.material.emissiveIntensity = act ? .9 : .06;
+    if (s.borde) s.borde.material.opacity = apag ? .15 : .8;
+  });
+}
+
+// ══ Cámara: órbita, vista superior y vista desde la silla ══
+const orb = {theta: .9, phi: 1.0, r: 150, objetivo: new THREE.Vector3(-8, 4, 0)};
+let modo = 'orbita', vuelo = null, mirar = {yaw: 0, pitch: 0}, ojo = new THREE.Vector3();
+function posOrbita() { const o = orb; return new THREE.Vector3(o.objetivo.x + o.r * Math.sin(o.phi) * Math.cos(o.theta), o.objetivo.y + o.r * Math.cos(o.phi), o.objetivo.z + o.r * Math.sin(o.phi) * Math.sin(o.theta)); }
+function volarA(pos, mira, dur = 1400, alFin) { vuelo = {p0: cam.position.clone(), p1: pos.clone(), m0: mirandoA.clone(), m1: mira.clone(), t0: performance.now(), dur: quieto ? 1 : dur, alFin}; }
+let mirandoA = orb.objetivo.clone();
+function ajustarTam() { const w = innerWidth, h = innerHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.fov = w < h ? 62 : 50; cam.updateProjectionMatrix(); if (modo === 'orbita' && !vuelo) orb.r = Math.max(orb.r, w < h ? 190 : 140); }
+addEventListener('resize', ajustarTam);
+
+function modoOrbita(arriba = false) {
+  modo = 'orbita';
+  if (arriba) { orb.phi = .08; orb.r = movil() ? 210 : 165; orb.theta = Math.PI / 2; } else { orb.phi = 1.0; orb.r = movil() ? 190 : 150; }
+  volarA(posOrbita(), orb.objetivo);
+  $('#vEstadio').classList.toggle('on', !arriba); $('#vArriba').classList.toggle('on', arriba); $('#vAsiento').classList.remove('on');
+}
+function modoAsiento(s) {
+  if (!s) return; modo = 'asiento';
+  ojo.copy(s.vista); const d = new THREE.Vector3().subVectors(ESC, ojo); mirar.yaw = Math.atan2(d.z, d.x); mirar.pitch = Math.atan2(d.y, Math.hypot(d.x, d.z));
+  volarA(ojo, ESC, 1600);
+  $('#vAsiento').classList.add('on'); $('#vEstadio').classList.remove('on'); $('#vArriba').classList.remove('on');
+}
+$('#vEstadio').addEventListener('click', () => modoOrbita(false));
+$('#vArriba').addEventListener('click', () => modoOrbita(true));
+$('#vAsiento').addEventListener('click', () => modoAsiento(secSel));
+
+// Gestos
+const punteros = new Map(); let arrastre = null, pellizco = null, movio = 0;
+canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); punteros.set(e.pointerId, {x: e.clientX, y: e.clientY}); movio = 0; arrastre = {x: e.clientX, y: e.clientY}; if (punteros.size === 2) { const [a, b] = [...punteros.values()]; pellizco = Math.hypot(a.x - b.x, a.y - b.y); } $('#pistaUso').style.opacity = 0; });
+canvas.addEventListener('pointermove', e => {
+  if (!punteros.has(e.pointerId)) { revisarHover(e); return; }
+  const prev = punteros.get(e.pointerId); punteros.set(e.pointerId, {x: e.clientX, y: e.clientY});
+  if (punteros.size === 2) { const [a, b] = [...punteros.values()], d = Math.hypot(a.x - b.x, a.y - b.y); if (pellizco) zoom(pellizco / d); pellizco = d; movio += 10; return; }
+  const dx = e.clientX - prev.x, dy = e.clientY - prev.y; movio += Math.abs(dx) + Math.abs(dy);
+  if (vuelo) return;
+  if (modo === 'orbita') { orb.theta += dx * .006; orb.phi = Math.min(1.45, Math.max(.06, orb.phi - dy * .005)); }
+  else { mirar.yaw += dx * .004; mirar.pitch = Math.min(.9, Math.max(-.9, mirar.pitch + dy * .004)); }
+});
+const soltar = e => { const ok = punteros.has(e.pointerId); punteros.delete(e.pointerId); if (punteros.size < 2) pellizco = null; if (ok && movio < 8) tocar(e); };
+canvas.addEventListener('pointerup', soltar); canvas.addEventListener('pointercancel', e => { punteros.delete(e.pointerId); pellizco = null; });
+canvas.addEventListener('wheel', e => { e.preventDefault(); zoom(e.deltaY > 0 ? 1.1 : .9); }, {passive: false});
+function zoom(f) { if (modo === 'orbita' && !vuelo) orb.r = Math.min(260, Math.max(40, orb.r * f)); else if (modo === 'asiento') { cam.fov = Math.min(75, Math.max(20, cam.fov * f)); cam.updateProjectionMatrix(); } }
+
+const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+const mallas = () => secciones.map(s => s.malla);
+function bajo(e) { ptr.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(ptr, cam); const h = ray.intersectObjects(mallas(), false)[0]; return h ? h.object.userData.sec : null; }
+function revisarHover(e) {
+  if (e.pointerType === 'touch' || modo !== 'orbita') return;
+  const s = bajo(e); if (s !== hover) { hover = s; colorearSillas(); }
+  canvas.classList.toggle('mano', !!s);
+  const tip = $('#tip');
+  if (s) { const z = ZONAS[s.zona]; tip.hidden = false; tip.style.left = e.clientX + 'px'; tip.style.top = e.clientY + 'px'; tip.innerHTML = `<b><i style="background:${z.color}"></i>${s.de_pie ? esc(z.nom) : 'Sección ' + s.id}</b>${esc(z.nom)} · ${pesos(z.precio)} · ${disponibles(s)} disponibles`; }
+  else tip.hidden = true;
+}
+function tocar(e) { if (modo !== 'orbita') return; const s = bajo(e); if (s) elegirSeccion(s); }
+
+// ══ Panel ══
+function pintarZonas() {
+  const cuentas = {}; secciones.forEach(s => cuentas[s.zona] = (cuentas[s.zona] || 0) + disponibles(s));
+  return `<h2>Elige tu zona</h2><div class="zonas">${Object.entries(ZONAS).map(([k, z]) => `<button class="zona ${filtro === k ? 'on' : ''}" data-zona="${k}"><i style="background:${z.color}"></i><span><b>${esc(z.nom)}</b><small>${esc(z.txt)} · ${cuentas[k]} disponibles</small></span><em>${pesos(z.precio)}</em></button>`).join('')}</div>
+  <p class="nota">Toca una zona para resaltarla en el estadio, y luego toca una sección para ver cómo se ve el escenario desde ahí.</p>${resumenHTML()}
+  <p class="nota">Página de demostración hecha por Mundo Online. El artista, el evento, el estadio y los precios son de ejemplo; aquí no se venden boletas reales.</p>`;
+}
+function pintarSeccion(s) {
+  const z = ZONAS[s.zona], dist = s.de_pie ? null : Math.round(s.vista.distanceTo(ESC) * .6);
+  let h = `<div class="sec-cab"><button id="atras" aria-label="Volver a las zonas"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 4l-6 6 6 6"/></svg></button><div><h2 style="margin:0">${s.de_pie ? esc(z.nom) : 'Sección ' + s.id}</h2><span class="chip"><i style="background:${z.color}"></i>${esc(z.nom)} · ${pesos(z.precio)}</span></div></div>`;
+  h += `<div class="vista-txt">👀 <span>${s.de_pie ? 'Zona de pie: tu lugar depende de qué tan temprano llegues.' : `Estás a unos <b>${dist} m</b> del escenario, en el nivel ${s.nivel === 1 ? 'bajo' : 'alto'}. Arrastra para mirar alrededor.`}</span></div>`;
+  if (s.de_pie) {
+    const ya = carrito.find(x => x.sec === s)?.cant || 0;
+    h += `<div class="cantidad"><button id="pieMenos" aria-label="Menos">−</button><b id="pieCant">${ya}</b><button id="pieMas" aria-label="Más">+</button><span style="color:var(--gris);font-size:13px">boletas (máximo ${MAX})</span></div>`;
+  } else {
+    h += `<div class="escenario-mini">ESCENARIO</div><div class="sillas">${Array.from({length: s.filas}, (_, f) => `<div class="fila-s"><span>${letra(f)}</span>${Array.from({length: s.cols}, (_, c) => { const oc = s.ocupadas.has(f + ':' + c), se = enCarrito(s, f, c); return `<button class="silla ${oc ? 'ocupada' : ''} ${se ? 'sel' : ''}" style="--c:${z.color}" data-f="${f}" data-c="${c}" ${oc ? 'disabled' : ''} aria-label="Fila ${letra(f)}, silla ${c + 1}${oc ? ', ocupada' : ''}" aria-pressed="${se}"></button>`; }).join('')}<span>${letra(f)}</span></div>`).join('')}</div>
+    <div class="leyenda"><span><i style="background:${z.color}"></i>Disponible</span><span><i style="background:#fff"></i>Tu selección</span><span><i style="background:#2b2840"></i>Ocupada</span></div>`;
+  }
+  return h + resumenHTML();
+}
+function resumenHTML() {
+  if (!carrito.length) return '';
+  return `<div class="resumen"><h2 style="font-size:15px;margin:10px 0 4px">Tus boletas</h2>${carrito.map((x, i) => `<div><span>${x.pie ? `${x.cant} × ${esc(ZONAS[x.sec.zona].nom)}` : `Sección ${x.sec.id} · Fila ${letra(x.fila)} · Silla ${x.col + 1}`}</span><span>${pesos(ZONAS[x.sec.zona].precio * (x.pie ? x.cant : 1))}<button class="x" data-quitar="${i}" aria-label="Quitar">×</button></span></div>`).join('')}<div style="color:var(--gris)"><span>Cargo por servicio (12%)</span><span>${pesos(subtotal() * EVENTO.servicio)}</span></div></div>`;
+}
+function pintarPanel() {
+  $('#pCuerpo').innerHTML = secSel ? pintarSeccion(secSel) : pintarZonas();
+  const n = totalBoletas(); $('#totCant').textContent = n + (n === 1 ? ' boleta' : ' boletas') + (n ? ' + servicio' : '');
+  $('#totVal').textContent = pesos(subtotal() * (1 + EVENTO.servicio)); $('#comprar').disabled = !n;
+  $('#vAsiento').hidden = !secSel;
+}
+function elegirSeccion(s) {
+  secSel = s; hover = null; $('#tip').hidden = true; colorearSillas(); pintarPanel(); modoAsiento(s);
+  $('#panel').classList.add('abierto'); $('#pCuerpo').scrollTop = 0;
+}
+function soltarSeccion() { secSel = null; colorearSillas(); pintarPanel(); modoOrbita(false); }
+
+$('#pCuerpo').addEventListener('click', e => {
+  const z = e.target.closest('[data-zona]');
+  if (z) { filtro = filtro === z.dataset.zona ? null : z.dataset.zona; colorearSillas(); pintarPanel();
+    if (filtro && movil()) $('#panel').classList.remove('abierto');
+    if (filtro) { const ss = secciones.filter(s => s.zona === filtro), c = ss.reduce((v, s) => v.add(s.centro), new THREE.Vector3()).divideScalar(ss.length); orb.theta = Math.atan2(c.z - orb.objetivo.z, c.x - orb.objetivo.x); modo = 'orbita'; volarA(posOrbita(), orb.objetivo, 1000); }
+    return; }
+  if (e.target.closest('#atras')) { soltarSeccion(); return; }
+  const q = e.target.closest('[data-quitar]');
+  if (q) { carrito.splice(+q.dataset.quitar, 1); colorearSillas(); pintarPanel(); return; }
+  const si = e.target.closest('.silla');
+  if (si && !si.disabled) {
+    const f = +si.dataset.f, c = +si.dataset.c, s = secSel, i = carrito.findIndex(x => x.sec === s && x.fila === f && x.col === c);
+    if (i >= 0) carrito.splice(i, 1); else { if (totalBoletas() >= MAX) { aviso(`Máximo ${MAX} boletas por compra`); return; } carrito.push({sec: s, fila: f, col: c}); }
+    colorearSillas(); pintarPanel(); return;
+  }
+  if (e.target.closest('#pieMas') || e.target.closest('#pieMenos')) {
+    const s = secSel, mas = !!e.target.closest('#pieMas'); let x = carrito.find(y => y.sec === s);
+    if (mas) { if (totalBoletas() >= MAX) { aviso(`Máximo ${MAX} boletas por compra`); return; } if (!x) carrito.push(x = {sec: s, pie: true, cant: 0}); x.cant++; }
+    else if (x) { x.cant--; if (!x.cant) carrito.splice(carrito.indexOf(x), 1); }
+    pintarPanel();
+  }
+});
+$('#asa').addEventListener('click', () => $('#panel').classList.toggle('abierto'));
+
+// ══ Boletas de demostración ══
+function codigo(cv, texto) {
+  const c = cv.getContext('2d'), n = 21, t = 92 / n; cv.width = cv.height = 92; let h = 0; for (const ch of texto) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  c.fillStyle = '#fff'; c.fillRect(0, 0, 92, 92); c.fillStyle = '#111';
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { h = (h * 1103515245 + 12345) >>> 0; if ((h >> 16) & 1) c.fillRect(x * t, y * t, t, t); }
+  [[0, 0], [n - 7, 0], [0, n - 7]].forEach(([x, y]) => { c.fillStyle = '#111'; c.fillRect(x * t, y * t, 7 * t, 7 * t); c.fillStyle = '#fff'; c.fillRect((x + 1) * t, (y + 1) * t, 5 * t, 5 * t); c.fillStyle = '#111'; c.fillRect((x + 2) * t, (y + 2) * t, 3 * t, 3 * t); });
+}
+$('#comprar').addEventListener('click', () => {
+  const lista = carrito.flatMap(x => x.pie ? Array.from({length: x.cant}, (_, i) => ({sec: x.sec, pie: true, n: i + 1})) : [x]);
+  $('#modalIn').innerHTML = `<h2>¡Listo! Así se verían tus boletas</h2>${lista.map((b, i) => { const z = ZONAS[b.sec.zona]; return `<article class="boleta" style="--c:${z.color};animation-delay:${i * 120}ms"><div class="izq"><small>Luna Vega · Eclipse Tour 2027</small><h3>${esc(z.nom)}</h3><div class="datos">${b.pie ? `<span>Zona</span><span>Acceso</span><span>Boleta</span><b>${b.sec.id === 'PVIP' ? 'VIP' : 'GEN'}</b><b>Puerta ${b.sec.id === 'PVIP' ? 1 : 3}</b><b>${b.n}</b>` : `<span>Sección</span><span>Fila</span><span>Silla</span><b>${b.sec.id}</b><b>${letra(b.fila)}</b><b>${b.col + 1}</b>`}</div><p class="nota" style="margin-top:10px">Sáb 20 mar 2027 · 8:00 p. m. · Arena Nova</p></div><div class="der"><canvas data-cod="${esc(b.sec.id + '-' + (b.pie ? b.n : letra(b.fila) + (b.col + 1)))}"></canvas><span class="demo">DEMOSTRACIÓN</span></div></article>`; }).join('')}
+  <p class="nota" style="text-align:center">Boletas de demostración: no son válidas para ingresar a ningún evento.<br>Total del ejemplo: ${pesos(subtotal() * (1 + EVENTO.servicio))}</p>
+  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn sec" id="mCerrar">Seguir eligiendo</button><button class="btn" id="mNuevo" style="margin:0">Empezar de nuevo</button></div>`;
+  document.querySelectorAll('[data-cod]').forEach(cv => codigo(cv, cv.dataset.cod));
+  $('#modal').hidden = false; $('#mCerrar').focus();
+});
+$('#modal').addEventListener('click', e => {
+  if (e.target.id === 'mCerrar' || e.target.id === 'modal') $('#modal').hidden = true;
+  if (e.target.id === 'mNuevo') { carrito = []; $('#modal').hidden = true; secSel = null; filtro = null; colorearSillas(); pintarPanel(); modoOrbita(false); }
+});
+addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('#modal').hidden) $('#modal').hidden = true; else if (secSel) soltarSeccion(); } });
+
+let tt; function aviso(t) { const p = $('#pistaUso'); p.textContent = t; p.style.opacity = 1; clearTimeout(tt); tt = setTimeout(() => p.style.opacity = 0, 1800); }
+
+// ══ Bucle ══
+const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+let ultimo = 0;
+function cuadro(t) {
+  requestAnimationFrame(cuadro);
+  if (vuelo) {
+    const k = Math.min(1, (t - vuelo.t0) / vuelo.dur), e = ease(k);
+    cam.position.lerpVectors(vuelo.p0, vuelo.p1, e); mirandoA.lerpVectors(vuelo.m0, vuelo.m1, e); cam.lookAt(mirandoA);
+    if (k >= 1) { const f = vuelo.alFin; vuelo = null; if (f) f(); }
+  } else if (modo === 'orbita') {
+    if (!punteros.size && !quieto && !secSel && !filtro) orb.theta += .0006;
+    cam.position.copy(posOrbita()); mirandoA.copy(orb.objetivo); cam.lookAt(mirandoA);
+  } else {
+    cam.position.copy(ojo); const d = new THREE.Vector3(Math.cos(mirar.pitch) * Math.cos(mirar.yaw), Math.sin(mirar.pitch), Math.cos(mirar.pitch) * Math.sin(mirar.yaw));
+    mirandoA.copy(ojo).add(d.multiplyScalar(50)); cam.lookAt(mirandoA);
+  }
+  if (!quieto) {
+    haces.forEach((h, i) => { h.rotation.z = Math.sin(t / 900 + i) * .55; h.rotation.x = Math.cos(t / 1100 + i * 1.7) * .35; h.material.opacity = .07 + .06 * (Math.sin(t / 300 + i) * .5 + .5); });
+    luzEsc.intensity = 1.6 + Math.sin(t / 250) * .8; luzEsc.color.setHSL(((t / 6000) % 1), .9, .6);
+    if (t - ultimo > 90) { ultimo = t; pintarLed(t); for (let i = 0; i < NP; i++) { const on = rnd() < .55, b = on ? .6 + rnd() * .4 : .12; pubCol[i * 3] = b; pubCol[i * 3 + 1] = b * (on ? .95 : .6); pubCol[i * 3 + 2] = b * (on ? 1 : 1.4); } pubGeo.attributes.color.needsUpdate = true; }
+  }
+  R.render(scene, cam);
+}
+
+ajustarTam(); pintarLed(0); colorearSillas(); pintarPanel();
+cam.position.copy(posOrbita()).multiplyScalar(1.6); mirandoA.copy(orb.objetivo); cam.lookAt(mirandoA);
+volarA(posOrbita(), orb.objetivo, 2200);
+requestAnimationFrame(cuadro);
+setTimeout(() => $('#cargando').classList.add('listo'), 300);
+setTimeout(() => $('#pistaUso').style.opacity = 0, 6000);
+}
+</script>
+</body>
+</html>

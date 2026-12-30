@@ -102,6 +102,7 @@ def test_produccion_completa_con_dobles(entorno, monkeypatch):
     cfg = cargar_config()
     cfg["investigar_tendencias"] = True
     cfg["resolucion"] = "1080p"
+    cfg["modo_animacion"] = "video"
     claude = ClaudeFalso()
     rep = ReplicateFalso()
     monkeypatch.setattr(produccion, "Guionista", lambda c: g.Guionista(c, claude=claude))
@@ -188,3 +189,34 @@ def test_produccion_fallida_queda_registrada(entorno, monkeypatch):
         produccion.producir(cfg, Franja("tarde", "17:00", "tarde"), fecha="2026-12-01")
     v = Almacen().obtener("2026-12-01-1700")
     assert v["estado"] == "fallido" and "ANTHROPIC_API_KEY" in v["error"]
+
+
+def test_produccion_vectorial_solo_con_claude(entorno, monkeypatch):
+    """Modo 'vectorial': sin Replicate. Claude dibuja; el navegador graba cada escena."""
+    from fabrica import produccion
+    from falsos import ClaudeCodeFalso
+    cfg = cargar_config()
+    cfg.update(resolucion="1080p", modo_animacion="vectorial", investigar_tendencias=False,
+               fps_vectorial=12)
+    claude = ClaudeCodeFalso()
+    monkeypatch.setattr(produccion, "Guionista", lambda c: g.Guionista(c, claude=claude))
+    monkeypatch.setattr(Narrador, "linea", linea_falsa)
+    r = produccion.producir(cfg, Franja("manana", "07:00", "mañana"), fecha="2026-12-03")
+    assert r["verificacion"]["ok"], r["verificacion"]
+    assert {e["tipo"] for e in r["escenas"]} == {"animacion_vectorial"}
+    assert r["costos"]["replicate_predicciones"] == 0
+    assert claude.llamadas.count("escena") == 5
+    assert (Almacen().carpeta_personajes() / "ramiro.svg").exists()
+    assert claude.llamadas.count("personaje") == 2      # ramiro y webi, una sola vez cada uno
+
+
+def test_html_saneado_y_personajes():
+    from fabrica.animador import insertar_personajes, sanear
+    from falsos import SVG_PERSONAJE
+    html = sanear('<div onclick="x()"><script>alert(1)</script><img src="https://x.com/a.png">'
+                  '<div data-personaje="ramiro"></div><div data-personaje="ramiro"></div></div>')
+    assert "<script" not in html and "onclick" not in html and "x.com" not in html
+    final = insertar_personajes(html, {"ramiro": SVG_PERSONAJE})
+    assert final.count('class="boca"') == 2
+    assert 'id="ramiro1-piel"' in final and 'id="ramiro2-piel"' in final
+    assert "url(#ramiro2-piel)" in final
